@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETV — Episode Lab</title>
+<meta name="description" content="ETV is a free IPTV player for Android with M3U playlists, TV guide and archive. Episode Lab.">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
+    --accent:#ff7a1a; --ok:#ff7a1a;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  /* top bar */
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
+  .brand b{color:var(--accent)}
+  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
+  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
+  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
+  .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
+  /* scripts page */
+  .notice{border:1px solid var(--accent);background:var(--panel);padding:18px 20px;margin-top:32px;max-width:78ch;font-size:15px;color:var(--text)}
+  .notice b{color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-top:40px;max-width:780px}
+  .stats div{padding:16px 18px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+  .stats span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  @media (min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+  .card:hover{border-color:var(--accent)}
+  .fig{position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:#0b0a09;aspect-ratio:1600/952;overflow:hidden;cursor:zoom-in;font:inherit;color:inherit}
+  .fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .35s ease}
+  .card:hover .fig img{transform:scale(1.025)}
+  .fig .id{position:absolute;left:0;top:0;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 10px}
+  .fig .zoom{position:absolute;right:10px;bottom:10px;background:rgba(15,14,12,.82);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;opacity:0;transition:opacity .15s}
+  .card:hover .zoom,.fig:focus-visible .zoom{opacity:1}
+  .fig:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .fig.empty{cursor:default;display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(to right,rgba(236,232,223,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.06) 1px,transparent 1px);background-size:32px 32px}
+  .fig.empty .soon{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+  .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-bottom:14px}
+  .chip{border:1px solid var(--line);padding:2px 8px;color:var(--text);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .chip.free{border-color:var(--accent);color:var(--accent)}
+  .card p{color:var(--dim);font-size:15px}
+  .card .flag{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px;font-family:var(--mono);color:var(--text)}
+  .card p+.flag{margin-top:16px}
+  .card .flag::before{content:"! ";color:var(--accent)}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border:1px solid var(--line)}
+  .lb button{position:absolute;right:20px;top:16px;background:none;border:1px solid var(--line);color:var(--text);font:12px var(--mono);letter-spacing:.1em;padding:6px 12px;cursor:pointer;text-transform:uppercase}
+  .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
+  .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+  .repo + .repo{margin-top:10px}
+  .repo b{color:var(--text);font-weight:600}
+  /* hero */
+  .hero{padding-top:96px;padding-bottom:72px}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 24px;font-weight:700;max-width:20ch}
+  .cursor{display:inline-block;width:.5em;height:.09em;background:var(--accent);margin-left:.12em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+  .lead{color:var(--dim);max-width:52ch;font-size:18px}
+  /* numbered sections */
+  section{border-top:1px solid var(--line);padding:56px 0}
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
+  .sub{color:var(--dim);max-width:56ch;margin-bottom:32px}
+  /* registry entry */
+  .entry{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+  .entry-body{min-width:0}
+  .term{max-width:100%}
+  .entry-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+  .entry-head h3{font-size:20px}
+  .status{font-family:var(--mono);font-size:12px;color:var(--ok);letter-spacing:.06em}
+  .status::before{content:"● ";}
+  .entry-body{padding:24px}
+  .entry-body p{max-width:60ch;margin-bottom:20px}
+  dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+  dt{font-family:var(--mono);color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+  /* terminal */
+  .term{font-family:var(--mono);font-size:13px;line-height:1.7;background:#0b0a09;border:1px solid var(--line);padding:18px 20px;margin-top:24px;overflow-x:auto;white-space:pre}
+  .term .p{color:var(--accent)} .term .d{color:var(--dim)} .term .g{color:var(--ok)}
+  /* list */
+  .rules{list-style:none;border-top:1px solid var(--line)}
+  @media (min-width:900px){.rules.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+  .rules li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rules li span{font-family:var(--mono);color:var(--accent);font-size:13px;padding-top:3px}
+  .rules strong{display:block}
+  .rules em{font-style:normal;color:var(--dim)}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;text-decoration:none}
+  .btn:hover{background:var(--accent);color:var(--bg)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-family:var(--mono);font-size:12px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer .links{display:flex;gap:20px;flex-basis:100%}
+  footer .links a{text-decoration:none;border-bottom:1px solid var(--line)}
+  footer .links a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:560px){.nav{margin-right:12px;gap:12px;font-size:12px}.wrap{padding:0 20px}dl{grid-template-columns:1fr}.hero{padding-top:64px;padding-bottom:48px}}
+  /* Grid plate: only the top of the page, fades out. Straight lines, no decoration. */
+  main{position:relative}
+  main::before{content:"";position:absolute;left:0;right:0;top:0;height:620px;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(236,232,223,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.07) 1px,transparent 1px);
+    background-size:48px 48px;background-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);mask-image:linear-gradient(to bottom,#000 35%,transparent)}
+  main>*{position:relative}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+  .list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:78ch}
+  .list li{border:1px solid var(--line);padding:12px 16px;color:var(--dim)}
+  .list li b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+  .steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:78ch}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;color:var(--dim)}
+  .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent)}
+  table.perm{border-collapse:collapse;width:100%;max-width:78ch;margin-top:12px;font-size:14px}
+  table.perm th,table.perm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  table.perm th{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.04em}
+  table.perm td:first-child{font-family:var(--mono);color:var(--text);white-space:nowrap}
+  table.perm td:last-child{color:var(--dim)}
+  .shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
+  .shots figure{margin:0;border:1px solid var(--line);padding:10px}
+  .shots img{width:100%;height:auto;display:block}
+  .shots figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
+  .shots figure:first-child{grid-column:1/-1}
+  .shots figure:nth-child(3){grid-column:span 2}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .shots figure img{max-height:520px;object-fit:contain;object-position:left top}
+  details.faq{border:1px solid var(--line);padding:12px 16px;margin-top:8px;max-width:78ch}
+  details.faq summary{cursor:pointer;color:var(--text);font-weight:600}
+  details.faq p{color:var(--dim);margin-top:8px}
+  a.cta{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:9px 16px;text-decoration:none;font-family:var(--mono);font-size:13px;margin-top:14px}
+  a.cta:hover{background:var(--accent);color:#0f0e0c}
+  header{position:relative}
+  .nav{align-items:center}
+  .nav a.sup{color:var(--accent)}
+  .nav a.sup:hover,.nav a.sup[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
+  details.proj{display:inline-block;position:relative}
+  details.proj summary{list-style:none;cursor:pointer;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent}
+  details.proj summary::-webkit-details-marker{display:none}
+  details.proj summary::after{content:" \25BE"}
+  details.proj[open] summary,details.proj summary:hover,details.proj.cur summary{color:var(--text);border-color:var(--accent)}
+  details.proj .panel{position:absolute;top:100%;left:-120px;margin-top:8px;z-index:60;width:min(340px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:var(--bg,#0e0e0e);border:1px solid var(--line);padding:6px;display:grid;gap:2px}
+  details.proj .panel a{display:block;border:0;padding:10px 12px;color:var(--text)}
+  details.proj .panel a small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  details.proj .panel a:hover,details.proj .panel a[aria-current="page"]{background:rgba(255,122,26,.10)}
+  details.proj .panel hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+  @media (max-width:640px){
+    header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}
+    .nav{order:3;flex-basis:100%;margin:0;gap:22px;font-size:13px}
+    .lang{margin-left:auto}
+    details.proj{position:static}details.proj .panel{left:12px;right:12px;width:auto;margin-top:0}
+  }
+  footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>&gt;_</b> episode lab</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="index.html"><span data-t="n1">Home</span></a>
+      <details class="proj cur">
+        <summary><span data-t="n_proj">Projects</span></summary>
+        <div class="panel">
+          <a href="scripts.html"><span data-t="n2">TradingView scripts</span><small data-t="d2">8 Pine Script indicators</small></a>
+          <a href="hub.html"><span data-t="n3">Episode Hub</span><small data-t="d3">Chrome extension: ask several AI chats at once</small></a>
+          <a href="etv.html" aria-current="page"><span data-t="n4">ETV</span><small data-t="d4">Android IPTV player for M3U playlists</small></a>
+          <hr>
+          <a href="index.html#registry"><span data-t="n_all">All projects</span><small data-t="d_all">The full list of the lab</small></a>
+        </div>
+      </details>
+      <a class="sup" href="support.html"><span data-t="fsup">Support</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">EN</button>
+      <button type="button" data-l="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="tag" data-t="tag">Episode Lab / ETV</div>
+    <h1><span data-t="h1">Your playlists. Your TV.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">ETV is a free IPTV player for Android TV boxes and phones. It plays the M3U playlists you add yourself. The app contains no channels.</p>
+    <div class="stats" aria-label="Facts">
+      <div><b>M3U</b><span data-t="st1">Playlists</span></div>
+      <div><b>MPL</b><span data-t="st2">Licence 2.0</span></div>
+      <div><b>3</b><span data-t="st3">Languages</span></div>
+      <div><b>2</b><span data-t="st4">Builds</span></div>
+    </div>
+    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. ETV has no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="num">01 / <span data-t="s1n">What it does</span></div>
+      <h2 data-t="s1h">Features</h2>
+      <ul class="list">
+        <li><b data-t="f1h">Three ways to add a playlist</b><span data-t="f1">From a file on a USB stick or in storage, from a link (short links work too), or from a phone by scanning a QR code.</span></li>
+        <li><b data-t="f2h">Channels, favourites, recent</b><span data-t="f2">Channel groups, search, favourites (hold OK) and a list of recent channels.</span></li>
+        <li><b data-t="f3h">TV guide and archive</b><span data-t="f3">Programme information and playback of past programmes, when your provider supplies them.</span></li>
+        <li><b data-t="f4h">Player</b><span data-t="f4">Choose the audio track, subtitles, resolution and picture format. Two engines: Media3 and VLC. A stop timer asks “Are you still watching?”.</span></li>
+        <li><b data-t="f5h">Made for a remote</b><span data-t="f5">Works with a normal remote and with an air mouse. Up and down switch channels in the player.</span></li>
+        <li><b data-t="f6h">Sound on weak boxes</b><span data-t="f6">The normal mode mixes 5.1 and 7.1 sound down to stereo, which removes crackling on some boxes.</span></li>
+        <li><b data-t="f7h">Looks</b><span data-t="f7">Four home screens (menu with preview, grid, tiles, video first) and five accent colours. Russian, Ukrainian and English.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="g_n">Screens</span></div>
+      <h2 data-t="g_h">What it looks like</h2>
+      <div class="shots">
+        <figure><img src="img/etv-bar.png" alt="Player controls" loading="lazy"><figcaption data-t="g1">The bar under the picture while a channel plays.</figcaption></figure>
+        <figure><img src="img/etv-menu.png" alt="Main menu" loading="lazy"><figcaption data-t="g2">The main menu.</figcaption></figure>
+        <figure><img src="img/etv-settings.png" alt="Settings" loading="lazy"><figcaption data-t="g3">Settings, in tiles.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">03 / <span data-t="b_n">Builds</span></div>
+      <h2 data-t="b_h">Two builds</h2>
+      <ul class="list">
+        <li><b data-t="b1h">ETV</b><span data-t="b1">The player with playlists, archive, TV guide and all settings.</span></li>
+        <li><b data-t="b2h">ETV cam</b><span data-t="b2">The same player plus a camera window: a recorder or an IP camera appears in a small window over the channel, and you can swap the camera and the channel.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">04 / <span data-t="c_n">Settings</span></div>
+      <h2 data-t="c_h">Settings sections</h2>
+      <ul class="list">
+        <li><b data-t="c1h">Look</b><span data-t="c1">Language, home screen, accent colour.</span></li>
+        <li><b data-t="c2h">Player</b><span data-t="c2">Engine, buffer, seeking.</span></li>
+        <li><b data-t="c3h">Picture and Sound</b><span data-t="c3">TV mode, decoder, aspect. Audio track language and audio output.</span></li>
+        <li><b data-t="c4h">Playlists and guide</b><span data-t="c4">Channel lists, TV guide sources, an 18+ filter.</span></li>
+        <li><b data-t="c5h">Timer and start-up</b><span data-t="c5">Stop when idle, start on boot.</span></li>
+        <li><b data-t="c6h">Cameras (ETV cam)</b><span data-t="c6">Recorder or camera address, camera window and a test. You enter the login and password yourself.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">05 / <span data-t="i_n">Start</span></div>
+      <h2 data-t="i_h">How to install it</h2>
+      <ol class="steps">
+        <li><span data-t="i1">Download the APK file from the GitHub page of the project when it is published.</span></li>
+        <li><span data-t="i2">On the box or phone, allow installing apps from unknown sources for your file manager.</span></li>
+        <li><span data-t="i3">Open the APK and install it. Open ETV and choose Add playlist.</span></li>
+        <li><span data-t="i4">Add your playlist from a file, a link or a phone. Choose a channel and press OK.</span></li>
+      </ol>
+      <p class="repo" data-t="dl">The project is not on GitHub yet. The link will appear here when it is published.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">06 / <span data-t="s4n">Privacy</span></div>
+      <h2 data-t="s4h">Your data stays yours</h2>
+      <p class="repo" data-t="pv">ETV has no server of its own and sends nothing to the developer. It connects only to the playlist and guide addresses that you enter. Your playlists and settings stay on your device.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">07 / <span data-t="s6n">Support</span></div>
+      <h2 data-t="s6h">Support the project</h2>
+      <p class="repo" data-t="s6p">ETV is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
+      <a class="cta" href="support.html" data-t="s6a">Open the support page</a>
+    </div>
+  </section>
+</main>
+
+
+
+
+<footer>
+  <div class="wrap">
+    <nav class="links" aria-label="Links">
+      <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
+      <a href="support.html" data-t="fsup">Support</a>
+      <!-- Add later when the address exists: YouTube, Telegram -->
+    </nav>
+    <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
+    <span>&copy; 2026 Episode Lab</span>
+    <span data-t="foot">Names of AI services belong to their owners.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var T={
+    en:{},
+    ru:{
+      "n1": "Главная",
+      "n2": "Скрипты TradingView",
+      "n3": "Episode Hub",
+      "n4": "ETV",
+      "n_proj": "Проекты",
+      "d2": "8 индикаторов Pine Script",
+      "d3": "Расширение Chrome: спросить сразу несколько ИИ-чатов",
+      "d4": "IPTV-плеер для Android со списками M3U",
+      "n_all": "Все проекты",
+      "d_all": "Полный список лаборатории",
+      "fsup": "Поддержать",
+      "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
+      "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
+      "s6a": "Открыть страницу поддержки",
+      "s6h": "Поддержать проект",
+      "s6n": "Поддержка",
+      "tag": "Episode Lab / ETV",
+      "h1": "Ваши плейлисты. Ваше ТВ.",
+      "lead": "ETV — бесплатный IPTV-плеер для приставок Android TV и телефонов. Он воспроизводит списки M3U, которые вы добавляете сами. В приложении нет каналов.",
+      "st1": "Плейлисты",
+      "st2": "Лицензия 2.0",
+      "st3": "Языка",
+      "st4": "Сборки",
+      "nt": "Важно",
+      "nb": "Это эксперимент, показанный для ознакомления и личного использования. В ETV нет ни каналов, ни плейлистов. Вы добавляете свои и сами отвечаете за то, что смотрите. Используйте контент, который вам разрешено смотреть.",
+      "s1n": "Возможности",
+      "s1h": "Что умеет",
+      "f1h": "Три способа добавить плейлист",
+      "f1": "Из файла на флешке или в памяти, по ссылке (короткие ссылки тоже работают) или с телефона по QR-коду.",
+      "f2h": "Каналы, избранное, недавние",
+      "f2": "Группы каналов, поиск, избранное (удержание OK) и список недавних каналов.",
+      "f3h": "Телепрограмма и архив",
+      "f3": "Информация о передачах и просмотр прошедших передач, если их отдаёт ваш провайдер.",
+      "f4h": "Плеер",
+      "f4": "Выбор звуковой дорожки, субтитров, разрешения и формата картинки. Два движка: Media3 и VLC. Таймер остановки спрашивает «Вы ещё смотрите?».",
+      "f5h": "Под пульт",
+      "f5": "Работает с обычным пультом и с аэромышью. Вверх и вниз в плеере переключают каналы.",
+      "f6h": "Звук на слабых приставках",
+      "f6": "Обычный режим сводит звук 5.1 и 7.1 в стерео. Это убирает треск на некоторых приставках.",
+      "f7h": "Внешний вид",
+      "f7": "Четыре главных экрана (меню с превью, сетка, плитки, сразу видео) и пять цветов оформления. Русский, украинский и английский.",
+      "g_n": "Экраны",
+      "g_h": "Как это выглядит",
+      "g1": "Панель под картинкой при просмотре канала.",
+      "g2": "Главное меню.",
+      "g3": "Настройки плитками.",
+      "b_n": "Сборки",
+      "b_h": "Две сборки",
+      "b1h": "ETV",
+      "b1": "Плеер с плейлистами, архивом, телепрограммой и всеми настройками.",
+      "b2h": "ETV cam",
+      "b2": "Тот же плеер и окно камеры: регистратор или IP-камера показываются в маленьком окне поверх канала. Камеру и канал можно поменять местами.",
+      "c_n": "Настройки",
+      "c_h": "Разделы настроек",
+      "c1h": "Внешний вид",
+      "c1": "Язык, главный экран, цвет оформления.",
+      "c2h": "Плеер",
+      "c2": "Движок, буфер, перемотка.",
+      "c3h": "Картинка и звук",
+      "c3": "Режим ТВ, декодер, формат. Язык звуковой дорожки и выход звука.",
+      "c4h": "Плейлисты и программа",
+      "c4": "Списки каналов, источники телепрограммы, фильтр 18+.",
+      "c5h": "Таймер и запуск",
+      "c5": "Остановка при бездействии, запуск при включении.",
+      "c6h": "Камеры (ETV cam)",
+      "c6": "Адрес регистратора или камеры, окно камеры и проверка. Логин и пароль вы вводите сами.",
+      "i_n": "Старт",
+      "i_h": "Как установить",
+      "i1": "Скачайте файл APK со страницы проекта на GitHub, когда она будет опубликована.",
+      "i2": "На приставке или телефоне разрешите установку приложений из неизвестных источников для вашего файлового менеджера.",
+      "i3": "Откройте APK и установите его. Откройте ETV и выберите «Add playlist».",
+      "i4": "Добавьте плейлист из файла, по ссылке или с телефона. Выберите канал и нажмите OK.",
+      "dl": "Проекта пока нет на GitHub. Ссылка появится здесь после публикации.",
+      "s4n": "Приватность",
+      "s4h": "Ваши данные остаются у вас",
+      "pv": "У ETV нет собственного сервера, и он ничего не отправляет разработчику. Он соединяется только с адресами плейлистов и программы, которые вы ввели. Плейлисты и настройки остаются на вашем устройстве.",
+      "s6p": "ETV бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно."
+    }
+  };
+  var nodes=document.querySelectorAll("[data-t]");
+  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
+  function set(l){
+    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
+    document.documentElement.lang=l;
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
+    try{localStorage.setItem("el-lang",l)}catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
+  /* English first, always. Switch only if the visitor chose Russian before. */
+  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="ru")set("ru");
+})();
+
+/* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.getElementById("fx"),x=c.getContext("2d"),P=[],run=false,dpr=Math.min(window.devicePixelRatio||1,2);
+  var G=["\u2726","*",">","_","{","}","/","\u00b7"];
+  function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  function col(){return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#ff7a1a"}
+  function burst(px,py){
+    var n=14;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2,v=1.6+Math.random()*3.4;
+      P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,g:G[Math.floor(Math.random()*G.length)],
+              s:10+Math.random()*10,r:(Math.random()-.5)*.3,a:0,life:1,d:.016+Math.random()*.014});
+    }
+    if(!run){run=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    var k=col();x.fillStyle=k;x.textAlign="center";x.textBaseline="middle";
+    for(var i=P.length-1;i>=0;i--){
+      var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.985;p.a+=p.r;p.life-=p.d;
+      if(p.life<=0){P.splice(i,1);continue}
+      x.globalAlpha=Math.max(p.life,0);x.save();x.translate(p.x,p.y);x.rotate(p.a);
+      x.font=p.s+"px ui-monospace,Menlo,monospace";x.fillText(p.g,0,0);x.restore();
+    }
+    x.globalAlpha=1;
+    if(P.length)requestAnimationFrame(tick);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}
+  }
+  addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
+})();
+</script>
+<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
+</body>
+</html>
