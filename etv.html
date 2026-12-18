@@ -203,7 +203,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / ETV</div>
     <h1><span data-t="h1">Your playlists. Your TV.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">ETV is a free IPTV player for Android TV boxes and phones. It plays the M3U playlists you add yourself. The app contains no channels.</p>
+    <p class="lead" data-t="lead">ETV is a free IPTV player for Android TV boxes. It plays the M3U playlists you add yourself. The app contains no channels.</p>
     <div class="stats" aria-label="Facts">
       <div><b>M3U</b><span data-t="st1">Playlists</span></div>
       <div><b>MPL</b><span data-t="st2">Licence 2.0</span></div>
@@ -270,14 +270,16 @@
   <section>
     <div class="wrap">
       <div class="num">05 / <span data-t="i_n">Start</span></div>
-      <h2 data-t="i_h">How to install it</h2>
+      <h2 data-t="i_h">Requirements and installation</h2>
+      <p class="repo" data-t="rq">Android 7.0 or newer. The APK has only 32-bit ARM libraries (armeabi-v7a): most Android TV boxes with Amlogic, Allwinner or Rockchip chips run it, but it does not install on x86 devices. Tested on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). Phones are not tested.</p>
       <ol class="steps">
-        <li><span data-t="i1">Download the APK file from the GitHub page of the project when it is published.</span></li>
-        <li><span data-t="i2">On the box or phone, allow installing apps from unknown sources for your file manager.</span></li>
-        <li><span data-t="i3">Open the APK and install it. Open ETV and choose Add playlist.</span></li>
-        <li><span data-t="i4">Add your playlist from a file, a link or a phone. Choose a channel and press OK.</span></li>
+        <li><span data-t="i1">Download ETV.apk (or ETV-cam.apk) from the Releases page of the project on GitHub.</span></li>
+        <li><span data-t="i2">Copy the file to a USB stick or download it on the box. In the box settings allow installing apps from unknown sources for your file manager or browser.</span></li>
+        <li><span data-t="i3">Open the APK with a file manager and press Install. Open ETV and choose Add playlist.</span></li>
+        <li><span data-t="i4">Add your playlist from a file, a link or a phone (scan the QR code). Choose a channel and press OK, press OK again for full screen.</span></li>
       </ol>
-      <p class="repo" data-t="dl">The project is not on GitHub yet. The link will appear here when it is published.</p>
+      <p class="repo"><a href="https://github.com/Episode-lab/episode-tv/releases/latest" rel="noopener" data-t="lk1">Download ETV 1.0 (Releases)</a> · <a href="https://github.com/Episode-lab/episode-tv" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
+      <p class="repo" data-t="dl">The APK is signed with a debug key: it is made for your own box, not for an app store. To update, install the new APK over the old one.</p>
     </div>
   </section>
 
@@ -338,7 +340,7 @@
       "s6n": "Поддержка",
       "tag": "Episode Lab / ETV",
       "h1": "Ваши плейлисты. Ваше ТВ.",
-      "lead": "ETV — бесплатный IPTV-плеер для приставок Android TV и телефонов. Он воспроизводит списки M3U, которые вы добавляете сами. В приложении нет каналов.",
+      "lead": "ETV — бесплатный IPTV-плеер для приставок Android TV. Он воспроизводит списки M3U, которые вы добавляете сами. В приложении нет каналов.",
       "st1": "Плейлисты",
       "st2": "Лицензия 2.0",
       "st3": "Языка",
@@ -387,12 +389,15 @@
       "c6h": "Камеры (ETV cam)",
       "c6": "Адрес регистратора или камеры, окно камеры и проверка. Логин и пароль вы вводите сами.",
       "i_n": "Старт",
-      "i_h": "Как установить",
-      "i1": "Скачайте файл APK со страницы проекта на GitHub, когда она будет опубликована.",
-      "i2": "На приставке или телефоне разрешите установку приложений из неизвестных источников для вашего файлового менеджера.",
-      "i3": "Откройте APK и установите его. Откройте ETV и выберите «Add playlist».",
-      "i4": "Добавьте плейлист из файла, по ссылке или с телефона. Выберите канал и нажмите OK.",
-      "dl": "Проекта пока нет на GitHub. Ссылка появится здесь после публикации.",
+      "i_h": "Требования и установка",
+      "lk1": "Скачать ETV 1.0 (Releases)",
+      "lk2": "Исходный код на GitHub (MPL 2.0)",
+      "i1": "Скачайте ETV.apk (или ETV-cam.apk) на странице Releases проекта на GitHub.",
+      "i2": "Скопируйте файл на флешку или скачайте его на приставке. В настройках приставки разрешите установку из неизвестных источников для вашего файлового менеджера или браузера.",
+      "i3": "Откройте APK файловым менеджером и нажмите «Установить». Откройте ETV и выберите «Add playlist».",
+      "i4": "Добавьте плейлист из файла, по ссылке или с телефона (отсканируйте QR-код). Выберите канал и нажмите OK, ещё раз OK — на весь экран.",
+      "rq": "Android 7.0 или новее. В APK только 32-битные ARM-библиотеки (armeabi-v7a): большинство приставок Android TV на чипах Amlogic, Allwinner и Rockchip его запускают, но на устройствах x86 он не устанавливается. Проверено на Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9). Телефоны не проверялись.",
+      "dl": "APK подписан отладочным ключом: он сделан для вашей приставки, а не для магазина приложений. Для обновления установите новый APK поверх старого.",
       "s4n": "Приватность",
       "s4h": "Ваши данные остаются у вас",
       "pv": "У ETV нет собственного сервера, и он ничего не отправляет разработчику. Он соединяется только с адресами плейлистов и программы, которые вы ввели. Плейлисты и настройки остаются на вашем устройстве.",
