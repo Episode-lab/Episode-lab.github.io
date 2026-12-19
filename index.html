@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Episode Lab: a software design bureau</title>
 <meta name="description" content="Episode Lab is a software design bureau. We write software, free and paid. Some projects are open for developers to join.">
+<link rel="canonical" href="https://episode-lab.github.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Episode Lab">
+<meta property="og:title" content="Episode Lab: a software design bureau">
+<meta property="og:description" content="Episode Lab is a software design bureau. We write software, free and paid. Some projects are open for developers to join.">
+<meta property="og:url" content="https://episode-lab.github.io/">
+<meta property="og:image" content="https://episode-lab.github.io/avatar.png">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f0e0c">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -111,7 +120,7 @@
   .heroarea .hero a{pointer-events:auto}
   #orb{position:absolute;left:0;top:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
   #orb:active{cursor:grabbing}
-  @media (max-width:900px){.heroarea{min-height:520px}}
+  @media (max-width:900px) and (not ((max-height:500px) and (orientation:landscape))){.heroarea{display:block;min-height:0}.heroarea .hero{padding-bottom:12px}#orb{position:relative;display:block;width:100%;height:min(100vw,420px);margin-top:4px;-webkit-mask-image:none;mask-image:none;touch-action:pan-y}}
 </style>
 </head>
 <body>
@@ -181,7 +190,7 @@
             <dt data-t="k1">Platform</dt><dd data-t="v1">Chrome on desktop</dd>
             <dt data-t="k2">Output</dt><dd data-t="v2">Summary in the lead chat, each answer in the panel</dd>
             <dt data-t="k3">Languages</dt><dd data-t="v3">English, Russian</dd>
-            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/episode-hub/releases/latest" rel="noopener" data-t="v4">GitHub release, manual install</a></dd>
+            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/Episode-hub/releases/latest" rel="noopener" data-t="v4">GitHub release, manual install</a></dd>
           </dl>
           <a href="hub.html"><img src="img/hub-results.png" alt="Episode Hub side panel with answers from several chats" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
         </div>
@@ -313,6 +322,7 @@
 (function(){
   var c=document.getElementById("orb");if(!c)return;
   var x=c.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
+  var shortLand=window.matchMedia("(max-height:500px) and (orientation:landscape)");
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener("resize",size);
@@ -320,28 +330,30 @@
   function rnd(a,b){return a+Math.random()*(b-a)}
   var bodies=[ /* radius of body, orbit radius, tilt, speed, phase, dots, hue(0 accent / 1 light) */
     {R:.42,o:0,t:0,sp:0,ph:0,n:900,k:0},
-    {R:.07,o:.78,t:.35,sp:.006,ph:0.5,n:70,k:1},
-    {R:.12,o:1.05,t:-.25,sp:.004,ph:2.2,n:140,k:0},
-    {R:.09,o:1.35,t:.6,sp:-.0035,ph:4.1,n:100,k:1},
-    {R:.17,o:1.7,t:-.45,sp:.0026,ph:1.3,n:220,k:0},
+    {R:.07,o:.78,t:.35,sp:.006,ph:0.5,n:70,k:1,name:"TradingView",c:"#4da6ff",url:"scripts.html"},
+    {R:.12,o:1.05,t:-.25,sp:.004,ph:2.2,n:140,k:0,name:"ETV",c:"#3ddc97",url:"etv.html"},
+    {R:.09,o:1.35,t:.6,sp:-.0035,ph:4.1,n:100,k:1,name:"Episode Hub",c:"#a78bfa",url:"hub.html"},
+    {R:.17,o:1.7,t:-.45,sp:.0026,ph:1.3,n:220,k:0,name:"Episode Terminal",c:"#ffd166",url:"https://episode-lab.github.io/Episode-terminal-demo/"},
     {R:.06,o:2.05,t:.2,sp:.002,ph:5.4,n:60,k:1}
   ];
   bodies.forEach(function(b){b.p=sph(b.n);b.spin=rnd(0,6)});
   var belt=[],stars=[],i;
   for(i=0;i<260;i++){var a=rnd(0,6.283),r=rnd(1.45,1.6);belt.push([Math.cos(a)*r,rnd(-.025,.025),Math.sin(a)*r])}
   for(i=0;i<220;i++){var u=rnd(0,6.283),v=Math.acos(rnd(-1,1)),r2=rnd(2.6,3.4);stars.push([Math.sin(v)*Math.cos(u)*r2,Math.cos(v)*r2,Math.sin(v)*Math.sin(u)*r2])}
-  var ay=0.5,ax=-0.5,vy=0.0025,vx=0,drag=false,lx=0,ly=0;
+  var ay=0.5,ax=-0.5,vy=0.0025,vx=0,drag=false,lx=0,ly=0,moved=0,hov=null;
+  function hit(e){var r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=null;bodies.forEach(function(b){if(b.name&&Math.hypot(mx-b.sx,my-b.sy)<b.sr)f=b});return f}
   function rot(p,a,b){var cy=Math.cos(a),sy=Math.sin(a),cx=Math.cos(b),sx=Math.sin(b);
     var X=p[0]*cy+p[2]*sy,Z=-p[0]*sy+p[2]*cy,Y=p[1]*cx-Z*sx;Z=p[1]*sx+Z*cx;return [X,Y,Z]}
   function col(){return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#ff7a1a"}
   function frame(){
     x.clearRect(0,0,W,H);
-    var k=col(),mob=W<700,S=Math.min(W*(mob?.26:.2),H*.34),cx=W*(mob?.5:.7),cy=H*(mob?.76:.5),list=[];
-    function put(p,s,m){var q=rot(p,ay,ax);list.push({x:q[0],y:q[1],z:q[2],s:s,m:m})}
+    var k=col(),mob=W<900&&!shortLand.matches,S=mob?Math.min(W*.23,H*.25):Math.min(W*.24,H*.4),cx=W*(mob?.5:.7),cy=H*(mob?.5:.5),list=[];
+    function put(p,s,m,c){var q=rot(p,ay,ax);list.push({x:q[0],y:q[1],z:q[2],s:s,m:m,c:c})}
     bodies.forEach(function(b){
       b.ph+=b.sp;b.spin+=.004;
       var ctr=[Math.cos(b.ph)*b.o,Math.sin(b.ph)*b.o*Math.sin(b.t),Math.sin(b.ph)*b.o*Math.cos(b.t)];
-      b.p.forEach(function(p){var l=rot(p,b.spin,0);put([ctr[0]+l[0]*b.R,ctr[1]+l[1]*b.R,ctr[2]+l[2]*b.R],1.1+b.R*1.7,b.k)});
+      if(b.name){var q0=rot(ctr,ay,ax);b.sx=cx+q0[0]*S;b.sy=cy+q0[1]*S;b.sr=Math.max(W<900?24:18,b.R*S+10)}
+      b.p.forEach(function(p){var l=rot(p,b.spin,0),z=b.o?1:1+.035*Math.sin(Date.now()/420);put([ctr[0]+l[0]*b.R*z,ctr[1]+l[1]*b.R*z,ctr[2]+l[2]*b.R*z],1.1+b.R*1.7,b.k,b.c)});
       if(b.o){x.beginPath();for(var j=0;j<=120;j++){var a=j/120*6.283,q=rot([Math.cos(a)*b.o,Math.sin(a)*b.o*Math.sin(b.t),Math.sin(a)*b.o*Math.cos(b.t)],ay,ax);
         var px=cx+q[0]*S,py=cy+q[1]*S;j?x.lineTo(px,py):x.moveTo(px,py)}
         x.strokeStyle=k;x.globalAlpha=.16;x.lineWidth=1;x.stroke()}
@@ -349,19 +361,28 @@
     belt.forEach(function(p){put(p,1.1,1)});
     stars.forEach(function(p){put(p,.9,2)});
     list.sort(function(a,b){return a.z-b.z});
+    var pu=reduce?0:Math.sin(Date.now()/420),sr=S*bodies[0].R,g=x.createRadialGradient(cx,cy,0,cx,cy,sr*(1.05+.08*pu));
+    g.addColorStop(0,"rgba(255,190,110,"+(.55+.25*pu)+")");g.addColorStop(.5,"rgba(255,122,26,"+(.2+.12*pu)+")");g.addColorStop(1,"rgba(255,122,26,0)");
+    x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.arc(cx,cy,sr*1.2,0,6.2832);x.fill();
     list.forEach(function(d){
       var depth=(d.z+3.4)/6.8; var al=d.m===2?.18+.25*depth:(.2+.5*depth);
-      x.globalAlpha=al;x.fillStyle=d.m?"#ece8df":k;
+      x.globalAlpha=al;x.fillStyle=d.c||(d.m?"#ece8df":k);
       x.beginPath();x.arc(cx+d.x*S,cy+d.y*S,d.s*(.8+.5*depth),0,6.2832);x.fill()});
+    x.globalAlpha=1;
+    x.font="500 "+(W<900?12:13)+"px system-ui,sans-serif";x.textAlign="center";x.fillStyle="#ece8df";
+    bodies.forEach(function(b){if(!b.name)return;
+      x.globalAlpha=b===hov?1:.8;
+      var tw=x.measureText(b.name).width,lx=Math.max(tw/2+6,Math.min(W-tw/2-6,b.sx));x.lineWidth=3;x.strokeStyle="#0d0d0d";x.strokeText(b.name,lx,b.sy-b.sr-4);x.fillText(b.name,lx,b.sy-b.sr-4);
+      if(b===hov){x.strokeStyle=b.c||k;x.lineWidth=1.5;x.beginPath();x.arc(b.sx,b.sy,b.sr,0,6.2832);x.stroke()}});
     x.globalAlpha=1;
     if(!drag){ay+=vy;ax+=vx;vx*=.96;vy+=(0.0025-vy)*.02;ax+=(-0.5-ax)*.004}
     if(!reduce)requestAnimationFrame(frame)
   }
-  c.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;try{c.setPointerCapture(e.pointerId)}catch(_){}});
-  c.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  c.addEventListener("pointerdown",function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener("pointermove",function(e){if(!drag){hov=hit(e);c.style.cursor=hov?"pointer":"grab";if(reduce)frame();return}var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
     ay+=dx*.008;ax+=dy*.008;vy=dx*.008;vx=dy*.008;if(reduce)frame()});
   function up(){drag=false}
-  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+  c.addEventListener("pointerup",function(e){var was=moved<6;up();if(was){var b=hit(e);if(b)location.href=b.url}});c.addEventListener("pointercancel",up);
   frame();
 })();
 </script>
