@@ -231,7 +231,7 @@
     <div class="wrap">
       <div class="num">01 / <span data-t="s1n">Donate</span></div>
       <h2 data-t="s1h">Choose a network</h2>
-      <div class="nets" role="group" aria-label="Network"><button type="button" data-net="btc" aria-pressed="true">Bitcoin</button><button type="button" data-net="trx" aria-pressed="false">USDT · TRC-20</button><button type="button" data-net="ton" aria-pressed="false">TON</button></div>
+      <div class="nets" role="group" aria-label="Network"><button type="button" data-net="btc" aria-pressed="true">Bitcoin</button><button type="button" data-net="trx" aria-pressed="false">USDT · TRC-20</button><button type="button" data-net="eth" aria-pressed="false">USDT · ERC-20</button><button type="button" data-net="ton" aria-pressed="false">USDT · TON</button></div>
       <div class="pay on" id="pay-btc" data-addr="">
         <div class="qr empty" id="qr-btc"><span data-t="qrsoon">QR code appears when the address is set</span></div>
         <div>
@@ -244,16 +244,25 @@
       <div class="pay" id="pay-trx" data-addr="">
         <div class="qr empty" id="qr-trx"><span data-t="qrsoon">QR code appears when the address is set</span></div>
         <div>
-          <div class="net" data-t="net_trx">Network: TRON (TRC-20)</div>
+          <div class="net" data-t="net_trx">Network: TRON (TRC-20), USDT only</div>
           <div class="addr empty" id="ad-trx" data-t="adsoon">The address is not set yet.</div>
           <button type="button" class="copy" id="cp-trx" disabled data-t="copy">Copy address</button>
+          <p class="note" data-t="qrnote">The QR code holds the address only. Enter the amount in your wallet.</p>
+        </div>
+      </div>
+      <div class="pay" id="pay-eth" data-addr="">
+        <div class="qr empty" id="qr-eth"><span data-t="qrsoon">QR code appears when the address is set</span></div>
+        <div>
+          <div class="net" data-t="net_eth">Network: Ethereum (ERC-20), USDT only</div>
+          <div class="addr empty" id="ad-eth" data-t="adsoon">The address is not set yet.</div>
+          <button type="button" class="copy" id="cp-eth" disabled data-t="copy">Copy address</button>
           <p class="note" data-t="qrnote">The QR code holds the address only. Enter the amount in your wallet.</p>
         </div>
       </div>
       <div class="pay" id="pay-ton" data-addr="">
         <div class="qr empty" id="qr-ton"><span data-t="qrsoon">QR code appears when the address is set</span></div>
         <div>
-          <div class="net" data-t="net_ton">Network: TON</div>
+          <div class="net" data-t="net_ton">Network: TON, USDT only</div>
           <div class="addr empty" id="ad-ton" data-t="adsoon">The address is not set yet.</div>
           <button type="button" class="copy" id="cp-ton" disabled data-t="copy">Copy address</button>
           <p class="note" data-t="qrnote">The QR code holds the address only. Enter the amount in your wallet.</p>
@@ -294,7 +303,7 @@
 
 <script>
 // Donation addresses. Leave an address empty until the real wallet is ready: an empty address shows no QR code.
-var WALLETS={btc:"",trx:"",ton:""};
+var WALLETS={btc:"bc1qqgwq2wy47vcskw2u6q66tmszvpq3xh96jse8xj",trx:"TMYwE9brDxgv5AvZ5dUVHLZLgYvAbpDgbT",eth:"0x2767cadFd84266Ba4983e0220914367457026308",ton:"UQBOT5vKnuvbMjH9vz_W_Z2G5IEK9WtBUmGUWmCbaslE6dis"};
 </script>
 <script>
 //---------------------------------------------------------------------
@@ -2640,8 +2649,9 @@ var qrcode = function() {
       "copy": "Скопировать адрес",
       "qrnote": "В QR-коде только адрес. Сумму введите в своём кошельке.",
       "net_btc": "Сеть: Bitcoin (BTC)",
-      "net_trx": "Сеть: TRON (TRC-20)",
-      "net_ton": "Сеть: TON",
+      "net_trx": "Сеть: TRON (TRC-20), только USDT",
+      "net_eth": "Сеть: Ethereum (ERC-20), только USDT",
+      "net_ton": "Сеть: TON, только USDT",
       "s2n": "Безопасность",
       "s2h": "Перед отправкой",
       "l1h": "Та же сеть",
