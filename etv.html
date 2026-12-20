@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ETV — Episode Lab</title>
-<meta name="description" content="ETV is a free IPTV player for Android with M3U playlists, TV guide and archive. Episode Lab.">
+<title>IPTV Player Toolkit: M3U IPTV players for Android TV, Android and Mac | Episode Lab</title>
+<meta name="description" content="IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.">
 <link rel="canonical" href="https://episode-lab.github.io/etv.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="ETV — Episode Lab">
-<meta property="og:description" content="ETV is a free IPTV player for Android with M3U playlists, TV guide and archive. Episode Lab.">
+<meta property="og:title" content="IPTV Player Toolkit: M3U IPTV players for Android TV, Android and Mac | Episode Lab">
+<meta property="og:description" content="IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.">
 <meta property="og:url" content="https://episode-lab.github.io/etv.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -181,6 +181,33 @@
   }
   footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "IPTV Player Toolkit",
+ "alternateName": [
+  "ETV",
+  "ETV cam",
+  "ETV for Mac"
+ ],
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Android 7.0 or newer, macOS 13 or newer",
+ "url": "https://episode-lab.github.io/etv.html",
+ "description": "IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Episode Lab",
+  "url": "https://episode-lab.github.io/"
+ }
+}
+</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -192,9 +219,9 @@
       <details class="proj cur">
         <summary><span data-t="n_proj">Projects</span></summary>
         <div class="panel">
-          <a href="scripts.html"><span data-t="n2">TradingView scripts</span><small data-t="d2">8 Pine Script indicators</small></a>
-          <a href="hub.html"><span data-t="n3">Episode Hub</span><small data-t="d3">Chrome extension: ask several AI chats at once</small></a>
-          <a href="etv.html" aria-current="page"><span data-t="n4">ETV</span><small data-t="d4">Android IPTV player for M3U playlists</small></a>
+          <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 indicator suite: moving averages, support and resistance, order flow</small></a>
+          <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome extension: ask ChatGPT, Claude, Gemini and more at once</small></a>
+          <a href="etv.html" aria-current="page"><span data-t="n4">IPTV Player Toolkit</span><small data-t="d4">M3U IPTV players for Android TV, Android and Mac</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Closed SaaS terminal for crypto traders. Demo online</small></a>
           <hr>
           <a href="index.html#registry"><span data-t="n_all">All projects</span><small data-t="d_all">The full list of the lab</small></a>
@@ -211,17 +238,29 @@
 
 <main id="top">
   <div class="wrap hero">
-    <div class="tag" data-t="tag">Episode Lab / ETV</div>
-    <h1><span data-t="h1">Your playlists. Your TV.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">ETV is a free IPTV player for Android TV boxes. It plays the M3U playlists you add yourself. The app contains no channels.</p>
+    <div class="tag" data-t="tag">Episode Lab / IPTV Player Toolkit</div>
+    <h1><span data-t="h1">IPTV players for your own playlists.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">IPTV Player Toolkit is a set of free IPTV players for the M3U and M3U8 playlists you add yourself: ETV for Android TV and TV boxes, ETV cam and ETV for Mac. The apps contain no channels.</p>
     <div class="stats" aria-label="Facts">
       <div><b>M3U</b><span data-t="st1">Playlists</span></div>
       <div><b>MPL</b><span data-t="st2">Licence 2.0</span></div>
       <div><b>3</b><span data-t="st3">Languages</span></div>
-      <div><b>2</b><span data-t="st4">Builds</span></div>
+      <div><b>3</b><span data-t="st4">Apps</span></div>
     </div>
     <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. ETV has no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <div class="num">00 / <span data-t="dv_n">Devices</span></div>
+      <h2 data-t="dv_h">Which device is supported</h2>
+      <ul class="list">
+        <li><b data-t="dv1h">Android TV and TV boxes</b><span data-t="dv1">ETV and ETV cam run on Android 7.0 or newer. They are made for a remote or an air mouse. Tested on boxes with Amlogic S905W2, Allwinner H618 and Allwinner H6 chips.</span></li>
+        <li><b data-t="dv2h">Android phones and tablets</b><span data-t="dv2">ETV installs on Android 7.0 or newer, but it is designed for a TV remote. Phones are not tested. A phone without 32-bit ARM support cannot install it.</span></li>
+        <li><b data-t="dv3h">Mac, Intel and Apple Silicon</b><span data-t="dv3">ETV for Mac runs on macOS 13 Ventura or newer. It is a universal build for older Intel Macs that run macOS 13 and for new Apple Silicon Macs. macOS 12 and older are not supported.</span></li>
+      </ul>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -254,10 +293,11 @@
   <section>
     <div class="wrap">
       <div class="num">03 / <span data-t="b_n">Builds</span></div>
-      <h2 data-t="b_h">Two builds</h2>
+      <h2 data-t="b_h">Three apps</h2>
       <ul class="list">
         <li><b data-t="b1h">ETV</b><span data-t="b1">The player with playlists, archive, TV guide and all settings.</span></li>
         <li><b data-t="b2h">ETV cam</b><span data-t="b2">The same player plus a camera window: a recorder or an IP camera appears in a small window over the channel, and you can swap the camera and the channel.</span></li>
+        <li><b data-t="b3h">ETV for Mac</b><span data-t="b3">A player for macOS 13 or newer on Intel and Apple Silicon. It plays M3U playlists, shows the XMLTV guide and has keyboard control.</span></li>
       </ul>
     </div>
   </section>
@@ -288,7 +328,7 @@
         <li><span data-t="i3">Open the APK with a file manager and press Install. Open ETV and choose Add playlist.</span></li>
         <li><span data-t="i4">Add your playlist from a file, a link or a phone (scan the QR code). Choose a channel and press OK, press OK again for full screen.</span></li>
       </ol>
-      <p class="repo"><a href="https://github.com/Episode-lab/Episode-tv/releases/latest" rel="noopener" data-t="lk1">Download ETV 1.0 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-tv" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
+      <p class="repo"><a href="https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest" rel="noopener" data-t="lk1">Download ETV 1.0 (Releases)</a> · <a href="https://github.com/Episode-lab/IPTV-Player-Toolkit" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
       <p class="repo" data-t="dl">The APK is signed with a debug key: it is made for your own box, not for an app store. To update, install the new APK over the old one.</p>
     </div>
   </section>
@@ -332,14 +372,35 @@
   var T={
     en:{},
     ru:{
+      "tag": "Episode Lab / IPTV Player Toolkit",
+      "h1": "IPTV-плееры для ваших плейлистов.",
+      "lead": "IPTV Player Toolkit — набор бесплатных IPTV-плееров для списков M3U и M3U8, которые вы добавляете сами: ETV для Android TV и приставок, ETV cam и ETV for Mac. В приложениях нет каналов.",
+      "st4": "Приложения",
+      "b_h": "Три приложения",
+      "b3h": "ETV for Mac",
+      "b3": "Плеер для macOS 13 или новее на Intel и Apple Silicon. Он играет списки M3U, показывает телепрограмму XMLTV и управляется с клавиатуры.",
+      "dv_n": "Устройства",
+      "dv_h": "Какие устройства подходят",
+      "dv1h": "Android TV и приставки",
+      "dv1": "ETV и ETV cam работают на Android 7.0 или новее. Они рассчитаны на пульт или аэромышь. Проверено на приставках с чипами Amlogic S905W2, Allwinner H618 и Allwinner H6.",
+      "dv2h": "Телефоны и планшеты Android",
+      "dv2": "ETV устанавливается на Android 7.0 или новее, но рассчитан на пульт ТВ. Телефоны не проверялись. На телефон без поддержки 32-битного ARM он не установится.",
+      "dv3h": "Mac, Intel и Apple Silicon",
+      "dv3": "ETV for Mac работает на macOS 13 Ventura или новее. Это универсальная сборка для старых Mac с Intel, на которых работает macOS 13, и для новых Mac с Apple Silicon. macOS 12 и старее не поддерживаются.",
+      "n2": "TradingView Edge Pack",
+      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
+      "n3": "Multi-LLM Chat Hub",
+      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
+      "n4": "IPTV Player Toolkit",
+      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
       "n1": "Главная",
-      "n2": "Скрипты TradingView",
-      "n3": "Episode Hub",
-      "n4": "ETV",
+      
+      
+      
       "n_proj": "Проекты",
-      "d2": "8 индикаторов Pine Script",
-      "d3": "Расширение Chrome: спросить сразу несколько ИИ-чатов",
-      "d4": "IPTV-плеер для Android со списками M3U",
+      
+      
+      
       "n5": "Crypto Terminal",
       "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
       "n_all": "Все проекты",
@@ -350,13 +411,13 @@
       "s6a": "Открыть страницу доната",
       "s6h": "Угостить разработчика кофе",
       "s6n": "Донат",
-      "tag": "Episode Lab / ETV",
-      "h1": "Ваши плейлисты. Ваше ТВ.",
-      "lead": "ETV — бесплатный IPTV-плеер для приставок Android TV. Он воспроизводит списки M3U, которые вы добавляете сами. В приложении нет каналов.",
+      
+      
+      
       "st1": "Плейлисты",
       "st2": "Лицензия 2.0",
       "st3": "Языка",
-      "st4": "Сборки",
+      
       "nt": "Важно",
       "nb": "Это эксперимент, показанный для ознакомления и личного использования. В ETV нет ни каналов, ни плейлистов. Вы добавляете свои и сами отвечаете за то, что смотрите. Используйте контент, который вам разрешено смотреть.",
       "s1n": "Возможности",
@@ -381,7 +442,7 @@
       "g2": "Главное меню.",
       "g3": "Настройки плитками.",
       "b_n": "Сборки",
-      "b_h": "Две сборки",
+      
       "b1h": "ETV",
       "b1": "Плеер с плейлистами, архивом, телепрограммой и всеми настройками.",
       "b2h": "ETV cam",

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradingView scripts | Episode Lab</title>
-<meta name="description" content="Eight Pine Script v6 indicators from Episode Lab: reversal, density, pressure, balance, liquidity, narrative, macro and setup.">
+<title>TradingView Edge Pack: Pine Script v6 indicator suite | Episode Lab</title>
+<meta name="description" content="TradingView Edge Pack is a free Pine Script v6 indicator suite with eight scripts: moving averages, momentum, support and resistance, supply and demand zones, order flow, liquidity, macro regime and trade plans. Episode Lab.">
 <link rel="canonical" href="https://episode-lab.github.io/scripts.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="TradingView scripts | Episode Lab">
-<meta property="og:description" content="Eight Pine Script v6 indicators from Episode Lab: reversal, density, pressure, balance, liquidity, narrative, macro and setup.">
+<meta property="og:title" content="TradingView Edge Pack: Pine Script v6 indicator suite | Episode Lab">
+<meta property="og:description" content="TradingView Edge Pack is a free Pine Script v6 indicator suite with eight scripts: moving averages, momentum, support and resistance, supply and demand zones, order flow, liquidity, macro regime and trade plans. Episode Lab.">
 <meta property="og:url" content="https://episode-lab.github.io/scripts.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -156,6 +156,23 @@
   }
   footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "TradingView Edge Pack",
+ "programmingLanguage": "Pine Script v6",
+ "codeRepository": "https://github.com/Episode-lab/TradingView-Edge-Pack",
+ "url": "https://episode-lab.github.io/scripts.html",
+ "description": "TradingView Edge Pack is a free Pine Script v6 indicator suite with eight scripts: moving averages, momentum, support and resistance, supply and demand zones, order flow, liquidity, macro regime and trade plans. Episode Lab.",
+ "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+ "author": {
+  "@type": "Organization",
+  "name": "Episode Lab",
+  "url": "https://episode-lab.github.io/"
+ }
+}
+</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -167,9 +184,9 @@
       <details class="proj cur">
         <summary><span data-t="n_proj">Projects</span></summary>
         <div class="panel">
-          <a href="scripts.html" aria-current="page"><span data-t="n2">TradingView scripts</span><small data-t="d2">8 Pine Script indicators</small></a>
-          <a href="hub.html"><span data-t="n3">Episode Hub</span><small data-t="d3">Chrome extension: ask several AI chats at once</small></a>
-          <a href="etv.html"><span data-t="n4">ETV</span><small data-t="d4">Android IPTV player for M3U playlists</small></a>
+          <a href="scripts.html" aria-current="page"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 indicator suite: moving averages, support and resistance, order flow</small></a>
+          <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome extension: ask ChatGPT, Claude, Gemini and more at once</small></a>
+          <a href="etv.html"><span data-t="n4">IPTV Player Toolkit</span><small data-t="d4">M3U IPTV players for Android TV, Android and Mac</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Closed SaaS terminal for crypto traders. Demo online</small></a>
           <hr>
           <a href="index.html#registry"><span data-t="n_all">All projects</span><small data-t="d_all">The full list of the lab</small></a>
@@ -186,9 +203,9 @@
 
 <main id="top">
   <div class="wrap hero">
-    <div class="tag" data-t="tag">Episode Lab / TradingView</div>
-    <h1><span data-t="h1">Eight indicators for your chart.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Pine Script v6 scripts. Each one shows market context. None of them is a complete trading system.</p>
+    <div class="tag" data-t="tag">Episode Lab / TradingView Edge Pack</div>
+    <h1><span data-t="h1">TradingView Edge Pack: eight indicators for your chart.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">TradingView Edge Pack is a Pine Script v6 indicator suite for crypto charts. Each script shows market context. None of them is a complete trading system.</p>
     <div class="stats" aria-label="Facts">
       <div><b>8</b><span data-t="st1">Scripts</span></div>
       <div><b>v6</b><span data-t="st2">Pine version</span></div>
@@ -197,6 +214,26 @@
     </div>
     <div class="notice"><b data-t="nt">Important</b><span data-t="nb">These scripts are provided for personal use and research. They are not financial advice and they do not guarantee profit. Any statistics or results on the chart are calculated on historical data and do not guarantee future results. Markets change. TradingView may also object to the load that some scripts put on the chart engine.</span></div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <div class="num">00 / <span data-t="an_n">Analysis</span></div>
+      <h2 data-t="an_h">What the indicators analyse</h2>
+      <ul class="list">
+        <li><b data-t="an1h">Moving averages and smoothing</b><span data-t="an1">SMA, EMA, RMA (Wilder), ALMA and linear regression smooth momentum, volume and pressure readings. Scripts: Episode 1, 2, 3, 4, 5, 6 and 8.</span></li>
+        <li><b data-t="an2h">Momentum and oscillators</b><span data-t="an2">A stretched momentum state with a trigger line (crossover and crossunder), plus RSI and MFI inside the pressure dashboard. Scripts: Episode 1 and 3.</span></li>
+        <li><b data-t="an3h">Volatility and statistics</b><span data-t="an3">Standard deviation, ATR, probability-style readings of volume and range, kurtosis and a regime-memory reading (persistent or mean-reverting). Scripts: Episode 2, 3, 4, 5 and 6.</span></li>
+        <li><b data-t="an4h">Volume analysis</b><span data-t="an4">Unusual volume against range. It separates expansion events from absorption events. Scripts: Episode 2 and 4.</span></li>
+        <li><b data-t="an5h">Support and resistance, supply and demand zones</b><span data-t="an5">Zones built from confirmed swing points. Each zone gets a score from price reaction, volume context, touches and age. Breakouts and retests of zones. Scripts: Episode 8 and 6.</span></li>
+        <li><b data-t="an6h">Order blocks and market structure</b><span data-t="an6">Structural zones and order blocks in one context panel. Script: Episode 6.</span></li>
+        <li><b data-t="an7h">Order flow</b><span data-t="an7">Balance between spot and perpetual venues: dominance, climax, absorption and ignition. Native footprint is optional and needs a paid TradingView plan. Scripts: Episode 4 and 6.</span></li>
+        <li><b data-t="an8h">Liquidity</b><span data-t="an8">Liquidation-density zones around confirmed pivots, with states: magnet, testing, absorption, loaded. Scripts: Episode 5 and 6.</span></li>
+        <li><b data-t="an9h">Multi-timeframe pressure and correlation</b><span data-t="an9">A pressure score per timeframe, BTC and ETH correlation and a sentiment-style score. Scripts: Episode 3 and 6.</span></li>
+        <li><b data-t="an10h">Macro regime</b><span data-t="an10">Interest rate, inflation, real yield, debt, GDP and M2 combined into one 0-100 risk score. Script: Episode 7.</span></li>
+        <li><b data-t="an11h">Trade plan and alerts</b><span data-t="an11">BUY and SELL setups with entry, stop-loss and take-profit lines. Alerts for the full life of a setup. Statistics come from historical simulation only. Script: Episode 8.</span></li>
+      </ul>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -285,7 +322,7 @@
       <div class="num">02 / <span data-t="s1n">Repository</span></div>
       <h2 data-t="s1h">Source code</h2>
       <p class="repo" data-t="rp">The repository is public on GitHub. It holds the script files, a page for each script, a README in two languages and the MPL 2.0 licence.</p>
-      <p class="repo"><a href="https://github.com/Episode-lab/Episode-tradingview">github.com/Episode-lab/Episode-tradingview</a></p>
+      <p class="repo"><a href="https://github.com/Episode-lab/TradingView-Edge-Pack">github.com/Episode-lab/TradingView-Edge-Pack</a></p>
     </div>
   </section>
 </main>
@@ -321,6 +358,39 @@
   var T={
     en:{},
     ru:{
+      "tag": "Episode Lab / TradingView Edge Pack",
+      "h1": "TradingView Edge Pack: восемь индикаторов для графика.",
+      "lead": "TradingView Edge Pack — набор индикаторов Pine Script v6 для крипто-графиков. Каждый скрипт показывает контекст рынка. Ни один не является готовой торговой системой.",
+      "an_n": "Анализ",
+      "an_h": "Что анализируют индикаторы",
+      "an1h": "Скользящие средние и сглаживание",
+      "an1": "SMA, EMA, RMA (по Уайлдеру), ALMA и линейная регрессия сглаживают показания импульса, объёма и давления. Скрипты: Episode 1, 2, 3, 4, 5, 6 и 8.",
+      "an2h": "Импульс и осцилляторы",
+      "an2": "Растянутое состояние импульса и сигнальная линия (пересечения вверх и вниз), а также RSI и MFI в панели давления. Скрипты: Episode 1 и 3.",
+      "an3h": "Волатильность и статистика",
+      "an3": "Стандартное отклонение, ATR, вероятностные оценки объёма и диапазона, эксцесс и «память режима» (устойчивое или возвратное движение). Скрипты: Episode 2, 3, 4, 5 и 6.",
+      "an4h": "Анализ объёма",
+      "an4": "Необычный объём относительно диапазона. Скрипт отделяет события расширения от событий поглощения. Скрипты: Episode 2 и 4.",
+      "an5h": "Поддержка и сопротивление, зоны спроса и предложения",
+      "an5": "Зоны строятся по подтверждённым свингам. Каждая зона получает оценку по реакции цены, объёму, касаниям и возрасту. Пробои и ретесты зон. Скрипты: Episode 8 и 6.",
+      "an6h": "Ордер-блоки и рыночная структура",
+      "an6": "Структурные зоны и ордер-блоки в одной панели контекста. Скрипт: Episode 6.",
+      "an7h": "Поток ордеров",
+      "an7": "Баланс между спотом и бессрочными контрактами: доминирование, кульминация, поглощение и разгон. Нативный футпринт необязателен и требует платного плана TradingView. Скрипты: Episode 4 и 6.",
+      "an8h": "Ликвидность",
+      "an8": "Зоны плотности ликвидаций вокруг подтверждённых пивотов и их состояния: магнит, тест, поглощение, заряжена. Скрипты: Episode 5 и 6.",
+      "an9h": "Давление по таймфреймам и корреляция",
+      "an9": "Оценка давления по каждому таймфрейму, корреляция с BTC и ETH и оценка настроения. Скрипты: Episode 3 и 6.",
+      "an10h": "Макро-режим",
+      "an10": "Ставка, инфляция, реальная доходность, долг, ВВП и M2 сводятся в одну оценку риска 0–100. Скрипт: Episode 7.",
+      "an11h": "План сделки и оповещения",
+      "an11": "Сетапы BUY и SELL с линиями входа, стоп-лосса и тейк-профита. Оповещения на весь срок жизни сетапа. Статистика — только по историческому моделированию. Скрипт: Episode 8.",
+      "n2": "TradingView Edge Pack",
+      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
+      "n3": "Multi-LLM Chat Hub",
+      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
+      "n4": "IPTV Player Toolkit",
+      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
       "e1r_p": "Показывает возможные развороты на закрытом баре. Объединяет растянутый импульс, переход триггерной линии и фильтр направленного давления.",
       "e2a_p": "Находит необычное поведение объёма и диапазона. Отделяет расширение от поглощения.",
       "e3p_p": "Панель давления по нескольким таймфреймам с контекстом корреляции BTC и ETH.",
@@ -333,11 +403,11 @@
       "e7m_p": "Панель макро-режима: ставка, инфляция, реальная доходность, долг, ВВП и M2 с одной оценкой риска 0-100.",
       "e8s_p": "Отмечает BUY и SELL сетапы от подтверждённых зон. Рисует план сделки и отправляет алерты. Статистика в панели считается только по истории.",
       "n1": "Главная",
-      "n2": "Скрипты TradingView",
-      "n3": "Episode Hub",
-      "tag": "Episode Lab / TradingView",
-      "h1": "Восемь индикаторов для графика.",
-      "lead": "Скрипты на Pine Script v6. Каждый показывает контекст рынка. Ни один не является готовой торговой системой.",
+      
+      
+      
+      
+      
       "nt": "Важно",
       "nb": "Скрипты предоставлены для личного использования и исследований. Это не финансовая рекомендация, и они не гарантируют прибыль. Статистика и результаты на графике считаются на истории и не гарантируют будущего результата. Рынок может измениться. У TradingView могут быть претензии к нагрузке некоторых скриптов на движок графика.",
       "s0n": "Список",
@@ -347,14 +417,14 @@
       "s1h": "Исходный код",
       "rp": "Репозиторий опубликован на GitHub. В нём лежат файлы скриптов, страницы с описанием, README на двух языках и лицензия MPL 2.0.",
       "fsup": "На кофе",
-      "n4": "ETV",
-      "d4": "IPTV-плеер для Android со списками M3U",
+      
+      
       "n5": "Crypto Terminal",
       "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
       "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
       "n_proj": "Проекты",
-      "d2": "8 индикаторов Pine Script",
-      "d3": "Расширение Chrome: спросить сразу несколько ИИ-чатов",
+      
+      
       "n_all": "Все проекты",
       "d_all": "Полный список лаборатории",
       "foot": "Названия ИИ-сервисов принадлежат их владельцам.",

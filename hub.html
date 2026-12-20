@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode Hub: ask several AI chats at once | Episode Lab</title>
-<meta name="description" content="Episode Hub is a free, open-source Chrome extension. It asks the same question in several AI chats (ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse), collects the answers and writes one summary. No server, no passwords.">
+<title>Multi-LLM Chat Hub: ask several AI chats at once | Episode Lab</title>
+<meta name="description" content="Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs). It asks the same question in ChatGPT, Claude, Gemini, Qwen, DeepSeek and Muse, collects the answers and writes one summary. No server and no API keys.">
 <link rel="canonical" href="https://episode-lab.github.io/hub.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="Episode Hub: ask several AI chats at once | Episode Lab">
-<meta property="og:description" content="Episode Hub is a free, open-source Chrome extension. It asks the same question in several AI chats (ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse), collects the answers and writes one summary. No server, no passwords.">
+<meta property="og:title" content="Multi-LLM Chat Hub: ask several AI chats at once | Episode Lab">
+<meta property="og:description" content="Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs). It asks the same question in ChatGPT, Claude, Gemini, Qwen, DeepSeek and Muse, collects the answers and writes one summary. No server and no API keys.">
 <meta property="og:url" content="https://episode-lab.github.io/hub.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -177,6 +177,29 @@
   }
   footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Multi-LLM Chat Hub",
+ "alternateName": "Episode Hub",
+ "applicationCategory": "BrowserApplication",
+ "operatingSystem": "Chrome 116 or newer, desktop",
+ "url": "https://episode-lab.github.io/hub.html",
+ "description": "Multi-LLM Chat Hub is a free, open-source Chrome extension for comparing several AI chats (LLMs). It asks the same question in ChatGPT, Claude, Gemini, Qwen, DeepSeek and Muse, collects the answers and writes one summary. No server and no API keys.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "license": "https://opensource.org/license/mit",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Episode Lab",
+  "url": "https://episode-lab.github.io/"
+ }
+}
+</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -188,9 +211,9 @@
       <details class="proj cur">
         <summary><span data-t="n_proj">Projects</span></summary>
         <div class="panel">
-          <a href="scripts.html"><span data-t="n2">TradingView scripts</span><small data-t="d2">8 Pine Script indicators</small></a>
-          <a href="hub.html" aria-current="page"><span data-t="n3">Episode Hub</span><small data-t="d3">Chrome extension: ask several AI chats at once</small></a>
-          <a href="etv.html"><span data-t="n4">ETV</span><small data-t="d4">Android IPTV player for M3U playlists</small></a>
+          <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 indicator suite: moving averages, support and resistance, order flow</small></a>
+          <a href="hub.html" aria-current="page"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome extension: ask ChatGPT, Claude, Gemini and more at once</small></a>
+          <a href="etv.html"><span data-t="n4">IPTV Player Toolkit</span><small data-t="d4">M3U IPTV players for Android TV, Android and Mac</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Closed SaaS terminal for crypto traders. Demo online</small></a>
           <hr>
           <a href="index.html#registry"><span data-t="n_all">All projects</span><small data-t="d_all">The full list of the lab</small></a>
@@ -207,9 +230,9 @@
 
 <main id="top">
   <div class="wrap hero">
-    <div class="tag" data-t="tag">Episode Lab / Episode Hub</div>
+    <div class="tag" data-t="tag">Episode Lab / Multi-LLM Chat Hub</div>
     <h1><span data-t="h1">One question. Several chats. One summary.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Episode Hub is a free Chrome extension. It asks the same question in several AI chats, collects the answers and lets one chat write the summary.</p>
+    <p class="lead" data-t="lead">Multi-LLM Chat Hub is a free Chrome extension for comparing several AI chats (LLMs). It asks the same question in several chats, collects the answers and lets one chat write the summary. In Chrome it is shown as Episode Hub.</p>
     <div class="stats" aria-label="Facts">
       <div><b>6</b><span data-t="st1">Built-in chats</span></div>
       <div><b>MIT</b><span data-t="st2">Licence</span></div>
@@ -333,7 +356,7 @@
     <div class="wrap">
       <div class="num">09 / <span data-t="s6n">Donate</span></div>
       <h2 data-t="s6h">Buy the developer a coffee</h2>
-      <p class="repo" data-t="s6p">Episode Hub is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
+      <p class="repo" data-t="s6p">Multi-LLM Chat Hub is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
       <a class="cta" href="support.html" data-t="s6a">Open the donation page</a>
     </div>
   </section>
@@ -360,12 +383,21 @@
   var T={
     en:{},
     ru:{
+      "tag": "Episode Lab / Multi-LLM Chat Hub",
+      "lead": "Multi-LLM Chat Hub — бесплатное расширение для Chrome, чтобы сравнивать ответы нескольких ИИ-чатов (LLM). Оно задаёт один вопрос сразу нескольким чатам, собирает ответы и поручает одному чату написать итог. В Chrome расширение показано как Episode Hub.",
+      "s6p": "Multi-LLM Chat Hub бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно.",
+      "n2": "TradingView Edge Pack",
+      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
+      "n3": "Multi-LLM Chat Hub",
+      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
+      "n4": "IPTV Player Toolkit",
+      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
       "n1": "Главная",
-      "n2": "Скрипты TradingView",
-      "n3": "Episode Hub",
-      "tag": "Episode Lab / Episode Hub",
+      
+      
+      
       "h1": "Один вопрос. Несколько чатов. Один итог.",
-      "lead": "Episode Hub — бесплатное расширение для Chrome. Оно задаёт один вопрос сразу нескольким ИИ-чатам, собирает ответы и поручает одному чату написать итог.",
+      
       "st1": "Чатов из коробки",
       "st2": "Лицензия",
       "st3": "Наших серверов",
@@ -421,14 +453,14 @@
       "fa3": "Некоторые сайты запрещают автоматические сообщения. Сайт может ограничить аккаунт. Используйте аккаунт, который не жалко потерять.",
       "fq4": "Чат не работает. Что делать?",
       "fsup": "На кофе",
-      "n4": "ETV",
-      "d4": "IPTV-плеер для Android со списками M3U",
+      
+      
       "n5": "Crypto Terminal",
       "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
       "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
       "n_proj": "Проекты",
-      "d2": "8 индикаторов Pine Script",
-      "d3": "Расширение Chrome: спросить сразу несколько ИИ-чатов",
+      
+      
       "n_all": "Все проекты",
       "d_all": "Полный список лаборатории",
       "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
@@ -461,7 +493,7 @@
       "t_l": "Ограничения: только Chrome на компьютере. Только текст: файлы и картинки не пересылаются. Проверку на робота вы проходите сами.",
       "s6n": "Донат",
       "s6h": "Угостить разработчика кофе",
-      "s6p": "Episode Hub бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно.",
+      
       "s6a": "Открыть страницу доната",
       "fa4": "Откройте «Настройки» в панели и нажмите «Скопировать диагностику». В тексте нет переписок. Отправьте его разработчику на GitHub."
 }
