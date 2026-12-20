@@ -285,6 +285,7 @@
         <li><b data-t="v1h">Minimum</b><span data-t="v1">4 CPU cores and 4 GB of RAM. This is enough for about 4 clients. More users need a larger server.</span></li>
         <li><b data-t="v2h">Placement</b><span data-t="v2">Servers in the EU1 and EU2 regions are recommended: they are expected to have the lowest delay to the Polymarket CLOB, Gamma and Data interfaces.</span></li>
         <li><b data-t="v3h">Technology</b><span data-t="v3">The engine and the Telegram bot are written in Go. Users, settings and trades are stored in a SQLite database. The engine and the bot exchange messages through Redis. Backtests and research tools are written in Python and are private. Deploy scripts are in Shell.</span></li>
+        <li><b data-t="v5h">Full package</b><span data-t="v5">The private repository also holds the dashboard (a price and signal chart), the backtester (Python scripts, configs and a Go replay tool), the strategy modules and the deploy scripts. API keys are not included. For access, write to epiai.lab@gmail.com.</span></li>
         <li><b data-t="v4h">Control</b><span data-t="v4">Everything is managed from Telegram: the administrator and the users have the same bot with different rights.</span></li>
       </ul>
     </div>
@@ -488,6 +489,8 @@
       "ac": "Реальный счёт. Скриншот реального счёта Polymarket, на котором разные стратегии проверялись вживую на реальные деньги. График прибыли и убытков за всё время показывает рост. Суммы скрыты. Ниже: результаты отдельных бэктестов на исторических данных.",
       "v3h": "Технологии",
       "v3": "Движок и Telegram-бот написаны на Go. Пользователи, настройки и сделки хранятся в базе данных SQLite. Движок и бот обмениваются сообщениями через Redis. Бэктесты и исследовательские инструменты написаны на Python и закрыты. Скрипты развёртывания — на Shell.",
+      "v5h": "Полный комплект",
+      "v5": "В закрытом репозитории также есть дашборд (график цен и сигналов), бэктестер (скрипты на Python, конфиги и инструмент повтора на Go), модули стратегий и скрипты развёртывания. API-ключей в комплекте нет. Для доступа напишите на epiai.lab@gmail.com.",
       "v4h": "Управление",
       "v4": "Всем управляют из Telegram: у администратора и пользователей один и тот же бот, права разные."
     }
