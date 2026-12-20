@@ -183,6 +183,11 @@
   .shots1{margin-top:14px;border:1px solid var(--line);padding:10px}
   .shots1 img{width:100%;height:auto;display:block}
   .shots1 figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
+  .bshots{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+  .bshots figure{margin:0;flex:1 1 200px;max-width:260px}
+  .bshots img,.wide img{width:100%;display:block;border:1px solid var(--line)}
+  .bshots figcaption,.wide figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+  .wide{margin:20px 0 0;max-width:900px}
 </style>
 </head>
 <body>
@@ -246,7 +251,22 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="r_n">Reliability</span></div>
+      <div class="num">02 / <span data-t="i_n">Interface</span></div>
+      <h2 data-t="i_h">The bot in Telegram</h2>
+      <p class="repo" data-t="i_p">Screenshots are interface examples taken on a new account with no trades yet. Numbers are zero by design.</p>
+      <div class="bshots">
+        <figure><img src="img/bot-main-menu.png" alt="Main menu of the bot" loading="lazy"><figcaption data-t="cp1">Main menu. The message under it is the protection after a restart: bots are stopped and trading resumes only when the user presses Start.</figcaption></figure>
+        <figure><img src="img/bot-settings.png" alt="Bot settings" loading="lazy"><figcaption data-t="cp2">Bot settings: start and pause, strategy selection and configuration, trade settings (stop loss, take profit, drawdown) and alerts.</figcaption></figure>
+        <figure><img src="img/bot-profile.png" alt="User profile" loading="lazy"><figcaption data-t="cp3">User profile: access role, access period, language switch, mode switch (Paper or Live), keys and subscription alerts.</figcaption></figure>
+        <figure><img src="img/bot-wallet-stats.png" alt="Wallet statistics" loading="lazy"><figcaption data-t="cp4">Wallet statistics. Example on a new account with no trades yet. Numbers are zero by design.</figcaption></figure>
+      </div>
+      <figure class="wide"><img src="img/bot-watchdog.png" alt="Watchdog: engine modules and their state" loading="lazy" style="max-width:360px"><figcaption data-t="cp5">Watchdog: the state of every engine module, all healthy at the time of the screenshot.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">03 / <span data-t="r_n">Reliability</span></div>
       <h2 data-t="r_h">Auto-restart, alerts, Watchdog</h2>
       <ul class="list">
         <li><b data-t="r1h">Auto-restart</b><span data-t="r1">The engine restarts a failed service by itself. After 10 failed attempts trading is paused.</span></li>
@@ -259,7 +279,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="v_n">Server</span></div>
+      <div class="num">04 / <span data-t="v_n">Server</span></div>
       <h2 data-t="v_h">What it needs and where to run it</h2>
       <ul class="list">
         <li><b data-t="v1h">Minimum</b><span data-t="v1">4 CPU cores and 4 GB of RAM. This is enough for about 4 clients. More users need a larger server.</span></li>
@@ -270,8 +290,9 @@
 
   <section>
     <div class="wrap">
-      <div class="num">04 / <span data-t="b_n">Results</span></div>
+      <div class="num">05 / <span data-t="b_n">Results</span></div>
       <h2 data-t="b_h">Backtest results</h2>
+      <figure class="wide"><img src="img/real-account.png" alt="Real Polymarket account: profit and loss chart, amounts hidden" loading="lazy"><figcaption data-t="ac">Real account. Screenshot of the real Polymarket account where different strategies were tested live with real money. The all-time profit/loss chart shows growth. Amounts are hidden. Below: results of separate backtests on historical data.</figcaption></figure>
       <p class="repo" data-t="b_p">These strategies were checked on historical data. Strategy code is not published and the names are short codes. Win rate is the share of correct signals. It is not profit. Past results do not guarantee future results.</p>
       <table class="perm">
         <thead><tr><th data-t="th1">Strategy</th><th data-t="th2">Win rate</th><th data-t="th3">Signals</th><th data-t="th4">Per day</th><th data-t="th5">How tested</th></tr></thead>
@@ -306,7 +327,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">05 / <span data-t="c_n">Join</span></div>
+      <div class="num">06 / <span data-t="c_n">Join</span></div>
       <h2 data-t="c_h">Strategies are hidden and in development</h2>
       <p class="repo" data-t="c_p">The strategy code and the engine are closed. We invite specialists to join the development. Write to epiai.lab@gmail.com. Details about security and limitations are in the private description, available by invitation.</p>
       <a class="cta" href="https://github.com/Episode-lab/Polymarket-Autopilot-Strategies-Bot" rel="noopener" data-t="r_a">Repository on GitHub</a>
@@ -453,7 +474,16 @@
       "tc39": "не применимо",
       "tc40": "проверены; денежный результат отрицательный",
       "tc41": "не включён",
-      "tc42": "проверен, результат плохой, исключён из публикации"
+      "tc42": "проверен, результат плохой, исключён из публикации",
+      "i_n": "Интерфейс",
+      "i_h": "Бот в Telegram",
+      "i_p": "Скриншоты — примеры интерфейса на новом счёте, сделок ещё нет. Нули — так и задумано.",
+      "cp1": "Главное меню. Сообщение под ним — защита после перезапуска: боты остановлены, торговля возобновляется, только когда пользователь нажмёт Start.",
+      "cp2": "Настройки бота: запуск и пауза, выбор и настройка стратегий, настройки сделок (стоп-лосс, тейк-профит, просадка) и оповещения.",
+      "cp3": "Профиль пользователя: роль доступа, срок доступа, смена языка, смена режима (Paper или Live), ключи и оповещения о подписке.",
+      "cp4": "Статистика кошелька. Пример на новом счёте, сделок ещё нет. Нули — так и задумано.",
+      "cp5": "Watchdog: состояние каждого модуля движка, на момент снимка все в порядке.",
+      "ac": "Реальный счёт. Скриншот реального счёта Polymarket, на котором разные стратегии проверялись вживую на реальные деньги. График прибыли и убытков за всё время показывает рост. Суммы скрыты. Ниже: результаты отдельных бэктестов на исторических данных."
     }
   };
   var nodes=document.querySelectorAll("[data-t]");
