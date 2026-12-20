@@ -180,6 +180,11 @@
     details.proj{position:static}details.proj .panel{left:12px;right:12px;width:auto;margin-top:0}
   }
   footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
+  .shots2{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:14px}
+  .shots2 figure{margin:0;border:1px solid var(--line);padding:10px}
+  .shots2 figure:first-child{grid-column:1/-1}
+  .shots2 img{width:100%;height:auto;display:block}
+  .shots2 figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
 </style>
 </head>
 <body>
@@ -248,6 +253,13 @@
         <li><b data-t="p2h">Server</b><span data-t="p2">Python, FastAPI, PostgreSQL and Docker.</span></li>
         <li><b data-t="p3h">Client</b><span data-t="p3">JavaScript, HTML and CSS.</span></li>
       </ul>
+      <div class="shots2">
+        <figure><img src="img/crypto-terminal.png" alt="Crypto Terminal: trade setup result card with a chart" loading="lazy"><figcaption data-t="sh0">The result card and the chart.</figcaption></figure>
+        <figure><img src="img/crypto-terminal-1-form.png" alt="Crypto Terminal: ticker and horizon form" loading="lazy"><figcaption data-t="sh1">The form: ticker and horizon.</figcaption></figure>
+        <figure><img src="img/crypto-terminal-2-chart.png" alt="Crypto Terminal: chart with entry zone, targets and stop" loading="lazy"><figcaption data-t="sh2">The chart with entry zone, targets and stop.</figcaption></figure>
+        <figure><img src="img/crypto-terminal-3-analysis.png" alt="Crypto Terminal: analysis text" loading="lazy"><figcaption data-t="sh3">The analysis.</figcaption></figure>
+        <figure><img src="img/crypto-terminal-4-summary.png" alt="Crypto Terminal: summary" loading="lazy"><figcaption data-t="sh4">The summary.</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -332,6 +344,11 @@
       "f5": "Чат поддержки встроен. Команда отвечает, не видя ваш профиль Telegram.",
       "p_n": "Платформа",
       "p_h": "Из чего сделан",
+      "sh0": "Карточка результата и график.",
+      "sh1": "Форма: тикер и горизонт.",
+      "sh2": "График с зоной входа, целями и стопом.",
+      "sh3": "Анализ.",
+      "sh4": "Итог.",
       "p1h": "Мини-приложение Telegram",
       "p1": "Пользователь работает внутри Telegram на телефоне или компьютере. Ничего не нужно устанавливать.",
       "p2h": "Сервер",
