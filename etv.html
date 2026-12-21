@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPTV Player Toolkit: M3U IPTV players for Android TV, Android and Mac | Episode Lab</title>
-<meta name="description" content="IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.">
+<title>Episode IPTV Player: IPTV player for Android TV box and Mac — Episode Lab</title>
+<meta name="description" content="Episode IPTV Player: free IPTV player for Android TV boxes and Mac. Plays your own M3U and M3U8 playlists, TV guide, catch-up archive, camera window build, update check. No channels included.">
 <link rel="canonical" href="https://episode-lab.github.io/etv.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="IPTV Player Toolkit: M3U IPTV players for Android TV, Android and Mac | Episode Lab">
-<meta property="og:description" content="IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.">
+<meta property="og:title" content="Episode IPTV Player: IPTV player for Android TV box and Mac — Episode Lab">
+<meta property="og:description" content="Episode IPTV Player: free IPTV player for Android TV boxes and Mac. Plays your own M3U and M3U8 playlists, TV guide, catch-up archive, camera window build, update check. No channels included.">
 <meta property="og:url" content="https://episode-lab.github.io/etv.html">
-<meta property="og:image" content="https://episode-lab.github.io/avatar.png">
+<meta property="og:image" content="https://episode-lab.github.io/img/episode-iptv-icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Episode IPTV icon">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0f0e0c">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -85,6 +88,7 @@
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
+  .appicon{display:block;width:96px;height:96px;margin:0 0 20px}
   .tag{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 24px;font-weight:700;max-width:20ch}
   .cursor{display:inline-block;width:.5em;height:.09em;background:var(--accent);margin-left:.12em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
@@ -210,16 +214,18 @@
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
- "name": "IPTV Player Toolkit",
+ "name": "Episode IPTV Player",
  "alternateName": [
-  "ETV",
-  "ETV cam",
-  "ETV for Mac"
+  "Episode IPTV",
+  "Episode IPTV cam",
+  "Episode IPTV for Mac"
  ],
+ "softwareVersion": "1.2",
+ "image": "https://episode-lab.github.io/img/episode-iptv-icon.png",
  "applicationCategory": "MultimediaApplication",
  "operatingSystem": "Android 7.0 or newer, macOS 13 or newer",
  "url": "https://episode-lab.github.io/etv.html",
- "description": "IPTV Player Toolkit: free M3U and M3U8 IPTV players for Android TV boxes, Android and Mac (Intel and Apple Silicon). TV guide, catch-up archive, no channels included. Episode Lab.",
+ "description": "Episode IPTV Player: free IPTV player for Android TV boxes and Mac. Plays your own M3U and M3U8 playlists, TV guide, catch-up archive, camera window build, update check. No channels included.",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -246,7 +252,7 @@
         <div class="panel">
           <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 indicator suite: moving averages, support and resistance, order flow</small></a>
           <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome extension: ask ChatGPT, Claude, Gemini and more at once</small></a>
-          <a href="etv.html" aria-current="page"><span data-t="n4">IPTV Player Toolkit</span><small data-t="d4">M3U IPTV players for Android TV, Android and Mac</small></a>
+          <a href="etv.html" aria-current="page"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">IPTV player for Android TV box and Mac</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Closed SaaS terminal for crypto traders. Demo online</small></a>
           <a href="polymarket-dashboard.html"><span data-t="n6">Polymarket Setup Dashboard</span><small data-t="d6">Setup dashboard for Polymarket rounds. Demo online</small></a>
           <a href="polymarket-bot.html"><span data-t="n7">Polymarket Autopilot Strategies Bot</span><small data-t="d7">Telegram bot for Polymarket rounds, many users, paper mode by default. In development</small></a>
@@ -265,16 +271,17 @@
 
 <main id="top">
   <div class="wrap hero">
-    <div class="tag" data-t="tag">Episode Lab / IPTV Player Toolkit</div>
-    <h1><span data-t="h1">IPTV players for your own playlists.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">IPTV Player Toolkit is a set of free IPTV players for the M3U and M3U8 playlists you add yourself: ETV for Android TV and TV boxes, ETV cam and ETV for Mac. The apps contain no channels.</p>
+    <img class="appicon" src="img/episode-iptv-icon.png" width="96" height="96" alt="Episode IPTV icon">
+    <div class="tag" data-t="tag">Episode Lab / Episode IPTV Player</div>
+    <h1><span data-t="h1">Episode IPTV Player: IPTV player for Android TV box and Mac.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">A free IPTV player for the M3U and M3U8 playlists you add yourself, with a TV guide and a catch-up archive. Three apps: Episode IPTV for Android TV boxes, Episode IPTV cam with a window for IP cameras and recorders, and Episode IPTV for Mac. The apps contain no channels.</p>
     <div class="stats" aria-label="Facts">
       <div><b>M3U</b><span data-t="st1">Playlists</span></div>
       <div><b>MPL</b><span data-t="st2">Licence 2.0</span></div>
       <div><b>3</b><span data-t="st3">Languages</span></div>
       <div><b>3</b><span data-t="st4">Apps</span></div>
     </div>
-    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. ETV has no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
+    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. The apps have no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
   </div>
 
   <section>
@@ -282,9 +289,9 @@
       <div class="num">00 / <span data-t="dv_n">Devices</span></div>
       <h2 data-t="dv_h">Which device is supported</h2>
       <ul class="list">
-        <li><b data-t="dv1h">Android TV and TV boxes</b><span data-t="dv1">ETV and ETV cam run on Android 7.0 or newer. They are made for a remote or an air mouse. Tested on boxes with Amlogic S905W2, Allwinner H618 and Allwinner H6 chips.</span></li>
-        <li><b data-t="dv2h">Android phones and tablets</b><span data-t="dv2">ETV installs on Android 7.0 or newer, but it is designed for a TV remote. Phones are not tested. A phone without 32-bit ARM support cannot install it.</span></li>
-        <li><b data-t="dv3h">Mac, Intel and Apple Silicon</b><span data-t="dv3">ETV for Mac runs on macOS 13 Ventura or newer. It is a universal build for older Intel Macs that run macOS 13 and for new Apple Silicon Macs. macOS 12 and older are not supported.</span></li>
+        <li><b data-t="dv1h">Android TV and TV boxes</b><span data-t="dv1">Episode IPTV and Episode IPTV cam run on Android 7.0 or newer. They are made for a remote or an air mouse. Tested on boxes with Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9) chips.</span></li>
+        <li><b data-t="dv2h">Android phones and tablets</b><span data-t="dv2">Both Android apps install on Android 7.0 or newer with a 32-bit or 64-bit ARM processor. The screens are laid out for a TV and also work with touch. The app runs in landscape.</span></li>
+        <li><b data-t="dv3h">Mac, Intel and Apple Silicon</b><span data-t="dv3">Episode IPTV for Mac runs on macOS 13 Ventura or newer. It is a universal build for older Intel Macs that run macOS 13 and for new Apple Silicon Macs. macOS 12 and older are not supported.</span></li>
       </ul>
     </div>
   </section>
@@ -294,15 +301,16 @@
       <div class="num">01 / <span data-t="s1n">What it does</span></div>
       <h2 data-t="s1h">Features</h2>
       <ul class="list">
-        <li><b data-t="f1h">Three ways to add a playlist</b><span data-t="f1">From a file on a USB stick or in storage, from a link (short links work too), or from a phone by scanning a QR code.</span></li>
+        <li><b data-t="f1h">Three ways to add a playlist</b><span data-t="f1">From a file on a USB stick or in storage (also through the system file picker), from a link (short links work too), or from a phone by scanning a QR code. Several playlists; a playlist from a link refreshes once a day.</span></li>
         <li><b data-t="f2h">Channels, favourites, recent</b><span data-t="f2">Channel groups, search, favourites (hold OK) and a list of recent channels.</span></li>
-        <li><b data-t="f3h">TV guide and archive</b><span data-t="f3">Programme information and playback of past programmes, when your provider supplies them. In ETV for Android. The Mac player has no archive.</span></li>
+        <li><b data-t="f3h">TV guide and archive</b><span data-t="f3">XMLTV guide from the playlist or your own link, search in the guide, and playback of past programmes when your provider supplies them (catch-up types default, append, shift, flussonic, xc). Android only: the Mac player has no archive.</span></li>
         <li><b data-t="f4h">Player</b><span data-t="f4">Choose the audio track, subtitles, resolution and picture format. Two engines: Media3 and VLC. A stop timer asks “Are you still watching?”.</span></li>
         <li><b data-t="f5h">Made for a remote</b><span data-t="f5">Works with a normal remote and with an air mouse. Up and down switch channels in the player.</span></li>
         <li><b data-t="f6h">Sound on weak boxes</b><span data-t="f6">The normal mode mixes 5.1 and 7.1 sound down to stereo, which removes crackling on some boxes.</span></li>
         <li><b data-t="f8h">Pause and resolution</b><span data-t="f8">Pause and resume. If a stream offers several resolutions, the Auto mode picks the one that fits your connection and goes down by itself when the connection is weak.</span></li>
-        <li><b data-t="f9h">Volume leveling</b><span data-t="f9">An optional setting in ETV for Android. The loudness stays the same on all channels.</span></li>
+        <li><b data-t="f9h">Volume leveling</b><span data-t="f9">An optional setting in the Android app. The loudness stays the same on all channels.</span></li>
         <li><b data-t="f10h">Need a playlist?</b><span data-t="f10">A button in the app opens a partner link of Episode Lab. The provider gives you a playlist after sign-up, and there is a trial period.</span></li>
+        <li><b data-t="f11h">Updates</b><span data-t="f11">The app checks GitHub for a new version at start, at most once a day (on by default, can be turned off), and by the button in Settings → Updates. A window offers Download update or Remind later. The Android download manager saves the file to Downloads, and the app checks its size, SHA-256 and signing key. The app downloads the file; you tap it to install. The app does not install anything itself. Playlists, favourites and settings are kept.</span></li>
         <li><b data-t="f7h">Looks</b><span data-t="f7">Four home screens (menu with preview, grid, tiles, video first) and five accent colours. Russian, Ukrainian and English.</span></li>
       </ul>
     </div>
@@ -335,9 +343,9 @@
       <div class="num">03 / <span data-t="b_n">Builds</span></div>
       <h2 data-t="b_h">Three apps</h2>
       <ul class="list">
-        <li><b data-t="b1h">ETV</b><span data-t="b1">The player with playlists, archive, TV guide and all settings.</span></li>
-        <li><b data-t="b2h">ETV cam</b><span data-t="b2">The same player plus a camera window: a recorder or an IP camera appears in a small window over the channel, and you can swap the camera and the channel.</span></li>
-        <li><b data-t="b3h">ETV for Mac</b><span data-t="b3">A player for macOS 13 or newer on Intel and Apple Silicon. It plays M3U playlists, shows the XMLTV guide and has keyboard control. It is a simpler player: it has no catch-up archive.</span></li>
+        <li><b data-t="b1h">Episode IPTV</b><span data-t="b1">The Android player with playlists, archive, TV guide and all settings. File: Episode-IPTV.apk.</span></li>
+        <li><b data-t="b2h">Episode IPTV cam</b><span data-t="b2">The same player plus a camera window. Hikvision and Dahua recorders (main stream and sub-stream) or your own rtsp:// links appear in a small window over the channel; you can swap the camera and the channel. RTSP over TCP, no sound. One login and password that you enter yourself; they are stored on the box, not encrypted. File: Episode-IPTV-cam.apk.</span></li>
+        <li><b data-t="b3h">Episode IPTV for Mac</b><span data-t="b3">A player for macOS 13 or newer on Intel and Apple Silicon. It plays M3U playlists, shows the XMLTV guide and has keyboard control. It is a simpler player: it has no catch-up archive.</span></li>
       </ul>
     </div>
   </section>
@@ -352,7 +360,8 @@
         <li><b data-t="c3h">Picture and Sound</b><span data-t="c3">TV mode, decoder, aspect. Audio track language and audio output.</span></li>
         <li><b data-t="c4h">Playlists and guide</b><span data-t="c4">Channel lists, TV guide sources, an 18+ filter.</span></li>
         <li><b data-t="c5h">Timer and start-up</b><span data-t="c5">Stop when idle, start on boot.</span></li>
-        <li><b data-t="c6h">Cameras (ETV cam)</b><span data-t="c6">Recorder or camera address, camera window and a test. You enter the login and password yourself.</span></li>
+        <li><b data-t="c7h">Updates</b><span data-t="c7">Installed version, check for updates, check at start.</span></li>
+        <li><b data-t="c6h">Cameras (Episode IPTV cam)</b><span data-t="c6">Device type, recorder address and camera numbers or own links, login and password, window size and position, a test, and entry from a computer or phone in your local network.</span></li>
       </ul>
     </div>
   </section>
@@ -361,15 +370,15 @@
     <div class="wrap">
       <div class="num">05 / <span data-t="i_n">Start</span></div>
       <h2 data-t="i_h">Requirements and installation</h2>
-      <p class="repo" data-t="rq">Android 7.0 or newer. The APK has only 32-bit ARM libraries (armeabi-v7a): most Android TV boxes with Amlogic, Allwinner or Rockchip chips run it, but it does not install on x86 devices. Tested on Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9). Phones are not tested.</p>
+      <p class="repo" data-t="rq">Android 7.0 or newer (target Android 15). One APK has 32-bit and 64-bit ARM libraries (armeabi-v7a and arm64-v8a); it does not install on x86 devices. Tested on TV boxes with Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9).</p>
       <ol class="steps">
-        <li><span data-t="i1">Download ETV.apk (or ETV-cam.apk) from the Releases page of the project on GitHub.</span></li>
-        <li><span data-t="i2">Copy the file to a USB stick or download it on the box. In the box settings allow installing apps from unknown sources for your file manager or browser.</span></li>
-        <li><span data-t="i3">Open the APK with a file manager and press Install. Open ETV and choose Add playlist.</span></li>
+        <li><span data-t="i1">Download Episode-IPTV.apk (or Episode-IPTV-cam.apk) from the Releases page of the project on GitHub.</span></li>
+        <li><span data-t="i2">Copy the file to a USB stick or download it on the device. Allow installing apps from unknown sources for your file manager or browser. Google Play Protect can show a warning for apps from outside the store: if it appears for your own file from this release page, choose More details, then Install anyway. Do not turn off Play Protect.</span></li>
+        <li><span data-t="i3">Open the APK with a file manager and press Install. Open Episode IPTV and choose Add playlist.</span></li>
         <li><span data-t="i4">Add your playlist from a file, a link or a phone (scan the QR code). Choose a channel and press OK, press OK again for full screen.</span></li>
       </ol>
-      <p class="repo"><a href="https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest" rel="noopener" data-t="lk1">Download ETV 1.1 (Releases)</a> · <a href="https://github.com/Episode-lab/IPTV-Player-Toolkit" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
-      <p class="repo" data-t="dl">The APK is signed with a debug key: it is made for your own box, not for an app store. To update, install the new APK over the old one.</p>
+      <p class="repo"><a href="https://github.com/Episode-lab/IPTV-Player-Toolkit/releases/latest" rel="noopener" data-t="lk1">Download Episode IPTV Player 1.2 (Releases)</a> · <a href="https://github.com/Episode-lab/IPTV-Player-Toolkit" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
+      <p class="repo" data-t="dl">The APK is signed with a debug key, the same key as v1.0 and v1.1: it is made for your own device, not for an app store. To update, use Settings → Updates in the app or install the new APK over the old one of the same build; your data is kept. Episode IPTV and Episode IPTV cam are separate apps with separate data.</p>
     </div>
   </section>
 
@@ -377,7 +386,7 @@
     <div class="wrap">
       <div class="num">06 / <span data-t="s4n">Privacy</span></div>
       <h2 data-t="s4h">Your data stays yours</h2>
-      <p class="repo" data-t="pv">ETV has no server of its own and sends nothing to the developer. It connects only to the playlist and guide addresses that you enter. Your playlists and settings stay on your device.</p>
+      <p class="repo" data-t="pv">The apps have no server of their own and send nothing to the developer. They connect to the playlist, guide and camera addresses that you enter, and to api.github.com for the update check (on by default at start, at most once a day, can be turned off). The check sends no identifiers, only the User-Agent header with the app version. Your playlists and settings stay on your device.</p>
     </div>
   </section>
 
@@ -385,7 +394,7 @@
     <div class="wrap">
       <div class="num">07 / <span data-t="s6n">Donate</span></div>
       <h2 data-t="s6h">Buy the developer a coffee</h2>
-      <p class="repo" data-t="s6p">ETV is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
+      <p class="repo" data-t="s6p">Episode IPTV Player is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
       <a class="cta" href="support.html" data-t="s6a">Open the donation page</a>
     </div>
   </section>
@@ -412,27 +421,27 @@
   var T={
     en:{},
     ru:{
-      "tag": "Episode Lab / IPTV Player Toolkit",
-      "h1": "IPTV-плееры для ваших плейлистов.",
-      "lead": "IPTV Player Toolkit — набор бесплатных IPTV-плееров для списков M3U и M3U8, которые вы добавляете сами: ETV для Android TV и приставок, ETV cam и ETV for Mac. В приложениях нет каналов.",
+      "tag": "Episode Lab / Episode IPTV Player",
+      "h1": "Episode IPTV Player: IPTV-плеер для приставки Android TV и Mac.",
+      "lead": "Бесплатный IPTV-плеер для списков M3U и M3U8, которые вы добавляете сами, с телепрограммой и архивом передач. Три приложения: Episode IPTV для приставок Android TV, Episode IPTV cam с окном для IP-камер и регистраторов и Episode IPTV for Mac. В приложениях нет каналов.",
       "st4": "Приложения",
       "b_h": "Три приложения",
-      "b3h": "ETV for Mac",
+      "b3h": "Episode IPTV for Mac",
       "b3": "Плеер для macOS 13 или новее на Intel и Apple Silicon. Он играет списки M3U, показывает телепрограмму XMLTV и управляется с клавиатуры. Это более простой плеер: в нём нет архива передач.",
       "dv_n": "Устройства",
       "dv_h": "Какие устройства подходят",
       "dv1h": "Android TV и приставки",
-      "dv1": "ETV и ETV cam работают на Android 7.0 или новее. Они рассчитаны на пульт или аэромышь. Проверено на приставках с чипами Amlogic S905W2, Allwinner H618 и Allwinner H6.",
+      "dv1": "Episode IPTV и Episode IPTV cam работают на Android 7.0 или новее. Они рассчитаны на пульт или аэромышь. Проверено на приставках с чипами Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9).",
       "dv2h": "Телефоны и планшеты Android",
-      "dv2": "ETV устанавливается на Android 7.0 или новее, но рассчитан на пульт ТВ. Телефоны не проверялись. На телефон без поддержки 32-битного ARM он не установится.",
+      "dv2": "Оба Android-приложения ставятся на Android 7.0 или новее с 32- или 64-битным процессором ARM. Экраны сделаны под телевизор, касанием ими тоже можно пользоваться. Приложение работает в альбомной ориентации.",
       "dv3h": "Mac, Intel и Apple Silicon",
-      "dv3": "ETV for Mac работает на macOS 13 Ventura или новее. Это универсальная сборка для старых Mac с Intel, на которых работает macOS 13, и для новых Mac с Apple Silicon. macOS 12 и старее не поддерживаются.",
+      "dv3": "Episode IPTV for Mac работает на macOS 13 Ventura или новее. Это универсальная сборка для старых Mac с Intel, на которых работает macOS 13, и для новых Mac с Apple Silicon. macOS 12 и старее не поддерживаются.",
       "n2": "TradingView Edge Pack",
       "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
       "n3": "Multi-LLM Chat Hub",
       "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "IPTV Player Toolkit",
-      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
+      "n4": "Episode IPTV Player",
+      "d4": "IPTV-плеер для приставки Android TV и Mac",
       "n1": "Главная",
       
       
@@ -463,15 +472,15 @@
       "st3": "Языка",
       
       "nt": "Важно",
-      "nb": "Это эксперимент, показанный для ознакомления и личного использования. В ETV нет ни каналов, ни плейлистов. Вы добавляете свои и сами отвечаете за то, что смотрите. Используйте контент, который вам разрешено смотреть.",
+      "nb": "Это эксперимент, показанный для ознакомления и личного использования. В приложениях нет ни каналов, ни плейлистов. Вы добавляете свои и сами отвечаете за то, что смотрите. Используйте контент, который вам разрешено смотреть.",
       "s1n": "Возможности",
       "s1h": "Что умеет",
       "f1h": "Три способа добавить плейлист",
-      "f1": "Из файла на флешке или в памяти, по ссылке (короткие ссылки тоже работают) или с телефона по QR-коду.",
+      "f1": "Из файла на флешке или в памяти (также через системный выбор файла), по ссылке (короткие ссылки тоже работают) или с телефона по QR-коду. Несколько плейлистов; плейлист по ссылке обновляется раз в сутки.",
       "f2h": "Каналы, избранное, недавние",
       "f2": "Группы каналов, поиск, избранное (удержание OK) и список недавних каналов.",
       "f3h": "Телепрограмма и архив",
-      "f3": "Информация о передачах и просмотр прошедших передач, если их отдаёт ваш провайдер. Это в ETV для Android. В плеере для Mac архива нет.",
+      "f3": "Телепрограмма XMLTV из плейлиста или по своей ссылке, поиск по программе и просмотр прошедших передач, если их отдаёт провайдер (типы архива default, append, shift, flussonic, xc). Только Android: в плеере для Mac архива нет.",
       "f4h": "Плеер",
       "f4": "Выбор звуковой дорожки, субтитров, разрешения и формата картинки. Два движка: Media3 и VLC. Таймер остановки спрашивает «Вы ещё смотрите?».",
       "f5h": "Под пульт",
@@ -481,9 +490,11 @@
       "f8h": "Пауза и разрешение",
       "f8": "Пауза и продолжение. Если поток даёт несколько разрешений, режим «Авто» выбирает подходящее скорости интернета и само снижает его при слабой связи.",
       "f9h": "Выравнивание громкости",
-      "f9": "Необязательная настройка в ETV для Android. Громкость одинакова на всех каналах.",
+      "f9": "Необязательная настройка в приложении для Android. Громкость одинакова на всех каналах.",
       "f10h": "Нет плейлиста?",
       "f10": "Кнопка в приложении открывает партнёрскую ссылку Episode Lab. Плейлист выдаёт провайдер после регистрации, есть тестовый период.",
+      "f11h": "Обновления",
+      "f11": "Приложение проверяет новую версию на GitHub при запуске, не чаще раза в сутки (включено по умолчанию, можно выключить), и кнопкой в «Настройки → Обновления». Окно предлагает «Скачать обновление» или «Напомнить позже». Менеджер загрузок Android сохраняет файл в «Загрузки», приложение проверяет размер, SHA-256 и ключ подписи. Приложение скачивает файл, устанавливаете его вы: нажмите на файл. Само приложение ничего не устанавливает. Плейлисты, избранное и настройки сохраняются.",
       "f7h": "Внешний вид",
       "f7": "Четыре главных экрана (меню с превью, сетка, плитки, сразу видео) и пять цветов оформления. Русский, украинский и английский.",
       "g_n": "Экраны",
@@ -493,10 +504,10 @@
       "g3": "Настройки плитками.",
       "b_n": "Сборки",
       
-      "b1h": "ETV",
-      "b1": "Плеер с плейлистами, архивом, телепрограммой и всеми настройками.",
-      "b2h": "ETV cam",
-      "b2": "Тот же плеер и окно камеры: регистратор или IP-камера показываются в маленьком окне поверх канала. Камеру и канал можно поменять местами.",
+      "b1h": "Episode IPTV",
+      "b1": "Плеер для Android с плейлистами, архивом, телепрограммой и всеми настройками. Файл: Episode-IPTV.apk.",
+      "b2h": "Episode IPTV cam",
+      "b2": "Тот же плеер и окно камеры. Регистраторы Hikvision и Dahua (основной и дополнительный поток) или свои ссылки rtsp:// показываются в маленьком окне поверх канала; камеру и канал можно поменять местами. RTSP по TCP, без звука. Один логин и пароль, которые вы вводите сами; они хранятся на приставке без шифрования. Файл: Episode-IPTV-cam.apk.",
       "c_n": "Настройки",
       "c_h": "Разделы настроек",
       "c1h": "Внешний вид",
@@ -509,22 +520,24 @@
       "c4": "Списки каналов, источники телепрограммы, фильтр 18+.",
       "c5h": "Таймер и запуск",
       "c5": "Остановка при бездействии, запуск при включении.",
-      "c6h": "Камеры (ETV cam)",
-      "c6": "Адрес регистратора или камеры, окно камеры и проверка. Логин и пароль вы вводите сами.",
+      "c7h": "Обновления",
+      "c7": "Установленная версия, проверка обновлений, проверка при запуске.",
+      "c6h": "Камеры (Episode IPTV cam)",
+      "c6": "Тип устройства, адрес регистратора и номера камер или свои ссылки, логин и пароль, размер и место окна, проверка и ввод с компьютера или телефона в вашей локальной сети.",
       "i_n": "Старт",
       "i_h": "Требования и установка",
-      "lk1": "Скачать ETV 1.1 (Releases)",
+      "lk1": "Скачать Episode IPTV Player 1.2 (Releases)",
       "lk2": "Исходный код на GitHub (MPL 2.0)",
-      "i1": "Скачайте ETV.apk (или ETV-cam.apk) на странице Releases проекта на GitHub.",
-      "i2": "Скопируйте файл на флешку или скачайте его на приставке. В настройках приставки разрешите установку из неизвестных источников для вашего файлового менеджера или браузера.",
-      "i3": "Откройте APK файловым менеджером и нажмите «Установить». Откройте ETV и выберите «Add playlist».",
+      "i1": "Скачайте Episode-IPTV.apk (или Episode-IPTV-cam.apk) на странице Releases проекта на GitHub.",
+      "i2": "Скопируйте файл на флешку или скачайте его на устройстве. Разрешите установку из неизвестных источников для файлового менеджера или браузера. Google Play Защита может показать предупреждение для приложений не из магазина: если оно появилось для вашего файла с этой страницы релиза, выберите «Подробнее», затем «Всё равно установить». Не выключайте Play Защиту.",
+      "i3": "Откройте APK файловым менеджером и нажмите «Установить». Откройте Episode IPTV и выберите «Добавить плейлист».",
       "i4": "Добавьте плейлист из файла, по ссылке или с телефона (отсканируйте QR-код). Выберите канал и нажмите OK, ещё раз OK — на весь экран.",
-      "rq": "Android 7.0 или новее. В APK только 32-битные ARM-библиотеки (armeabi-v7a): большинство приставок Android TV на чипах Amlogic, Allwinner и Rockchip его запускают, но на устройствах x86 он не устанавливается. Проверено на Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9). Телефоны не проверялись.",
-      "dl": "APK подписан отладочным ключом: он сделан для вашей приставки, а не для магазина приложений. Для обновления установите новый APK поверх старого.",
+      "rq": "Android 7.0 или новее (целевая версия Android 15). В одном APK есть 32- и 64-битные ARM-библиотеки (armeabi-v7a и arm64-v8a); на устройства x86 он не ставится. Проверено на приставках с Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9).",
+      "dl": "APK подписан отладочным ключом, тем же, что v1.0 и v1.1: он сделан для вашего устройства, а не для магазина приложений. Для обновления откройте «Настройки → Обновления» в приложении или установите новый APK той же сборки поверх старого; данные сохраняются. Episode IPTV и Episode IPTV cam — отдельные приложения с отдельными данными.",
       "s4n": "Приватность",
       "s4h": "Ваши данные остаются у вас",
-      "pv": "У ETV нет собственного сервера, и он ничего не отправляет разработчику. Он соединяется только с адресами плейлистов и программы, которые вы ввели. Плейлисты и настройки остаются на вашем устройстве.",
-      "s6p": "ETV бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно."
+      "pv": "У приложений нет собственного сервера, и они ничего не отправляют разработчику. Они соединяются с адресами плейлистов, программы и камер, которые вы ввели, и с api.github.com для проверки обновлений (при запуске включена по умолчанию, не чаще раза в сутки, выключается в настройках). Проверка не передаёт идентификаторов, только заголовок User-Agent с номером версии. Плейлисты и настройки остаются на вашем устройстве.",
+      "s6p": "Episode IPTV Player бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно."
     }
   };
   var nodes=document.querySelectorAll("[data-t]");
@@ -581,11 +594,11 @@
     en:{ch:"Demo channel ",live:"LIVE",note:"Try the buttons. This is a demo picture, not a real channel and not a real recording.",
       lb:{list:"List",live:"Live",archive:"Archive",guide:"TV guide",prev:"Prev",back:"\u221230 s",fwd:"+30 s",next:"Next",fav:"Favourite",cam:"Camera",set:"Settings",stop:"Stop"},
       m:{list:"Channel list: opens your playlist.",live:"Live: back to the live edge.",archive:"Archive: watch a past programme from the catch-up archive.",guide:"TV guide: the programme schedule of the channel.",set:"Settings: picture, sound, look and playlists.",
-         pause:"Paused",play:"Playing",stopped:"Stopped. Press play to start again.",favon:"Added to favourites",favoff:"Removed from favourites",camon:"Camera window on (ETV cam): a recorder or an IP camera over the channel.",camoff:"Camera window off",prev:"Previous channel",next:"Next channel",back:"Back 30 seconds",fwd:"Forward 30 seconds"}},
+         pause:"Paused",play:"Playing",stopped:"Stopped. Press play to start again.",favon:"Added to favourites",favoff:"Removed from favourites",camon:"Camera window on (Episode IPTV cam): a recorder or an IP camera over the channel.",camoff:"Camera window off",prev:"Previous channel",next:"Next channel",back:"Back 30 seconds",fwd:"Forward 30 seconds"}},
     ru:{ch:"Демо-канал ",live:"ЭФИР",note:"Нажимайте кнопки. Это демо-картинка, не настоящий канал и не настоящая запись.",
       lb:{list:"Список",live:"Эфир",archive:"Архив",guide:"Телегид",prev:"Пред.",back:"\u221230 с",fwd:"+30 с",next:"След.",fav:"Избранное",cam:"Камера",set:"Настройки",stop:"Стоп"},
       m:{list:"Список каналов: открывает ваш плейлист.",live:"Эфир: возврат к прямому эфиру.",archive:"Архив: просмотр прошедшей передачи из архива.",guide:"Телегид: расписание передач канала.",set:"Настройки: картинка, звук, вид и плейлисты.",
-         pause:"Пауза",play:"Воспроизведение",stopped:"Остановлено. Нажмите «пуск», чтобы начать снова.",favon:"Добавлено в избранное",favoff:"Убрано из избранного",camon:"Окно камеры включено (ETV cam): регистратор или IP-камера поверх канала.",camoff:"Окно камеры выключено",prev:"Предыдущий канал",next:"Следующий канал",back:"Назад на 30 секунд",fwd:"Вперёд на 30 секунд"}}
+         pause:"Пауза",play:"Воспроизведение",stopped:"Остановлено. Нажмите «пуск», чтобы начать снова.",favon:"Добавлено в избранное",favoff:"Убрано из избранного",camon:"Окно камеры включено (Episode IPTV cam): регистратор или IP-камера поверх канала.",camoff:"Окно камеры выключено",prev:"Предыдущий канал",next:"Следующий канал",back:"Назад на 30 секунд",fwd:"Вперёд на 30 секунд"}}
   };
   var pl=document.getElementById("pl"); if(!pl) return;
   var st={play:true,stopped:false,fav:{},cam:false,ch:1,shift:0}, tm;
