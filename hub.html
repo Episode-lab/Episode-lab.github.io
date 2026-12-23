@@ -184,6 +184,7 @@
  "name": "Multi-LLM Chat Hub",
  "alternateName": "Episode Hub",
  "applicationCategory": "BrowserApplication",
+ "softwareVersion": "1.0.1",
  "operatingSystem": "Chrome 116 or newer, desktop",
  "url": "https://episode-lab.github.io/hub.html",
  "description": "Free open-source Chrome extension for LLM comparison: ask ChatGPT, Claude, Gemini, Qwen and DeepSeek one question and get one summary. No server, no API keys.",
@@ -255,6 +256,8 @@
         <li><b data-t="f4h">Answer length and roles</b><span data-t="f4">Short, detailed or expert. Ready-made roles such as researcher, editor, financial analyst or lawyer, or your own role.</span></li>
         <li><b data-t="f5h">Plain language</b><span data-t="f5">An option makes all chats answer in a formal, strict style: short sentences, simple words, one meaning per word.</span></li>
         <li><b data-t="f6h">Conversations</b><span data-t="f6">Continue the same conversations, start new ones, or press New topic to open clean chats everywhere.</span></li>
+        <li><b data-t="f7h">Human style</b><span data-t="f7">New in 1.0.1. A switch asks all chats to answer in natural, conversational language: no stock phrases, fewer lists. It changes the request only.</span></li>
+        <li><b data-t="f8h">Update check</b><span data-t="f8">New in 1.0.1. Once a day the extension asks GitHub for the number of the latest release and shows a link in the panel. Nothing is downloaded. You can turn it off.</span></li>
       </ul>
     </div>
   </section>
@@ -269,6 +272,7 @@
         <figure><img src="img/hub-roles.png" alt="Custom role, dark theme" loading="lazy"><figcaption data-t="g3">A custom role. The dark theme.</figcaption></figure>
         <figure><img src="img/hub-settings.png" alt="Settings" loading="lazy"><figcaption data-t="g4">Settings: editable instructions.</figcaption></figure>
         <figure><img src="img/hub-how.png" alt="How it works" loading="lazy"><figcaption data-t="g5">The How it works window.</figcaption></figure>
+        <figure><img src="img/hub-1.0.1.png" alt="Episode Hub 1.0.1: update notice, Human style switch, Check for updates switch" loading="lazy"><figcaption data-t="g6">Version 1.0.1: update notice (example), Human style, Check for updates.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -327,7 +331,8 @@
           <tr><td>tabGroups</td><td data-t="p_groups">Puts the follower chats into one tab group called Followers.</td></tr>
           <tr><td>scripting</td><td data-t="p_script">Adds the “Ask all” button to the lead chat and reads and fills the chat fields.</td></tr>
           <tr><td>sidePanel</td><td data-t="p_side">Shows the control panel on the right side of the browser.</td></tr>
-          <tr><td>alarms</td><td data-t="p_alarm">Keeps the background part awake while a question runs.</td></tr>
+          <tr><td>alarms</td><td data-t="p_alarm">Keeps the background part awake while a question runs, and runs the daily update check.</td></tr>
+          <tr><td>api.github.com</td><td data-t="p_gh">Asks GitHub once a day for the number of the latest release. No data about you is sent. You can turn it off in Settings.</td></tr>
           <tr><td>site access (optional)</td><td data-t="p_sites">Your browser asks for access to each chat site when you press Start. Without it the extension cannot work with that site.</td></tr>
         </tbody>
       </table>
@@ -338,7 +343,7 @@
     <div class="wrap">
       <div class="num">07 / <span data-t="s4n">Privacy</span></div>
       <h2 data-t="s4h">Your data stays yours</h2>
-      <p class="repo" data-t="pv">The extension has no server and sends nothing to the developer. It makes no network requests of its own: it only works inside the chat pages you chose. Settings are kept in your browser. Do not type secrets into any chat that you would not share with every selected site.</p>
+      <p class="repo" data-t="pv">The extension has no server and sends nothing to the developer. Its only network request of its own is a daily update check on GitHub (the number of the latest release; no data about you; GitHub sees your IP address and browser version, as with any request). You can turn it off in Settings. Apart from that it only works inside the chat pages you chose. Settings are kept in your browser. Do not type secrets into any chat that you would not share with every selected site.</p>
     </div>
   </section>
 
@@ -348,7 +353,7 @@
       <h2 data-t="s5h">FAQ</h2>
       <details class="faq"><summary data-t="fq0">Why is it not in the Chrome Web Store?</summary><p data-t="fa0">Some chat sites restrict automation and the store has rules about it. The extension is distributed on GitHub instead.</p></details>
       <details class="faq"><summary data-t="fq1">Does it see my passwords or chats?</summary><p data-t="fa1">It never sees passwords: you sign in yourself. It reads only the chat pages you chose, and only to send your question and collect the answers.</p></details>
-      <details class="faq"><summary data-t="fq2">Does the developer get my data?</summary><p data-t="fa2">No. The extension has no server and makes no network requests of its own. Settings stay in your browser.</p></details>
+      <details class="faq"><summary data-t="fq2">Does the developer get my data?</summary><p data-t="fa2">No. The extension has no server. Its only request of its own is a daily update check on GitHub, with no data about you; you can turn it off. Settings stay in your browser.</p></details>
       <details class="faq"><summary data-t="fq3">Can a chat site block my account?</summary><p data-t="fa3">Some sites do not allow automated messages. The site may limit an account. Use an account you can afford to lose.</p></details>
       <details class="faq"><summary data-t="fq4">A chat does not work. What now?</summary><p data-t="fa4">Open Settings in the panel and click Copy diagnostics. The text has no conversations. Send it to the developer on GitHub.</p></details>
     </div>
@@ -417,7 +422,7 @@
       "th2": "ЗАЧЕМ",
       "s4n": "Приватность",
       "s4h": "Ваши данные остаются у вас",
-      "pv": "У расширения нет своего сервера, и оно ничего не отправляет разработчику. Оно не делает собственных сетевых запросов: работает только внутри выбранных вами страниц чатов. Настройки хранятся в вашем браузере. Не вводите в чат то, чем не готовы поделиться со всеми выбранными сайтами.",
+      "pv": "У расширения нет своего сервера, и оно ничего не отправляет разработчику. Его единственный собственный сетевой запрос — ежедневная проверка обновлений на GitHub (номер последнего релиза; данных о вас нет; GitHub видит ваш IP-адрес и версию браузера, как при любом запросе). Проверку можно выключить в настройках. В остальном оно работает только внутри выбранных вами страниц чатов. Настройки хранятся в вашем браузере. Не вводите в чат то, чем не готовы поделиться со всеми выбранными сайтами.",
       "s5n": "Вопросы",
       "s5h": "Частые вопросы",
       "f1h": "Несколько чатов, один вопрос",
@@ -431,6 +436,10 @@
       "f5h": "Простой язык",
       "f5": "Опция заставляет все чаты отвечать в формальном строгом стиле: короткие предложения, простые слова, одно слово — одно значение.",
       "f6h": "Разговоры",
+      "f7h": "Человеческий стиль",
+      "f7": "Новое в 1.0.1. Переключатель просит все чаты отвечать живым разговорным языком: без штампов и лишних списков. Он меняет только просьбу к чатам.",
+      "f8h": "Проверка обновлений",
+      "f8": "Новое в 1.0.1. Раз в сутки расширение спрашивает у GitHub номер последнего релиза и показывает ссылку в панели. Ничего не скачивается. Проверку можно выключить.",
       "f6": "Продолжайте те же разговоры, начинайте новые или нажмите «Новая тема», чтобы открыть чистые чаты у всех.",
       "i1": "Откройте в Chrome адрес chrome://extensions и включите «Режим разработчика».",
       "i2": "Скачайте папку расширения с GitHub. Нажмите «Загрузить распакованное расширение» и выберите папку extension.",
@@ -443,14 +452,15 @@
       "p_groups": "Собирает ведомые чаты в одну группу вкладок «Ведомые».",
       "p_script": "Добавляет кнопку «Спросить всех» в ведущий чат, читает и заполняет поля чатов.",
       "p_side": "Показывает панель управления справа в браузере.",
-      "p_alarm": "Не даёт фоновой части заснуть, пока идёт вопрос.",
+      "p_alarm": "Не даёт фоновой части заснуть, пока идёт вопрос, и запускает ежедневную проверку обновлений.",
+      "p_gh": "Раз в сутки спрашивает у GitHub номер последнего релиза. Данные о вас не отправляются. Проверку можно выключить в настройках.",
       "p_sites": "Браузер спрашивает доступ к каждому сайту чата, когда вы нажимаете «Начать». Без доступа расширение не работает с этим сайтом.",
       "fq0": "Почему его нет в Chrome Web Store?",
       "fa0": "Некоторые чаты ограничивают автоматизацию, и у магазина есть правила на этот счёт. Поэтому расширение распространяется через GitHub.",
       "fq1": "Видит ли оно мои пароли и переписки?",
       "fa1": "Паролей оно не видит: вы входите сами. Оно читает только выбранные вами страницы чатов, и только чтобы отправить вопрос и собрать ответы.",
       "fq2": "Получает ли разработчик мои данные?",
-      "fa2": "Нет. У расширения нет сервера и нет собственных сетевых запросов. Настройки остаются в браузере.",
+      "fa2": "Нет. У расширения нет сервера. Его единственный собственный запрос — ежедневная проверка обновлений на GitHub, без данных о вас; её можно выключить. Настройки остаются в браузере.",
       "fq3": "Может ли сайт чата заблокировать мой аккаунт?",
       "fa3": "Некоторые сайты запрещают автоматические сообщения. Сайт может ограничить аккаунт. Используйте аккаунт, который не жалко потерять.",
       "fq4": "Чат не работает. Что делать?",
@@ -477,6 +487,7 @@
       "g3": "Своя роль. Тёмная тема.",
       "g4": "Настройки: правка инструкций.",
       "g5": "Окно «Как это работает».",
+      "g6": "Версия 1.0.1: строка об обновлении (пример), «Человеческий стиль», «Проверять обновления».",
       "c_n": "Настройки",
       "c_h": "Что можно менять",
       "c1h": "Инструкции (промпты)",
