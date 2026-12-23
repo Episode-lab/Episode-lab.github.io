@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard: BTC Up or Down, Bybit vs Polymarket</title>
-<meta name="description" content="Polymarket dashboard for BTC Up or Down rounds (5 and 15 minutes): Bybit, Binance and OKX prices vs Polymarket, strike deviation, UP/DOWN prices. Free demo.">
+<title>Polymarket Dashboard 2.0: BTC Up or Down, Order Books</title>
+<meta name="description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <link rel="canonical" href="https://episode-lab.github.io/polymarket-dashboard.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="Polymarket Dashboard: BTC Up or Down, Bybit vs Polymarket">
-<meta property="og:description" content="Polymarket dashboard for BTC Up or Down rounds (5 and 15 minutes): Bybit, Binance and OKX prices vs Polymarket, strike deviation, UP/DOWN prices. Free demo.">
+<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, Order Books">
+<meta property="og:description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <meta property="og:url" content="https://episode-lab.github.io/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -218,14 +218,14 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard is a visual setup dashboard for Polymarket Bitcoin Up or Down rounds. It compares the BTC price on Bybit, Binance and OKX with the Polymarket price. It shows how far the Polymarket price is from the round strike, the UP and DOWN prices, the time left in the round, the signal (or WAIT), successful signals and the win rate. It works in 5-minute and 15-minute modes. It only shows data and places no orders.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0 is an analytics screen for Polymarket Bitcoin Up or Down 5-minute rounds. One page shows the round (price to beat, Up and Down prices, time left), the BTC price on Bybit, Binance and OKX as lines or candles, support and resistance zones, the Polymarket order book, the futures order books of three exchanges, flow gauges and a log of signals with results. It is a research project. It only shows data and places no orders. Nothing is sold.</p>
     <div class="stats" aria-label="Facts">
       <div><b data-t="st1b">Closed</b><span data-t="st1">Signal logic</span></div>
-      <div><b>5m / 15m</b><span data-t="st2">Round modes</span></div>
+      <div><b>2</b><span data-t="st2">Order books</span></div>
       <div><b>3</b><span data-t="st3">Exchanges</span></div>
       <div><b data-t="st4b">Open</b><span data-t="st4">Frozen demo</span></div>
     </div>
-    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">The demo is a frozen snapshot, not live data. This is a visual tool. It is not financial advice and not a promise of profit. Not affiliated with Polymarket, Bybit, Binance, OKX or TradingView.</span></div>
+    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">The demo is a frozen snapshot, not live data. This is a research tool. Nothing is sold. It is not financial advice and not a promise of profit. Not affiliated with Polymarket, Chainlink, Pyth, Bybit, Binance, OKX or TradingView.</span></div>
   </div>
 
   <section>
@@ -233,11 +233,11 @@
       <div class="num">01 / <span data-t="s1n">What it shows</span></div>
       <h2 data-t="s1h">The blocks of the dashboard</h2>
       <ul class="list">
-        <li><b data-t="f1h">Exchange tiles</b><span data-t="f1">Bybit, Binance and OKX: the last price, the signal of that exchange (UP, DOWN or WAIT), successful signals out of all signals and the win rate.</span></li>
-        <li><b data-t="f2h">Polymarket price and strike</b><span data-t="f2">The 30-second average price on Polymarket and the round strike. The deviation is their difference.</span></li>
-        <li><b data-t="f3h">UP and DOWN</b><span data-t="f3">The current best ask of each side, in cents.</span></li>
-        <li><b data-t="f4h">Time and signal</b><span data-t="f4">The time left in the round, and the signal: UP, DOWN, or WAIT while the decision window is open.</span></li>
-        <li><b data-t="f5h">Successful signals and win rate</b><span data-t="f5">Signals that matched the round result, out of all signals.</span></li>
+        <li><b data-t="f1h">Round shelf</b><span data-t="f1">Price to beat, the current 60-second TWAP with the difference, Up and Down prices in cents, the signal for the next round and the round timer. The shelf stays in place while you scroll.</span></li>
+        <li><b data-t="f2h">Polymarket order book</b><span data-t="f2">The book of the Up or Down token of the current round: price in cents, shares, total, spread.</span></li>
+        <li><b data-t="f3h">Exchange order book</b><span data-t="f3">BTC perpetual futures on Bybit, Binance, OKX, or all three summed into one book. Price step from $0.1 to $10.</span></li>
+        <li><b data-t="f4h">Prices by exchange</b><span data-t="f4">TWAP and the last price of each exchange, with its current signal, successful signals out of all signals and the win rate. Every exchange is switched separately.</span></li>
+        <li><b data-t="f5h">Signals log</b><span data-t="f5">One line per signal: source, Up or Down, the token price at that moment, time and the official round result.</span></li>
         <li><b data-t="f6h">Flow gauges</b><span data-t="f6">Volume flow, climax percentiles and aggregated power, built from perpetual futures trades.</span></li>
       </ul>
     </div>
@@ -248,23 +248,23 @@
       <div class="num">02 / <span data-t="g_n">Chart</span></div>
       <h2 data-t="g_h">What is on the chart</h2>
       <ul class="list">
-        <li><b data-t="g1h">Three price lines</b><span data-t="g1">Bybit, Binance and OKX. OKX is off by default.</span></li>
-        <li><b data-t="g2h">Blue line</b><span data-t="g2">The Polymarket 30-second TWAP.</span></li>
-        <li><b data-t="g3h">Strike line</b><span data-t="g3">A dotted line that restarts in every round.</span></li>
-        <li><b data-t="g4h">Round segments</b><span data-t="g4">Grey vertical lines split the chart into rounds. Red dashed lines mark the round end.</span></li>
-        <li><b data-t="g5h">5m and 15m switch</b><span data-t="g5">Changes the round length and the whole chart.</span></li>
+        <li><b data-t="g1h">Lines or candles</b><span data-t="g1">Price lines of Bybit, Binance and OKX, or candles of one exchange with a step from 1 second to 1 minute.</span></li>
+        <li><b data-t="g2h">TWAP line</b><span data-t="g2">Our own 60-second TWAP of the Pyth BTC/USD price. Polymarket settles on Chainlink, so the values can differ.</span></li>
+        <li><b data-t="g3h">Price to beat</b><span data-t="g3">A dashed segment in every round, from the round start to the round end.</span></li>
+        <li><b data-t="g4h">Support and resistance zones</b><span data-t="g4">Zones 5, 15 and 60 from 5-second, 15-second and 1-minute bars of the exchange you choose. Each step has its own button.</span></li>
+        <li><b data-t="g5h">Layout and themes</b><span data-t="g5">Every block can be turned on or off, moved and resized. System, light and dark themes. One column on a phone.</span></li>
       </ul>
-      <figure class="shots1"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard with numbered blocks and their descriptions" loading="lazy"><figcaption data-t="cap">The dashboard with numbered blocks. A frozen demo snapshot.</figcaption></figure>
+      <figure class="shots1"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, dark theme: candles, support and resistance zones, Polymarket order book and exchange order book" loading="lazy"><figcaption data-t="cap">Dashboard 2.0, dark theme: candles, zone 60 and both order books.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="num">03 / <span data-t="c_n">Access</span></div>
-      <h2 data-t="c_h">Closed development, open to cooperation</h2>
-      <p class="repo" data-t="c_p">The page and the frozen demo are open. The backend and the signal logic are closed. Want to continue the development or get the signal engine for your community? Write to <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
+      <h2 data-t="c_h">Research project, open to co-developers</h2>
+      <p class="repo" data-t="c_p">The page and the frozen demo are open. The backend and the signal logic are closed. Nothing is sold. We look for people who want to develop the dashboard with us: Go backend, data quality, front end, design. Write to <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
       <p class="repo" data-t="w_p">Win rate of the system: 58.7% correct signal directions over 13,956 records and 7,391 five-minute rounds (2026-09-14 to 2026-12-20). This is not profit: the price paid and fees are not counted. The engine is written in Go. The open part is a TWAP package with tests. The full code is in a private repository, by invitation.</p>
-      <p class="repo" data-t="d_p">The demo is a frozen snapshot. The buttons work. The chart does not move.</p>
+      <p class="repo" data-t="d_p">The demo is a frozen snapshot recorded on 2026-12-23. The controls work. The clock, the prices and the order books do not move.</p>
       <a class="cta" href="https://episode-lab.github.io/Polymarket-Setup-Dashboard/" rel="noopener" data-t="d_a">Open the demo</a>
       <a class="cta" href="https://github.com/Episode-lab/Polymarket-Setup-Dashboard" rel="noopener" data-t="r_a">Repository on GitHub</a>
     </div>
@@ -313,47 +313,47 @@
       "d7": "Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке",
       "tag": "Episode Lab / Polymarket Setup Dashboard",
       "h1": "Polymarket Setup Dashboard",
-      "lead": "Polymarket Setup Dashboard — визуальная сетап-система для раундов Polymarket «Bitcoin Up or Down». Она сравнивает цену BTC на Bybit, Binance и OKX с ценой Polymarket. Она показывает, как далеко цена Polymarket от страйка раунда, цены UP и DOWN, время до конца раунда, сигнал (или WAIT), удачные сигналы и винрейт. Есть режимы 5 и 15 минут. Она только показывает данные и не выставляет ордера.",
+      "lead": "Polymarket Setup Dashboard 2.0 — это экран аналитики для пятиминутных раундов Polymarket Bitcoin Up or Down. Одна страница показывает раунд (цена для сравнения, цены Up и Down, время до конца), цену BTC на Bybit, Binance и OKX линиями или свечами, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов трёх бирж, индикаторы потока и журнал сигналов с результатами. Это исследовательский проект. Он только показывает данные и не выставляет ордера. Ничего не продаётся.",
       "st1b": "Закрыта",
       "st1": "Логика сигналов",
-      "st2": "Режимы раундов",
+      "st2": "Стакана",
       "st3": "Биржи",
       "st4b": "Открыто",
       "st4": "Замороженное демо",
       "nt": "Важно",
-      "nb": "Демо — замороженный снимок, а не живые данные. Это визуальный инструмент. Он не является финансовой рекомендацией и не обещает прибыль. Проект не связан с Polymarket, Bybit, Binance, OKX и TradingView.",
+      "nb": "Демо — замороженный снимок, а не живые данные. Это инструмент исследования. Ничего не продаётся. Это не финансовый совет и не обещание прибыли. Проект не связан с Polymarket, Chainlink, Pyth, Bybit, Binance, OKX и TradingView.",
       "s1n": "Что показывает",
       "s1h": "Блоки дашборда",
-      "f1h": "Плитки бирж",
-      "f1": "Bybit, Binance и OKX: последняя цена, сигнал этой биржи (UP, DOWN или WAIT), удачные сигналы из всех и винрейт.",
-      "f2h": "Цена Polymarket и страйк",
-      "f2": "30-секундная средняя цена на Polymarket и страйк раунда. Отклонение — их разность.",
-      "f3h": "UP и DOWN",
-      "f3": "Текущая лучшая цена покупки каждой стороны в центах.",
-      "f4h": "Время и сигнал",
-      "f4": "Время до конца раунда и сигнал: UP, DOWN или WAIT, пока открыто окно решения.",
-      "f5h": "Удачные сигналы и винрейт",
-      "f5": "Сигналы, совпавшие с итогом раунда, из всех сигналов.",
+      "f1h": "Полка раунда",
+      "f1": "Цена для сравнения, текущий TWAP за 60 секунд с разницей, цены Up и Down в центах, сигнал на следующий раунд и таймер раунда. Полка стоит на месте при прокрутке.",
+      "f2h": "Стакан Polymarket",
+      "f2": "Стакан токена Up или Down текущего раунда: цена в центах, количество, сумма, спред.",
+      "f3h": "Биржевой стакан",
+      "f3": "Бессрочные фьючерсы BTC на Bybit, Binance, OKX или все три в одном стакане. Шаг цены от $0.1 до $10.",
+      "f4h": "Цены по биржам",
+      "f4": "TWAP и последняя цена каждой биржи, её текущий сигнал, удачные сигналы из всех и доля верных. Каждая биржа включается отдельно.",
+      "f5h": "Журнал сигналов",
+      "f5": "Одна строка на сигнал: источник, Up или Down, цена токена в этот момент, время и официальный результат раунда.",
       "f6h": "Индикаторы потока",
       "f6": "Поток объёма, перцентили кульминации и агрегированная сила; считаются по сделкам вечных фьючерсов.",
       "g_n": "График",
       "g_h": "Что на графике",
-      "g1h": "Три линии цены",
-      "g1": "Bybit, Binance и OKX. OKX по умолчанию выключена.",
-      "g2h": "Синяя линия",
-      "g2": "30-секундный TWAP Polymarket.",
-      "g3h": "Линия страйка",
-      "g3": "Пунктирная линия, в каждом раунде начинается заново.",
-      "g4h": "Сегменты раундов",
-      "g4": "Серые вертикальные линии делят график на раунды. Красные пунктирные линии отмечают конец раунда.",
-      "g5h": "Переключатель 5m и 15m",
-      "g5": "Меняет длину раунда и весь график.",
-      "cap": "Дашборд с пронумерованными блоками. Замороженный снимок демо.",
+      "g1h": "Линии или свечи",
+      "g1": "Линии цены Bybit, Binance и OKX или свечи одной биржи с шагом от 1 секунды до 1 минуты.",
+      "g2h": "Линия TWAP",
+      "g2": "Наш собственный TWAP за 60 секунд по цене Pyth BTC/USD. Polymarket рассчитывает раунды по Chainlink, поэтому значения могут отличаться.",
+      "g3h": "Цена для сравнения",
+      "g3": "Пунктирный отрезок в каждом раунде, от начала до конца раунда.",
+      "g4h": "Зоны поддержки и сопротивления",
+      "g4": "Зоны 5, 15 и 60 по барам 5 секунд, 15 секунд и 1 минута выбранной биржи. У каждого шага своя кнопка.",
+      "g5h": "Раскладка и темы",
+      "g5": "Каждый блок можно включить, выключить, перенести и изменить по размеру. Системная, светлая и тёмная темы. На телефоне одна колонка.",
+      "cap": "Дашборд 2.0, тёмная тема: свечи, зона 60 и оба стакана.",
       "c_n": "Доступ",
-      "c_h": "Закрытая разработка, открыты к сотрудничеству",
+      "c_h": "Исследовательский проект, открыт для соразработчиков",
       "w_p": "Винрейт системы: 58,7% верных направлений сигнала по 13 956 записям и 7 391 пятиминутному раунду (с 2026-09-14 по 2026-12-20). Это не прибыль: цена покупки и комиссии не учтены. Движок написан на Go. Открытая часть — пакет TWAP с тестами. Полный код лежит в закрытом репозитории, доступ по приглашению.",
-      "c_p": "Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты. Хотите продолжить разработку или получить движок сигналов для своего сообщества? Напишите на <a href=\"mailto:epiai.lab@gmail.com\">epiai.lab@gmail.com</a>.",
-      "d_p": "Демо — замороженный снимок. Кнопки работают. График не движется.",
+      "c_p": "Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты. Ничего не продаётся. Мы ищем людей, которые хотят развивать дашборд вместе с нами: бэкенд на Go, качество данных, фронтенд, дизайн. Напишите на <a href=\"mailto:epiai.lab@gmail.com\">epiai.lab@gmail.com</a>.",
+      "d_p": "Демо — замороженный снимок, записан 23.12.2026. Управление работает. Часы, цены и стаканы не двигаются.",
       "d_a": "Открыть демо",
       "r_a": "Репозиторий на GitHub"
     }
