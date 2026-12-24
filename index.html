@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode Lab: a software design bureau</title>
-<meta name="description" content="Episode Lab is a software design bureau. We build software for business and for people: logistics automation, server software, trading tools, media players. Open projects welcome developers.">
+<title>Episode Lab: open software tools for AI chats, IPTV and market charts</title>
+<meta name="description" content="Episode Lab is a small independent software lab. Open tools: Multi-LLM Chat Hub for Chrome, Episode IPTV Player for Android TV and Mac, TradingView indicators and a Polymarket dashboard demo.">
 <link rel="canonical" href="https://episode-lab.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
-<meta property="og:title" content="Episode Lab: a software design bureau">
-<meta property="og:description" content="Episode Lab is a software design bureau. We build software for business and for people: logistics automation, server software, trading tools, media players. Open projects welcome developers.">
+<meta property="og:title" content="Episode Lab: open software tools for AI chats, IPTV and market charts">
+<meta property="og:description" content="Episode Lab is a small independent software lab. Open tools: Multi-LLM Chat Hub for Chrome, Episode IPTV Player for Android TV and Mac, TradingView indicators and a Polymarket dashboard demo.">
 <meta property="og:url" content="https://episode-lab.github.io/">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
 <meta name="twitter:card" content="summary">
@@ -168,22 +168,22 @@
   <div class="heroarea">
   <canvas id="orb" aria-label="Interactive solar system. Drag to rotate." role="img"></canvas>
   <div class="wrap hero">
-    <div class="tag" data-t="tag">Episode Lab / software design bureau</div>
+    <div class="tag" data-t="tag">Episode Lab / independent software lab</div>
     <h1><span data-t="h1">We write software. Free and paid.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">We are a software design bureau. We build software for business and for people: automation for logistics and transport, server software for CPU and GPU infrastructure, trading tools and media players. This site and our GitHub account are a showcase: they show a small part of our work.</p>
+    <p class="lead" data-t="lead">We are a small independent software lab. We make open tools for everyday use: a hub for AI chats, IPTV players for TV boxes and Mac, and charts for market data. The code of the open projects is on GitHub: read it, build it, improve it.</p>
   </div>
   </div>
 
   <section>
     <div class="wrap">
       <div class="num">01 / <span data-t="s0n">About</span></div>
-      <h2 data-t="s0h">Software design bureau</h2>
-      <p class="sub" data-t="s0p">Episode Lab writes software for business and for people. We have many projects and directions: automation for logistics and transport, server software for CPU and GPU infrastructure, trading tools, tools for AI chats, media players and more. What is published here is only a small part of our work. For some open projects we invite developers to join.</p>
+      <h2 data-t="s0h">What we make</h2>
+      <p class="sub" data-t="s0p">Episode Lab makes software tools and publishes the open ones with full source code. For some open projects we invite developers to join.</p>
       <ul class="rules cols">
-        <li><span>A</span><div><strong data-t="a1">Logistics and transport.</strong><em data-t="a1p">Automation of work and of work quality for staff in logistics companies.</em></div></li>
-        <li><span>B</span><div><strong data-t="a2">Server software.</strong><em data-t="a2p">Programs that let CPU and GPU servers work with each other.</em></div></li>
-        <li><span>C</span><div><strong data-t="a3">Tools for traders.</strong><em data-t="a3p">Indicators, bots, terminals and dashboards.</em></div></li>
-        <li><span>D</span><div><strong data-t="a4">Apps for people.</strong><em data-t="a4p">IPTV players, a Chrome extension for AI chats and other apps.</em></div></li>
+        <li><span>A</span><div><strong data-t="a1">AI tools.</strong><em data-t="a1p">A Chrome extension that asks several AI chats one question and compares the answers.</em></div></li>
+        <li><span>B</span><div><strong data-t="a2">Media players.</strong><em data-t="a2p">IPTV players for Android TV boxes and Mac, for your own playlists.</em></div></li>
+        <li><span>C</span><div><strong data-t="a3">Market data.</strong><em data-t="a3p">TradingView indicators and a dashboard demo for Polymarket rounds.</em></div></li>
+        <li><span>D</span><div><strong data-t="a4">Open code.</strong><em data-t="a4p">The open projects come with full source code and an install guide.</em></div></li>
       </ul>
     </div>
   </section>
@@ -196,69 +196,18 @@
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Polymarket Autopilot Strategies Bot</h3>
-          <span class="status" data-t="pb_status">Pre-release v1.0.1-beta.3 · paper mode by default</span>
+          <h3>Multi-LLM Chat Hub</h3>
+          <span class="status" data-t="status">Released · v1.0.1</span>
         </div>
         <div class="entry-body">
-          <p data-t="pb_p">A Telegram-controlled, multi-user bot with a trading engine for Polymarket BTC Up or Down rounds. The administrator approves access. Each user loads own keys, picks strategies and sets risk. Paper mode is the default. Live mode is the user's choice and risk. Strategy code is closed. Nothing is sold at this stage.</p>
+          <p data-t="hubp">A free Chrome extension for comparing several AI chats (LLMs). You type one question in a lead chat. Multi-LLM Chat Hub sends it to the other chats you choose (ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse or your own) and collects the answers. The lead chat writes one summary. Judge mode, roles and answer length are optional. In Chrome it is shown as Episode Hub. This is an experiment: use it at your own risk.</p>
           <dl>
-            <dt data-t="k1">Platform</dt><dd data-t="pb_v1">Telegram bot, engine in Go</dd>
-            <dt data-t="k2">Output</dt><dd data-t="pb_v2">Trades in paper or live mode, alerts, status screen, risk settings</dd>
-            <dt data-t="pd_k3">Modes</dt><dd data-t="pb_v3">5-minute and 15-minute rounds</dd>
-            <dt data-t="pd_k4">Access</dt><dd><a href="polymarket-bot.html" data-t="pb_v4">Description, backtest results and contact</a></dd>
-          </dl>
-          <a href="polymarket-bot.html"><img src="img/bot-card.png" alt="Polymarket Autopilot Strategies Bot: main menu, settings and profile in Telegram" style="max-width:420px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Polymarket Setup Dashboard</h3>
-          <span class="status" data-t="pd_status">v2.0 · research project · demo online</span>
-        </div>
-        <div class="entry-body">
-          <p data-t="pd_p">Version 2.0. An analytics screen for Polymarket BTC Up or Down 5-minute rounds: candles, support and resistance zones, the Polymarket order book, the futures order books of Bybit, Binance and OKX, and a signals log. A research project: it shows data only, places no orders and nothing is sold. The page and a frozen demo are open. The backend and the signal logic are closed.</p>
-          <dl>
-            <dt data-t="k1">Platform</dt><dd data-t="pd_v1">Web page, backend in Go</dd>
-            <dt data-t="k2">Output</dt><dd data-t="pd_v2">Candles, support and resistance zones, Polymarket and exchange order books, signals log</dd>
-            <dt data-t="pd_k3">Modes</dt><dd data-t="pd_v3">5-minute rounds</dd>
-            <dt data-t="pd_k4">Access</dt><dd><a href="polymarket-dashboard.html" data-t="pd_v4">Frozen demo and contact</a></dd>
-          </dl>
-          <a href="polymarket-dashboard.html"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0 with candles and order books" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Crypto Terminal</h3>
-          <span class="status" data-t="ct_status">v1.1 · closed · demo online</span>
-        </div>
-        <div class="entry-body">
-          <p data-t="ct_p">A closed SaaS tool for crypto traders. It runs inside Telegram as a Mini App. You enter a ticker and a horizon. The terminal returns a ready trade setup, a chart and an analysis. It can be integrated into any community as a daily bot or a bot on a schedule. The browser demo shows the terminal and its output with random data; the backend with the strategy logic is not connected. We are ready to discuss cooperation. This is not financial advice.</p>
-          <dl>
-            <dt data-t="k1">Platform</dt><dd data-t="ct_v1">Telegram Mini App, server in Python</dd>
-            <dt data-t="k2">Output</dt><dd data-t="ct_v2">Entry zone, targets, stop, chart, analysis</dd>
+            <dt data-t="k1">Platform</dt><dd data-t="v1">Chrome on desktop</dd>
+            <dt data-t="k2">Output</dt><dd data-t="v2">Summary in the lead chat, each answer in the panel</dd>
             <dt data-t="k3">Languages</dt><dd data-t="v3">English, Russian</dd>
-            <dt data-t="ct_k4">Access</dt><dd><a href="terminal.html" data-t="ct_v4">Closed source, demo and contact</a></dd>
+            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/latest" rel="noopener" data-t="v4">GitHub release, manual install</a></dd>
           </dl>
-          <a href="terminal.html"><img src="img/crypto-terminal.png" alt="Crypto Terminal: trade setup result card with a chart" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>TradingView Edge Pack</h3>
-          <span class="status" data-t="tv_status">Released · v1.0</span>
-        </div>
-        <div class="entry-body">
-          <p data-t="tv_p">A free Pine Script v6 indicator suite for TradingView, built for crypto charts. Eight scripts cover moving averages and smoothing, momentum, volatility and volume statistics, support and resistance, supply and demand zones, order flow, liquidity, multi-timeframe pressure, macro regime and trade plans. Not financial advice.</p>
-          <dl>
-            <dt data-t="k1">Platform</dt><dd data-t="tv_v1">TradingView, Pine Script v6</dd>
-            <dt data-t="k2">Output</dt><dd data-t="tv_v2">Overlays, dashboards and alerts on your chart</dd>
-            <dt data-t="k3">Languages</dt><dd data-t="tv_v3">English, Russian (documentation)</dd>
-            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/TradingView-Edge-Pack" rel="noopener" data-t="tv_v4">GitHub repository: copy a script into Pine Editor</a></dd>
-          </dl>
-          <a href="scripts.html"><img src="img/episode-1.jpg" alt="TradingView Edge Pack: Episode 1 Reversal indicator on a chart" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
+          <a href="hub.html"><img src="img/hub-results.png" alt="Multi-LLM Chat Hub side panel with answers from several chats" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
         </div>
       </article>
 
@@ -281,18 +230,69 @@
 
       <article class="entry">
         <div class="entry-head">
-          <h3>Multi-LLM Chat Hub</h3>
-          <span class="status" data-t="status">Released · v1.0.1</span>
+          <h3>TradingView Edge Pack</h3>
+          <span class="status" data-t="tv_status">Released · v1.0</span>
         </div>
         <div class="entry-body">
-          <p data-t="hubp">A free Chrome extension for comparing several AI chats (LLMs). You type one question in a lead chat. Multi-LLM Chat Hub sends it to the other chats you choose (ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse or your own) and collects the answers. The lead chat writes one summary. Judge mode, roles and answer length are optional. In Chrome it is shown as Episode Hub. This is an experiment: use it at your own risk.</p>
+          <p data-t="tv_p">A free Pine Script v6 indicator suite for TradingView, built for crypto charts. Eight scripts cover moving averages and smoothing, momentum, volatility and volume statistics, support and resistance, supply and demand zones, order flow, liquidity, multi-timeframe pressure, macro regime and trade plans. Not financial advice.</p>
           <dl>
-            <dt data-t="k1">Platform</dt><dd data-t="v1">Chrome on desktop</dd>
-            <dt data-t="k2">Output</dt><dd data-t="v2">Summary in the lead chat, each answer in the panel</dd>
-            <dt data-t="k3">Languages</dt><dd data-t="v3">English, Russian</dd>
-            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/Multi-LLM-Chat-Hub/releases/latest" rel="noopener" data-t="v4">GitHub release, manual install</a></dd>
+            <dt data-t="k1">Platform</dt><dd data-t="tv_v1">TradingView, Pine Script v6</dd>
+            <dt data-t="k2">Output</dt><dd data-t="tv_v2">Overlays, dashboards and alerts on your chart</dd>
+            <dt data-t="k3">Languages</dt><dd data-t="tv_v3">English, Russian (documentation)</dd>
+            <dt data-t="k4">Download</dt><dd><a href="https://github.com/Episode-lab/TradingView-Edge-Pack" rel="noopener" data-t="tv_v4">GitHub repository: copy a script into Pine Editor</a></dd>
           </dl>
-          <a href="hub.html"><img src="img/hub-results.png" alt="Multi-LLM Chat Hub side panel with answers from several chats" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
+          <a href="scripts.html"><img src="img/episode-1.jpg" alt="TradingView Edge Pack: Episode 1 Reversal indicator on a chart" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Polymarket Setup Dashboard</h3>
+          <span class="status" data-t="pd_status">v2.0 · research project · demo online</span>
+        </div>
+        <div class="entry-body">
+          <p data-t="pd_p">Version 2.0. An analytics screen for Polymarket BTC Up or Down 5-minute rounds: candles, support and resistance zones, the Polymarket order book, the futures order books of Bybit, Binance and OKX, and a signals log. A research project: it shows data only, places no orders and nothing is sold. The page and a frozen demo are open. The backend and the signal logic are closed.</p>
+          <dl>
+            <dt data-t="k1">Platform</dt><dd data-t="pd_v1">Web page, backend in Go</dd>
+            <dt data-t="k2">Output</dt><dd data-t="pd_v2">Candles, support and resistance zones, Polymarket and exchange order books, signals log</dd>
+            <dt data-t="pd_k3">Modes</dt><dd data-t="pd_v3">5-minute rounds</dd>
+            <dt data-t="pd_k4">Access</dt><dd><a href="polymarket-dashboard.html" data-t="pd_v4">Frozen demo and contact</a></dd>
+          </dl>
+          <a href="polymarket-dashboard.html"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0 with candles and order books" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Polymarket Autopilot Strategies Bot</h3>
+          <span class="status" data-t="pb_status">Pre-release v1.0.1-beta.3 · paper mode by default</span>
+        </div>
+        <div class="entry-body">
+          <p data-t="pb_p">A Telegram-controlled, multi-user bot with a trading engine for Polymarket BTC Up or Down rounds. The administrator approves access. Each user loads own keys, picks strategies and sets risk. Paper mode is the default. Live mode is the user's choice and risk. Strategy code is closed. Nothing is sold at this stage.</p>
+          <dl>
+            <dt data-t="k1">Platform</dt><dd data-t="pb_v1">Telegram bot, engine in Go</dd>
+            <dt data-t="k2">Output</dt><dd data-t="pb_v2">Trades in paper or live mode, alerts, status screen, risk settings</dd>
+            <dt data-t="pd_k3">Modes</dt><dd data-t="pb_v3">5-minute and 15-minute rounds</dd>
+            <dt data-t="pd_k4">Access</dt><dd><a href="polymarket-bot.html" data-t="pb_v4">Description, backtest results and contact</a></dd>
+          </dl>
+          <a href="polymarket-bot.html"><img src="img/bot-card.png" alt="Polymarket Autopilot Strategies Bot: main menu, settings and profile in Telegram" style="max-width:420px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3>Crypto Terminal</h3>
+          <span class="status" data-t="ct_status">v1.1 · closed · demo online</span>
+        </div>
+        <div class="entry-body">
+          <p data-t="ct_p">A closed SaaS tool for crypto traders. It runs inside Telegram as a Mini App. You enter a ticker and a horizon. The terminal returns a ready trade setup, a chart and an analysis. It can be integrated into any community as a daily bot or a bot on a schedule. The browser demo shows the terminal and its output with random data; the backend with the strategy logic is not connected. We are ready to discuss cooperation. This is not financial advice.</p>
+          <dl>
+            <dt data-t="k1">Platform</dt><dd data-t="ct_v1">Telegram Mini App, server in Python</dd>
+            <dt data-t="k2">Output</dt><dd data-t="ct_v2">Entry zone, targets, stop, chart, analysis</dd>
+            <dt data-t="k3">Languages</dt><dd data-t="v3">English, Russian</dd>
+            <dt data-t="ct_k4">Access</dt><dd><a href="terminal.html" data-t="ct_v4">Closed source, demo and contact</a></dd>
+          </dl>
+          <a href="terminal.html"><img src="img/crypto-terminal.png" alt="Crypto Terminal: trade setup result card with a chart" style="max-width:240px;width:100%;border:1px solid var(--line);margin-top:8px" loading="lazy"></a>
         </div>
       </article>
     </div>
@@ -330,7 +330,7 @@
       <a href="support.html" data-t="fsup">Buy a coffee</a>
       <a href="mailto:epiai.lab@gmail.com">Email</a>
     </nav>
-    <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
+    <p class="disc" data-t="disc">Episode Lab publishes these projects as is and without warranty, for information and for personal, non-commercial use. You use them at your own risk and you are responsible for how you use them.</p>
     <span>&copy; 2026 Episode Lab</span>
     <span data-t="foot">Names of AI services belong to their owners.</span>
   </div>
@@ -360,17 +360,17 @@
       "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
       "n4": "Episode IPTV Player",
       "d4": "IPTV-плеер для приставки Android TV и Mac",
-      fsup:"На кофе", ct_status:"v1.1 · закрыт · есть демо", ct_p:"Закрытый SaaS-инструмент для крипто-трейдеров. Он работает в Telegram как мини-приложение. Вы вводите тикер и горизонт. Терминал выдаёт готовый торговый сценарий, график и анализ. Его можно внедрить в любое сообщество как ежедневный бот или бот по расписанию. Демо в браузере показывает терминал и его результат на случайных данных; серверная часть с логикой стратегий не подключена. Мы готовы обсуждать сотрудничество. Это не финансовая рекомендация.", ct_v1:"Мини-приложение Telegram, сервер на Python", ct_v2:"Зона входа, цели, стоп, график, анализ", ct_k4:"Доступ", ct_v4:"Закрытый код, демо и контакт", n5:"Crypto Terminal", d5:"Закрытый SaaS-терминал для крипто-трейдеров. Есть демо", n6:"Polymarket Setup Dashboard", d6:"Дашборд сигналов по раундам Polymarket. Есть демо", pb_status:"Пре-релиз v1.0.1-beta.3 · по умолчанию режим Paper", pb_p:"Telegram-бот с торговым движком для раундов Polymarket BTC Up or Down, много пользователей. Администратор одобряет доступ. Каждый пользователь загружает свои ключи, выбирает стратегии и задаёт риск. По умолчанию режим Paper. Режим Live — выбор и риск пользователя. Код стратегий закрыт. На этом этапе ничего не продаётся.", pb_v1:"Telegram-бот, движок на Go", pb_v2:"Сделки в режиме Paper или Live, оповещения, экран состояния, настройки риска", pb_v3:"Раунды по 5 и 15 минут", pb_v4:"Описание, результаты бэктестов и контакты", n7:"Polymarket Autopilot Strategies Bot", d7:"Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке", pd_status:"v2.0 · исследовательский проект · есть демо", pd_p:"Версия 2.0. Экран аналитики для пятиминутных раундов Polymarket BTC Up or Down: свечи, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов Bybit, Binance и OKX и журнал сигналов. Исследовательский проект: только показывает данные, не выставляет ордера, ничего не продаётся. Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты.", pd_v1:"Веб-страница, серверная часть на Go", pd_v2:"Свечи, зоны поддержки и сопротивления, стаканы Polymarket и бирж, журнал сигналов", pd_k3:"Режимы", pd_v3:"Пятиминутные раунды", pd_k4:"Доступ", pd_v4:"Замороженное демо и контакты", disc:"Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.", n_proj:"Проекты",n_all:"Все проекты",d_all:"Полный список лаборатории",
+      fsup:"На кофе", ct_status:"v1.1 · закрыт · есть демо", ct_p:"Закрытый SaaS-инструмент для крипто-трейдеров. Он работает в Telegram как мини-приложение. Вы вводите тикер и горизонт. Терминал выдаёт готовый торговый сценарий, график и анализ. Его можно внедрить в любое сообщество как ежедневный бот или бот по расписанию. Демо в браузере показывает терминал и его результат на случайных данных; серверная часть с логикой стратегий не подключена. Мы готовы обсуждать сотрудничество. Это не финансовая рекомендация.", ct_v1:"Мини-приложение Telegram, сервер на Python", ct_v2:"Зона входа, цели, стоп, график, анализ", ct_k4:"Доступ", ct_v4:"Закрытый код, демо и контакт", n5:"Crypto Terminal", d5:"Закрытый SaaS-терминал для крипто-трейдеров. Есть демо", n6:"Polymarket Setup Dashboard", d6:"Дашборд сигналов по раундам Polymarket. Есть демо", pb_status:"Пре-релиз v1.0.1-beta.3 · по умолчанию режим Paper", pb_p:"Telegram-бот с торговым движком для раундов Polymarket BTC Up or Down, много пользователей. Администратор одобряет доступ. Каждый пользователь загружает свои ключи, выбирает стратегии и задаёт риск. По умолчанию режим Paper. Режим Live — выбор и риск пользователя. Код стратегий закрыт. На этом этапе ничего не продаётся.", pb_v1:"Telegram-бот, движок на Go", pb_v2:"Сделки в режиме Paper или Live, оповещения, экран состояния, настройки риска", pb_v3:"Раунды по 5 и 15 минут", pb_v4:"Описание, результаты бэктестов и контакты", n7:"Polymarket Autopilot Strategies Bot", d7:"Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке", pd_status:"v2.0 · исследовательский проект · есть демо", pd_p:"Версия 2.0. Экран аналитики для пятиминутных раундов Polymarket BTC Up or Down: свечи, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов Bybit, Binance и OKX и журнал сигналов. Исследовательский проект: только показывает данные, не выставляет ордера, ничего не продаётся. Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты.", pd_v1:"Веб-страница, серверная часть на Go", pd_v2:"Свечи, зоны поддержки и сопротивления, стаканы Polymarket и бирж, журнал сигналов", pd_k3:"Режимы", pd_v3:"Пятиминутные раунды", pd_k4:"Доступ", pd_v4:"Замороженное демо и контакты", disc:"Episode Lab публикует эти проекты как есть и без гарантий, для ознакомления и личного некоммерческого использования. Вы используете их на свой риск и сами отвечаете за то, как их используете.", n_proj:"Проекты",n_all:"Все проекты",d_all:"Полный список лаборатории",
       n1:"Главная", 
-      tag:"Episode Lab / конструкторское бюро",
+      tag:"Episode Lab / независимая лаборатория программ",
       h1:"Мы пишем софт. Бесплатный и платный.",
-      lead:"Мы конструкторское бюро программного обеспечения. Мы создаём софт для бизнеса и для людей: автоматизацию логистики и транспорта, серверное ПО для CPU- и GPU-инфраструктуры, инструменты для трейдеров и медиаплееры. Этот сайт и наш аккаунт GitHub — витрина: здесь лишь часть наших работ.",
-      s0n:"О нас", s0h:"Конструкторское бюро",
-      s0p:"Episode Lab пишет софт для бизнеса и для людей. У нас много проектов и направлений: автоматизация логистики и транспорта, серверное ПО для CPU- и GPU-инфраструктуры, инструменты для трейдеров, инструменты для ИИ-чатов, медиаплееры и другое. То, что опубликовано здесь, — лишь небольшая часть наших работ. Для части открытых проектов мы приглашаем разработчиков присоединиться.",
-      a1:"Логистика и транспорт.", a1p:"Автоматизация работы и контроля качества работы сотрудников в логистических компаниях.",
-      a2:"Серверное ПО.", a2p:"Программы для связи CPU- и GPU-серверов между собой.",
-      a3:"Инструменты для трейдеров.", a3p:"Индикаторы, боты, терминалы и дашборды.",
-      a4:"Приложения для людей.", a4p:"IPTV-плееры, расширение Chrome для ИИ-чатов и другие приложения.",
+      lead:"Мы небольшая независимая лаборатория программ. Мы делаем открытые инструменты на каждый день: хаб для ИИ-чатов, IPTV-плееры для приставок и Mac, графики рыночных данных. Код открытых проектов лежит на GitHub: читайте, собирайте, улучшайте.",
+      s0n:"О нас", s0h:"Что мы делаем",
+      s0p:"Episode Lab делает программные инструменты и публикует открытые из них с полным исходным кодом. Для части открытых проектов мы приглашаем разработчиков присоединиться.",
+      a1:"ИИ-инструменты.", a1p:"Расширение Chrome: задаёт один вопрос нескольким ИИ-чатам и сравнивает ответы.",
+      a2:"Медиаплееры.", a2p:"IPTV-плееры для приставок Android TV и Mac, для ваших списков каналов.",
+      a3:"Рыночные данные.", a3p:"Индикаторы TradingView и демо дашборда для раундов Polymarket.",
+      a4:"Открытый код.", a4p:"У открытых проектов есть полный исходный код и инструкция по установке.",
       s1n:"Реестр", s1h:"Что в лаборатории",
       s1p:"Запись появляется здесь, только когда приложение работает. Статус указан как есть.",
       status:"Выпущено · v1.0.1",
