@@ -199,7 +199,7 @@
  "name": "Multi-LLM Chat Hub",
  "alternateName": "Episode Hub",
  "applicationCategory": "BrowserApplication",
- "softwareVersion": "1.0.1",
+ "softwareVersion": "1.0.2",
  "operatingSystem": "Chrome 116 oder neuer, Desktop",
  "url": "https://episode-lab.github.io/de/hub.html",
  "description": "Kostenlose Open-Source-Chrome-Erweiterung zum Vergleichen von LLMs: Stellen Sie ChatGPT, Claude, Gemini, Qwen und DeepSeek eine Frage und erhalten Sie eine Zusammenfassung. Kein Server, keine API-Schlüssel.",
@@ -263,7 +263,7 @@
       <div><b>6</b><span data-t="st1">Integrierte Chats</span></div>
       <div><b>MIT</b><span data-t="st2">Lizenz</span></div>
       <div><b>0</b><span data-t="st3">Eigene Server</span></div>
-      <div><b>EN / RU</b><span data-t="st4">Sprachen</span></div>
+      <div><b>7</b><span data-t="st4">Sprachen</span></div>
     </div>
     <div class="notice"><b data-t="nt">Wichtig</b><span data-t="nb">Dies ist ein Experiment. ChatGPT, Claude, Gemini, Qwen und andere Chat-Dienste verbieten diese Art der Automatisierung in ihren Nutzungsbedingungen. Die Nutzung erfolgt auf eigenes Risiko: Sie tragen die volle Verantwortung dafür, und die Website kann Ihr Konto einschränken. Verwenden Sie kein Konto, dessen Verlust Sie sich nicht leisten können.</span></div>
   </div>
@@ -275,12 +275,14 @@
       <ul class="list">
         <li><b data-t="f1h">Mehrere Chats, eine Frage</b><span data-t="f1">Funktioniert mit ChatGPT, Claude, Gemini, Qwen, DeepSeek und Muse. Sie können einen weiteren Chat über seine Adresse hinzufügen.</span></li>
         <li><b data-t="f2h">Eine Zusammenfassung</b><span data-t="f2">Der Haupt-Chat vergleicht die Antworten und schreibt die Zusammenfassung. Sie müssen keine Tabs benennen und keine Fenster wechseln.</span></li>
-        <li><b data-t="f3h">„Judge“-Modus</b><span data-t="f3">Der Haupt-Chat bewertet die Antworten ohne Namen und entscheidet bei Streitfragen.</span></li>
+        <li><b data-t="f3h">„Richter“-Modus</b><span data-t="f3">Der Haupt-Chat bewertet die Antworten ohne Namen und entscheidet bei Streitfragen.</span></li>
         <li><b data-t="f4h">Antwortlänge und Rollen</b><span data-t="f4">„Short“, „Detailed“ oder „Expert“. Fertige Rollen wie Forscher, Lektor, Finanzanalyst oder Jurist, oder Ihre eigene Rolle.</span></li>
-        <li><b data-t="f5h">„Plain language“</b><span data-t="f5">Eine Option lässt alle Chats in einem formalen, strengen Stil antworten: kurze Sätze, einfache Wörter, eine Bedeutung pro Wort.</span></li>
+        <li><b data-t="f5h">„Einfache Sprache“</b><span data-t="f5">Eine Option lässt alle Chats in einem formalen, strengen Stil antworten: kurze Sätze, einfache Wörter, eine Bedeutung pro Wort.</span></li>
         <li><b data-t="f6h">Unterhaltungen</b><span data-t="f6">Setzen Sie dieselben Unterhaltungen fort, beginnen Sie neue, oder klicken Sie auf „New topic“, um überall leere Chats zu öffnen.</span></li>
-        <li><b data-t="f7h">„Human style“</b><span data-t="f7">Neu in 1.0.1. Ein Schalter bittet alle Chats, in natürlicher Umgangssprache zu antworten: ohne Floskeln, mit weniger Listen. Er ändert nur die Anfrage.</span></li>
+        <li><b data-t="f7h">„Natürlicher Stil“</b><span data-t="f7">Neu in 1.0.1. Ein Schalter bittet alle Chats, in natürlicher Umgangssprache zu antworten: ohne Floskeln, mit weniger Listen. Er ändert nur die Anfrage.</span></li>
         <li><b data-t="f8h">Update-Prüfung</b><span data-t="f8">Neu in 1.0.1. Einmal am Tag fragt die Erweiterung GitHub nach der Nummer des neuesten Release und zeigt einen Link im Seitenbereich. Es wird nichts heruntergeladen. Sie können die Prüfung abschalten.</span></li>
+        <li><b data-t="f9h">Sieben Sprachen</b><span data-t="f9">Neu in 1.0.2. Der Seitenbereich, die Schaltfläche auf der Chatseite und der Name der Tab-Gruppe sind auf English, Русский, Українська, Deutsch, Français, Türkçe und Español verfügbar. Eine Liste oben im Seitenbereich ersetzt die Schaltflächen EN / RU. Beim ersten Start verwendet die Erweiterung die Sprache des Browsers; ist sie nicht in der Liste, verwendet sie Englisch.</span></li>
+        <li><b data-t="f10h">Anfragen in Ihrer Sprache</b><span data-t="f10">Neu in 1.0.2. Die Anweisung für den Haupt-Chat, die „Richter“-Aufgabe, die 13 Rollen sowie die Anfragen zu Antwortlänge, „Einfache Sprache“ und „Natürlicher Stil“ gehen in der gewählten Sprache an die Chats.</span></li>
       </ul>
     </div>
   </section>
@@ -291,11 +293,12 @@
       <h2 data-t="g_h">So sieht der Seitenbereich aus</h2>
       <div class="shots">
         <figure><img src="../img/hub-setup.png" alt="Wählen Sie Ihre Chats" loading="lazy"><figcaption data-t="g1">Wählen Sie Ihre Chats und den Haupt-Chat.</figcaption></figure>
-        <figure><img src="../img/hub-results.png" alt="Ergebnisse und Optionen" loading="lazy"><figcaption data-t="g2">Antworten, „Judge“, „Role“ und „Plain language“.</figcaption></figure>
+        <figure><img src="../img/hub-results.png" alt="Ergebnisse und Optionen" loading="lazy"><figcaption data-t="g2">Antworten, „Richter“, „Rolle“ und „Einfache Sprache“.</figcaption></figure>
         <figure><img src="../img/hub-roles.png" alt="Eigene Rolle, dunkles Design" loading="lazy"><figcaption data-t="g3">Eine eigene Rolle. Das dunkle Design.</figcaption></figure>
         <figure><img src="../img/hub-settings.png" alt="Einstellungen" loading="lazy"><figcaption data-t="g4">„Settings“: bearbeitbare Anweisungen.</figcaption></figure>
         <figure><img src="../img/hub-how.png" alt="„How it works“" loading="lazy"><figcaption data-t="g5">Das Fenster „How it works“.</figcaption></figure>
-        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: Update-Hinweis, Schalter „Human style“, Schalter „Check for updates“" loading="lazy"><figcaption data-t="g6">Version 1.0.1: Update-Hinweis (Beispiel), „Human style“, „Check for updates“.</figcaption></figure>
+        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: Update-Hinweis, Schalter „Natürlicher Stil“, Schalter „Nach Updates suchen“" loading="lazy"><figcaption data-t="g6">Version 1.0.1: Update-Hinweis (Beispiel), „Natürlicher Stil“, „Nach Updates suchen“.</figcaption></figure>
+        <figure><img src="../img/hub-1.0.2.png" alt="Episode Hub 1.0.2: die geöffnete Sprachliste mit sieben Sprachen" loading="lazy"><figcaption data-t="g7">Version 1.0.2: die Sprachliste im Seitenbereich.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -308,10 +311,10 @@
         <li><b data-t="c1h">Anweisungen (Prompts)</b><span data-t="c1">In „Settings“ können Sie die Anweisung für den Richter und die Anweisung für den Haupt-Chat bearbeiten. Klicken Sie auf „Restore the original text“, um zum Original zurückzukehren.</span></li>
         <li><b data-t="c2h">Rollen</b><span data-t="c2">Wählen Sie eine fertige Rolle oder schreiben Sie Ihre eigene. Die Rolle gilt für alle Chats.</span></li>
         <li><b data-t="c3h">Antwortlänge</b><span data-t="c3">„Short“, „Detailed“ oder „Expert“. „Expert“ ändert die Aufgabe, nicht das Modell. Schalten Sie den Denkmodus in den Chats selbst ein.</span></li>
-        <li><b data-t="c4h">Schalter</b><span data-t="c4">„Judge“, „Role“ und „Plain language“ haben jeweils einen eigenen Schalter.</span></li>
+        <li><b data-t="c4h">Schalter</b><span data-t="c4">„Richter“, „Rolle“ und „Einfache Sprache“ haben jeweils einen eigenen Schalter.</span></li>
         <li><b data-t="c5h">Nächste Frage</b><span data-t="c5">Setzen Sie dieselben Unterhaltungen fort oder beginnen Sie neue. Sie können auch die vorherige Zusammenfassung an die Chats senden.</span></li>
         <li><b data-t="c6h">Chats</b><span data-t="c6">Fügen Sie einen weiteren Chat über seine Adresse hinzu. Öffnen Sie die weiteren Chats als Tabs oder als Fenster. Legen Sie fest, wie viele Sekunden auf eine Antwort gewartet wird.</span></li>
-        <li><b data-t="c7h">Sprache</b><span data-t="c7">Englisch oder Russisch. Sie wechseln die Sprache oben im Seitenbereich.</span></li>
+        <li><b data-t="c7h">Sprache</b><span data-t="c7">English, Русский, Українська, Deutsch, Français, Türkçe oder Español. Sie wählen die Sprache in der Liste oben im Seitenbereich.</span></li>
       </ul>
     </div>
   </section>

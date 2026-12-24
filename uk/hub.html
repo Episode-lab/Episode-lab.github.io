@@ -199,7 +199,7 @@
  "name": "Multi-LLM Chat Hub",
  "alternateName": "Episode Hub",
  "applicationCategory": "BrowserApplication",
- "softwareVersion": "1.0.1",
+ "softwareVersion": "1.0.2",
  "operatingSystem": "Chrome 116 або новіший, комп’ютер",
  "url": "https://episode-lab.github.io/uk/hub.html",
  "description": "Безкоштовне розширення Chrome з відкритим кодом для порівняння LLM: поставте ChatGPT, Claude, Gemini, Qwen і DeepSeek одне запитання й отримайте один підсумок. Без сервера, без API-ключів.",
@@ -263,7 +263,7 @@
       <div><b>6</b><span data-t="st1">Вбудовані чати</span></div>
       <div><b>MIT</b><span data-t="st2">Ліцензія</span></div>
       <div><b>0</b><span data-t="st3">Наших серверів</span></div>
-      <div><b>EN / RU</b><span data-t="st4">Мови</span></div>
+      <div><b>7</b><span data-t="st4">Мови</span></div>
     </div>
     <div class="notice"><b data-t="nt">Важливо</b><span data-t="nb">Це експеримент. ChatGPT, Claude, Gemini, Qwen та інші чат-сервіси забороняють таку автоматизацію у своїх умовах. Використовуйте його на власний ризик: ви повністю відповідаєте за це, а сайт може обмежити ваш акаунт. Не використовуйте акаунт, втрату якого ви не можете собі дозволити.</span></div>
   </div>
@@ -275,12 +275,14 @@
       <ul class="list">
         <li><b data-t="f1h">Кілька чатів, одне запитання</b><span data-t="f1">Працює з ChatGPT, Claude, Gemini, Qwen, DeepSeek і Muse. Інший чат можна додати за його адресою.</span></li>
         <li><b data-t="f2h">Один підсумок</b><span data-t="f2">Головний чат порівнює відповіді та пише підсумок. Вам не потрібно називати вкладки чи перемикати вікна.</span></li>
-        <li><b data-t="f3h">Режим «Judge»</b><span data-t="f3">Головний чат оцінює відповіді без імен і вирішує суперечки.</span></li>
+        <li><b data-t="f3h">Режим «Суддя»</b><span data-t="f3">Головний чат оцінює відповіді без імен і вирішує суперечки.</span></li>
         <li><b data-t="f4h">Довжина відповіді та ролі</b><span data-t="f4">Коротка, детальна або експертна. Готові ролі, наприклад дослідник, редактор, фінансовий аналітик або юрист, або ваша власна роль.</span></li>
-        <li><b data-t="f5h">Опція «Plain language»</b><span data-t="f5">Опція змушує всі чати відповідати у формальному, строгому стилі: короткі речення, прості слова, одне значення для кожного слова.</span></li>
+        <li><b data-t="f5h">Опція «Проста мова»</b><span data-t="f5">Опція змушує всі чати відповідати у формальному, строгому стилі: короткі речення, прості слова, одне значення для кожного слова.</span></li>
         <li><b data-t="f6h">Розмови</b><span data-t="f6">Продовжуйте ті самі розмови, починайте нові або натисніть «New topic», щоб відкрити чисті чати всюди.</span></li>
-        <li><b data-t="f7h">Перемикач «Human style»</b><span data-t="f7">Нове у 1.0.1. Перемикач просить усі чати відповідати природною розмовною мовою: без шаблонних фраз, з меншою кількістю списків. Він змінює лише запит.</span></li>
+        <li><b data-t="f7h">Перемикач «Людський стиль»</b><span data-t="f7">Нове у 1.0.1. Перемикач просить усі чати відповідати природною розмовною мовою: без шаблонних фраз, з меншою кількістю списків. Він змінює лише запит.</span></li>
         <li><b data-t="f8h">Перевірка оновлень</b><span data-t="f8">Нове у 1.0.1. Раз на добу розширення запитує в GitHub номер останнього випуску й показує посилання на панелі. Нічого не завантажується. Перевірку можна вимкнути.</span></li>
+        <li><b data-t="f9h">Сім мов</b><span data-t="f9">Нове у 1.0.2. Панель, кнопка на сторінці чату й назва групи вкладок доступні мовами: English, Русский, Українська, Deutsch, Français, Türkçe і Español. Один список угорі панелі замінює кнопки EN / RU. Під час першого запуску розширення бере мову браузера; якщо її немає в списку, вмикається англійська.</span></li>
+        <li><b data-t="f10h">Запити вашою мовою</b><span data-t="f10">Нове у 1.0.2. Інструкція для головного чату, завдання «Суддя», 13 ролей, а також запити щодо довжини відповіді, «Проста мова» і «Людський стиль» надходять до чатів вибраною мовою.</span></li>
       </ul>
     </div>
   </section>
@@ -291,11 +293,12 @@
       <h2 data-t="g_h">Як виглядає панель</h2>
       <div class="shots">
         <figure><img src="../img/hub-setup.png" alt="Вибір чатів" loading="lazy"><figcaption data-t="g1">Виберіть чати та головний чат.</figcaption></figure>
-        <figure><img src="../img/hub-results.png" alt="Результати та опції" loading="lazy"><figcaption data-t="g2">Відповіді, «Judge», «Role» і «Plain language».</figcaption></figure>
+        <figure><img src="../img/hub-results.png" alt="Результати та опції" loading="lazy"><figcaption data-t="g2">Відповіді, «Суддя», «Роль» і «Проста мова».</figcaption></figure>
         <figure><img src="../img/hub-roles.png" alt="Власна роль, темна тема" loading="lazy"><figcaption data-t="g3">Власна роль. Темна тема.</figcaption></figure>
         <figure><img src="../img/hub-settings.png" alt="Налаштування" loading="lazy"><figcaption data-t="g4">«Settings»: інструкції, які можна редагувати.</figcaption></figure>
         <figure><img src="../img/hub-how.png" alt="Вікно «How it works»" loading="lazy"><figcaption data-t="g5">Вікно «How it works».</figcaption></figure>
-        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: повідомлення про оновлення, перемикачі «Human style» і «Check for updates»" loading="lazy"><figcaption data-t="g6">Версія 1.0.1: повідомлення про оновлення (приклад), «Human style», «Check for updates».</figcaption></figure>
+        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: повідомлення про оновлення, перемикачі «Людський стиль» і «Перевіряти оновлення»" loading="lazy"><figcaption data-t="g6">Версія 1.0.1: повідомлення про оновлення (приклад), «Людський стиль», «Перевіряти оновлення».</figcaption></figure>
+        <figure><img src="../img/hub-1.0.2.png" alt="Episode Hub 1.0.2: відкритий список із сімома мовами" loading="lazy"><figcaption data-t="g7">Версія 1.0.2: список мов на панелі.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -308,10 +311,10 @@
         <li><b data-t="c1h">Інструкції (промпти)</b><span data-t="c1">У вікні «Settings» можна редагувати інструкцію для судді та інструкцію для головного чату. Натисніть «Restore the original text», щоб повернути початковий текст.</span></li>
         <li><b data-t="c2h">Ролі</b><span data-t="c2">Виберіть готову роль або напишіть власну. Роль діє в усіх чатах.</span></li>
         <li><b data-t="c3h">Довжина відповіді</b><span data-t="c3">«Short», «Detailed» або «Expert». «Expert» змінює завдання, а не модель. Режим міркування в чатах увімкніть самі.</span></li>
-        <li><b data-t="c4h">Перемикачі</b><span data-t="c4">«Judge», «Role» і «Plain language» мають кожен свій перемикач.</span></li>
+        <li><b data-t="c4h">Перемикачі</b><span data-t="c4">«Суддя», «Роль» і «Проста мова» мають кожен свій перемикач.</span></li>
         <li><b data-t="c5h">Наступне запитання</b><span data-t="c5">Продовжуйте ті самі розмови або починайте нові. Також можна надіслати в чати попередній підсумок.</span></li>
         <li><b data-t="c6h">Чати</b><span data-t="c6">Додайте інший чат за його адресою. Відкривайте ведені чати як вкладки або як вікна. Задайте, скільки секунд чекати на відповідь.</span></li>
-        <li><b data-t="c7h">Мова</b><span data-t="c7">Англійська або російська. Перемикайте її вгорі панелі.</span></li>
+        <li><b data-t="c7h">Мова</b><span data-t="c7">English, Русский, Українська, Deutsch, Français, Türkçe або Español. Виберіть мову в списку вгорі панелі.</span></li>
       </ul>
     </div>
   </section>

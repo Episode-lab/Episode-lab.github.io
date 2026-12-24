@@ -199,7 +199,7 @@
  "name": "Multi-LLM Chat Hub",
  "alternateName": "Episode Hub",
  "applicationCategory": "BrowserApplication",
- "softwareVersion": "1.0.1",
+ "softwareVersion": "1.0.2",
  "operatingSystem": "Chrome 116 veya üzeri, masaüstü",
  "url": "https://episode-lab.github.io/tr/hub.html",
  "description": "LLM karşılaştırması için ücretsiz, açık kaynaklı Chrome eklentisi: ChatGPT, Claude, Gemini, Qwen ve DeepSeek’e tek bir soru sorun ve tek bir özet alın. Sunucu yok, API anahtarı yok.",
@@ -263,7 +263,7 @@
       <div><b>6</b><span data-t="st1">Hazır sohbet</span></div>
       <div><b>MIT</b><span data-t="st2">Lisans</span></div>
       <div><b>0</b><span data-t="st3">Kendi sunucumuz</span></div>
-      <div><b>EN / RU</b><span data-t="st4">Diller</span></div>
+      <div><b>7</b><span data-t="st4">Diller</span></div>
     </div>
     <div class="notice"><b data-t="nt">Önemli</b><span data-t="nb">Bu bir deneydir. ChatGPT, Claude, Gemini, Qwen ve diğer sohbet hizmetleri, kullanım koşullarında bu tür otomasyonu yasaklar. Kendi sorumluluğunuzda kullanın: tüm sorumluluk size aittir ve site hesabınızı kısıtlayabilir. Kaybetmeyi göze alamayacağınız bir hesabı kullanmayın.</span></div>
   </div>
@@ -275,12 +275,14 @@
       <ul class="list">
         <li><b data-t="f1h">Birkaç sohbet, tek soru</b><span data-t="f1">ChatGPT, Claude, Gemini, Qwen, DeepSeek ve Muse ile çalışır. Başka bir sohbeti adresiyle ekleyebilirsiniz.</span></li>
         <li><b data-t="f2h">Tek özet</b><span data-t="f2">Ana sohbet yanıtları karşılaştırır ve özeti yazar. Sekmeleri adlandırmazsınız ve pencereler arasında geçiş yapmazsınız.</span></li>
-        <li><b data-t="f3h">“Judge” modu</b><span data-t="f3">Ana sohbet yanıtları adlarını göstermeden puanlar ve anlaşmazlıkları çözer.</span></li>
+        <li><b data-t="f3h">“Hakem” modu</b><span data-t="f3">Ana sohbet yanıtları adlarını göstermeden puanlar ve anlaşmazlıkları çözer.</span></li>
         <li><b data-t="f4h">Yanıt uzunluğu ve roller</b><span data-t="f4">Kısa, ayrıntılı veya uzman. Araştırmacı, editör, finans analisti veya avukat gibi hazır roller ya da kendi rolünüz.</span></li>
-        <li><b data-t="f5h">“Plain language”</b><span data-t="f5">Bir seçenek, tüm sohbetlerin resmî ve katı bir üslupla yanıt vermesini sağlar: kısa cümleler, basit sözcükler, her sözcüğe tek anlam.</span></li>
+        <li><b data-t="f5h">“Sade dil”</b><span data-t="f5">Bir seçenek, tüm sohbetlerin resmî ve katı bir üslupla yanıt vermesini sağlar: kısa cümleler, basit sözcükler, her sözcüğe tek anlam.</span></li>
         <li><b data-t="f6h">Konuşmalar</b><span data-t="f6">Aynı konuşmalara devam edin, yenilerini başlatın veya her yerde temiz sohbetler açmak için “New topic” düğmesine basın.</span></li>
-        <li><b data-t="f7h">“Human style”</b><span data-t="f7">1.0.1 sürümünde yeni. Bir anahtar, tüm sohbetlerden doğal, konuşma diliyle yanıt vermelerini ister: kalıp ifadeler yok, daha az liste. Yalnızca isteği değiştirir.</span></li>
+        <li><b data-t="f7h">“Doğal üslup”</b><span data-t="f7">1.0.1 sürümünde yeni. Bir anahtar, tüm sohbetlerden doğal, konuşma diliyle yanıt vermelerini ister: kalıp ifadeler yok, daha az liste. Yalnızca isteği değiştirir.</span></li>
         <li><b data-t="f8h">Güncelleme kontrolü</b><span data-t="f8">1.0.1 sürümünde yeni. Eklenti günde bir kez GitHub’dan en son sürümün numarasını ister ve panelde bir bağlantı gösterir. Hiçbir şey indirilmez. Bu kontrolü kapatabilirsiniz.</span></li>
+        <li><b data-t="f9h">Yedi dil</b><span data-t="f9">1.0.2 sürümünde yeni. Panel, sohbet sayfasındaki düğme ve sekme grubunun adı English, Русский, Українська, Deutsch, Français, Türkçe ve Español dillerinde kullanılabilir. Panelin üstündeki tek bir liste EN / RU düğmelerinin yerini alır. Eklenti ilk açılışta tarayıcının dilini kullanır; bu dil listede yoksa İngilizceyi kullanır.</span></li>
+        <li><b data-t="f10h">Sizin dilinizde istekler</b><span data-t="f10">1.0.2 sürümünde yeni. Ana sohbet talimatı, “Hakem” görevi, 13 rol ve yanıt uzunluğu, “Sade dil” ile “Doğal üslup” istekleri sohbetlere seçilen dilde gider.</span></li>
       </ul>
     </div>
   </section>
@@ -291,11 +293,12 @@
       <h2 data-t="g_h">Panel nasıl görünüyor</h2>
       <div class="shots">
         <figure><img src="../img/hub-setup.png" alt="Sohbetlerinizi seçin" loading="lazy"><figcaption data-t="g1">Sohbetlerinizi ve ana sohbeti seçin.</figcaption></figure>
-        <figure><img src="../img/hub-results.png" alt="Sonuçlar ve seçenekler" loading="lazy"><figcaption data-t="g2">Yanıtlar, “Judge”, “Role” ve “Plain language”.</figcaption></figure>
+        <figure><img src="../img/hub-results.png" alt="Sonuçlar ve seçenekler" loading="lazy"><figcaption data-t="g2">Yanıtlar, “Hakem”, “Rol” ve “Sade dil”.</figcaption></figure>
         <figure><img src="../img/hub-roles.png" alt="Özel rol, koyu tema" loading="lazy"><figcaption data-t="g3">Özel bir rol. Koyu tema.</figcaption></figure>
         <figure><img src="../img/hub-settings.png" alt="Ayarlar" loading="lazy"><figcaption data-t="g4">“Settings”: düzenlenebilir talimatlar.</figcaption></figure>
         <figure><img src="../img/hub-how.png" alt="“How it works” penceresi" loading="lazy"><figcaption data-t="g5">“How it works” penceresi.</figcaption></figure>
-        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: güncelleme bildirimi, “Human style” anahtarı, “Check for updates” anahtarı" loading="lazy"><figcaption data-t="g6">Sürüm 1.0.1: güncelleme bildirimi (örnek), “Human style”, “Check for updates”.</figcaption></figure>
+        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: güncelleme bildirimi, “Doğal üslup” anahtarı, “Güncellemeleri kontrol et” anahtarı" loading="lazy"><figcaption data-t="g6">Sürüm 1.0.1: güncelleme bildirimi (örnek), “Doğal üslup”, “Güncellemeleri kontrol et”.</figcaption></figure>
+        <figure><img src="../img/hub-1.0.2.png" alt="Episode Hub 1.0.2: yedi dilin yer aldığı açık dil listesi" loading="lazy"><figcaption data-t="g7">Sürüm 1.0.2: paneldeki dil listesi.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -308,10 +311,10 @@
         <li><b data-t="c1h">Talimatlar (istemler)</b><span data-t="c1">“Settings” penceresinde hakem için talimatı ve ana sohbet için talimatı düzenleyebilirsiniz. Geri dönmek için “Restore the original text” düğmesine tıklayın.</span></li>
         <li><b data-t="c2h">Roller</b><span data-t="c2">Hazır bir rol seçin veya kendi rolünüzü yazın. Rol tüm sohbetler için geçerlidir.</span></li>
         <li><b data-t="c3h">Yanıt uzunluğu</b><span data-t="c3">“Short”, “Detailed” veya “Expert”. “Expert” modeli değil, görevi değiştirir. Düşünme modunu sohbetlerde kendiniz açın.</span></li>
-        <li><b data-t="c4h">Anahtarlar</b><span data-t="c4">“Judge”, “Role” ve “Plain language” seçeneklerinin her birinin kendi anahtarı vardır.</span></li>
+        <li><b data-t="c4h">Anahtarlar</b><span data-t="c4">“Hakem”, “Rol” ve “Sade dil” seçeneklerinin her birinin kendi anahtarı vardır.</span></li>
         <li><b data-t="c5h">Sonraki soru</b><span data-t="c5">Aynı konuşmalara devam edin veya yenilerini başlatın. Önceki özeti de sohbetlere gönderebilirsiniz.</span></li>
         <li><b data-t="c6h">Sohbetler</b><span data-t="c6">Başka bir sohbeti adresiyle ekleyin. Takipçi sohbetleri sekme veya pencere olarak açın. Bir yanıt için kaç saniye bekleneceğini ayarlayın.</span></li>
-        <li><b data-t="c7h">Dil</b><span data-t="c7">İngilizce veya Rusça. Dili panelin üst kısmından değiştirin.</span></li>
+        <li><b data-t="c7h">Dil</b><span data-t="c7">English, Русский, Українська, Deutsch, Français, Türkçe veya Español. Dili panelin üst kısmındaki listeden seçin.</span></li>
       </ul>
     </div>
   </section>

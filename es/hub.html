@@ -199,7 +199,7 @@
  "name": "Multi-LLM Chat Hub",
  "alternateName": "Episode Hub",
  "applicationCategory": "BrowserApplication",
- "softwareVersion": "1.0.1",
+ "softwareVersion": "1.0.2",
  "operatingSystem": "Chrome 116 o posterior, ordenador de escritorio",
  "url": "https://episode-lab.github.io/es/hub.html",
  "description": "Extensión de Chrome gratuita y de código abierto para comparar LLM: haga una pregunta a ChatGPT, Claude, Gemini, Qwen y DeepSeek y obtenga un resumen. Sin servidor, sin claves de API.",
@@ -263,7 +263,7 @@
       <div><b>6</b><span data-t="st1">Chats integrados</span></div>
       <div><b>MIT</b><span data-t="st2">Licencia</span></div>
       <div><b>0</b><span data-t="st3">Servidores propios</span></div>
-      <div><b>EN / RU</b><span data-t="st4">Idiomas</span></div>
+      <div><b>7</b><span data-t="st4">Idiomas</span></div>
     </div>
     <div class="notice"><b data-t="nt">Importante</b><span data-t="nb">Esto es un experimento. ChatGPT, Claude, Gemini, Qwen y otros servicios de chat prohíben este tipo de automatización en sus condiciones. Úselo bajo su propia responsabilidad: usted es plenamente responsable, y el sitio puede limitar su cuenta. No use una cuenta que no pueda permitirse perder.</span></div>
   </div>
@@ -281,6 +281,8 @@
         <li><b data-t="f6h">Conversaciones</b><span data-t="f6">Continúe las mismas conversaciones, empiece otras nuevas o pulse «New topic» para abrir chats vacíos en todos los sitios.</span></li>
         <li><b data-t="f7h">Estilo humano</b><span data-t="f7">Novedad de 1.0.1. Un interruptor pide a todos los chats que respondan con un lenguaje natural y conversacional: sin frases hechas y con menos listas. Solo cambia la petición.</span></li>
         <li><b data-t="f8h">Comprobación de actualizaciones</b><span data-t="f8">Novedad de 1.0.1. Una vez al día, la extensión pide a GitHub el número de la última versión y muestra un enlace en el panel. No se descarga nada. Puede desactivarla.</span></li>
+        <li><b data-t="f9h">Siete idiomas</b><span data-t="f9">Novedad de 1.0.2. El panel, el botón de la página del chat y el nombre del grupo de pestañas están disponibles en English, Русский, Українська, Deutsch, Français, Türkçe y Español. Una sola lista en la parte superior del panel sustituye a los botones EN / RU. En el primer inicio, la extensión usa el idioma del navegador; si no está en la lista, usa el inglés.</span></li>
+        <li><b data-t="f10h">Peticiones en su idioma</b><span data-t="f10">Novedad de 1.0.2. La instrucción para el chat principal, la tarea de «Juez», los 13 roles y las peticiones de longitud de respuesta, «Lenguaje sencillo» y «Estilo humano» llegan a los chats en el idioma elegido.</span></li>
       </ul>
     </div>
   </section>
@@ -291,11 +293,12 @@
       <h2 data-t="g_h">Cómo se ve el panel</h2>
       <div class="shots">
         <figure><img src="../img/hub-setup.png" alt="Elija sus chats" loading="lazy"><figcaption data-t="g1">Elija sus chats y el chat principal.</figcaption></figure>
-        <figure><img src="../img/hub-results.png" alt="Resultados y opciones" loading="lazy"><figcaption data-t="g2">Respuestas, «Judge», «Role» y «Plain language».</figcaption></figure>
+        <figure><img src="../img/hub-results.png" alt="Resultados y opciones" loading="lazy"><figcaption data-t="g2">Respuestas, «Juez», «Rol» y «Lenguaje sencillo».</figcaption></figure>
         <figure><img src="../img/hub-roles.png" alt="Rol propio, tema oscuro" loading="lazy"><figcaption data-t="g3">Un rol propio. El tema oscuro.</figcaption></figure>
         <figure><img src="../img/hub-settings.png" alt="Ajustes" loading="lazy"><figcaption data-t="g4">«Settings»: instrucciones editables.</figcaption></figure>
         <figure><img src="../img/hub-how.png" alt="Cómo funciona" loading="lazy"><figcaption data-t="g5">La ventana «How it works».</figcaption></figure>
-        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: aviso de actualización, interruptor «Human style», interruptor «Check for updates»" loading="lazy"><figcaption data-t="g6">Versión 1.0.1: aviso de actualización (ejemplo), «Human style», «Check for updates».</figcaption></figure>
+        <figure><img src="../img/hub-1.0.1.png" alt="Episode Hub 1.0.1: aviso de actualización, interruptor «Estilo humano», interruptor «Buscar actualizaciones»" loading="lazy"><figcaption data-t="g6">Versión 1.0.1: aviso de actualización (ejemplo), «Estilo humano», «Buscar actualizaciones».</figcaption></figure>
+        <figure><img src="../img/hub-1.0.2.png" alt="Episode Hub 1.0.2: la lista de idiomas abierta con siete idiomas" loading="lazy"><figcaption data-t="g7">Versión 1.0.2: la lista de idiomas en el panel.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -308,10 +311,10 @@
         <li><b data-t="c1h">Instrucciones (prompts)</b><span data-t="c1">En «Settings» puede editar la instrucción para el juez y la instrucción para el chat principal. Haga clic en «Restore the original text» para volver al original.</span></li>
         <li><b data-t="c2h">Roles</b><span data-t="c2">Elija un rol predefinido o escriba el suyo. El rol se aplica a todos los chats.</span></li>
         <li><b data-t="c3h">Longitud de la respuesta</b><span data-t="c3">«Short», «Detailed» o «Expert». «Expert» cambia la tarea, no el modelo. Active usted mismo el modo de razonamiento en los chats.</span></li>
-        <li><b data-t="c4h">Interruptores</b><span data-t="c4">«Judge», «Role» y «Plain language» tienen cada uno su propio interruptor.</span></li>
+        <li><b data-t="c4h">Interruptores</b><span data-t="c4">«Juez», «Rol» y «Lenguaje sencillo» tienen cada uno su propio interruptor.</span></li>
         <li><b data-t="c5h">Siguiente pregunta</b><span data-t="c5">Continúe las mismas conversaciones o empiece otras nuevas. También puede enviar el resumen anterior a los chats.</span></li>
         <li><b data-t="c6h">Chats</b><span data-t="c6">Añada otro chat por su dirección. Abra los chats secundarios como pestañas o como ventanas. Indique cuántos segundos se espera una respuesta.</span></li>
-        <li><b data-t="c7h">Idioma</b><span data-t="c7">Inglés o ruso. Cámbielo en la parte superior del panel.</span></li>
+        <li><b data-t="c7h">Idioma</b><span data-t="c7">English, Русский, Українська, Deutsch, Français, Türkçe o Español. Elíjalo en la lista de la parte superior del panel.</span></li>
       </ul>
     </div>
   </section>
