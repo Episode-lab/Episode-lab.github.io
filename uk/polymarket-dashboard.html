@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard 2.0: BTC Up or Down, книги ордерів</title>
+<title>Polymarket Dashboard 2.1: BTC Up or Down, книги ордерів</title>
 <meta name="description" content="Дашборд Polymarket для п’ятихвилинних раундів BTC Up or Down: свічки, зони підтримки й опору, книги ордерів Polymarket і бірж. Безкоштовне заморожене демо.">
 <link rel="canonical" href="https://episode-lab.github.io/uk/polymarket-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, книги ордерів">
+<meta property="og:title" content="Polymarket Dashboard 2.1: BTC Up or Down, книги ордерів">
 <meta property="og:description" content="Дашборд Polymarket для п’ятихвилинних раундів BTC Up or Down: свічки, зони підтримки й опору, книги ордерів Polymarket і бірж. Безкоштовне заморожене демо.">
 <meta property="og:url" content="https://episode-lab.github.io/uk/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
@@ -97,6 +97,7 @@
   .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
   .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
   .repo + .repo{margin-top:10px}
+  .list + .repo{margin-top:12px}
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
@@ -241,7 +242,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0 — екран аналітики для п’ятихвилинних раундів Polymarket Bitcoin Up or Down. Одна сторінка показує раунд (ціна для порівняння, ціни Up і Down, час, що залишився), ціну BTC на Bybit, Binance і OKX у вигляді ліній або свічок, зони підтримки й опору, книгу ордерів Polymarket, книги ордерів ф’ючерсів трьох бірж, індикатори потоку та журнал сигналів із результатами. Це дослідницький проєкт. Він лише показує дані й не виставляє ордерів. Нічого не продається.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.1 — екран аналітики для п’ятихвилинних раундів Polymarket Bitcoin Up or Down. Одна сторінка показує раунд (ціна для порівняння, ціни Up і Down, час, що залишився), ціну BTC на Bybit, Binance і OKX у вигляді ліній або свічок, зони підтримки й опору, книгу ордерів Polymarket, книги ордерів ф’ючерсів трьох бірж, індикатори потоку та журнал сигналів із результатами. Це дослідницький проєкт. Він лише показує дані й не виставляє ордерів. Нічого не продається.</p>
     <div class="stats" aria-label="Факти">
       <div><b data-t="st1b">Закрита</b><span data-t="st1">Логіка сигналів</span></div>
       <div><b>2</b><span data-t="st2">Книги ордерів</span></div>
@@ -253,7 +254,24 @@
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">Що показує</span></div>
+      <div class="num">01 / <span data-t="v21_n">Нове</span></div>
+      <h2 data-t="v21_h">Що нового у 2.1</h2>
+      <p class="sub" data-t="v21_p">Версія 2.1 виправляє графік і вигляд на телефоні.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Без лінії через паузи в даних</b><span data-t="v1">Якщо джерело нічого не надсилає довше ніж 6 s, на графіку лишається розрив, а не діагональна лінія.</span></li>
+        <li><b data-t="v2h">Дозавантаження після сну</b><span data-t="v2">Якщо вкладка була прихована або зв’язок зникав довше ніж на 5 s, сторінка знову завантажує історію. Після блокування екрана телефона немає стрибка.</span></li>
+        <li><b data-t="v3h">Прокручування і шкала ціни на телефоні</b><span data-t="v3">Вертикальний свайп по графіку прокручує сторінку. Шкалу ціни обмежено ±$500 навколо TWAP; подвійний дотик повертає автоматичну шкалу.</span></li>
+        <li><b data-t="v4h">Верхня панель на телефоні</b><span data-t="v4">Логотип, кнопки періодів, Live і налаштування вміщуються в один рядок.</span></li>
+        <li><b data-t="v5h">Кнопки 1H і 1D</b><span data-t="v5">Показані, але поки вимкнені: для цих періодів потрібна довга історія цін.</span></li>
+        <li><b data-t="v6h">Лінія ціни для порівняння</b><span data-t="v6">Товща й краще помітна на зелених і червоних зонах. Колір вибирається в Settings: Contrast, Amber або Soft.</span></li>
+      </ul>
+      <p class="repo" data-t="v21_l">Відоме обмеження: потік OKX може зупинятися на час до кількох хвилин; графік показує такі паузи як розриви.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">Що показує</span></div>
       <h2 data-t="s1h">Блоки дашборда</h2>
       <ul class="list">
         <li><b data-t="f1h">Панель раунду</b><span data-t="f1">Ціна для порівняння, поточний 60-секундний TWAP із різницею, ціни Up і Down у центах, сигнал на наступний раунд і таймер раунду. Панель залишається на місці, коли ви прокручуєте сторінку.</span></li>
@@ -268,7 +286,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Графік</span></div>
+      <div class="num">03 / <span data-t="g_n">Графік</span></div>
       <h2 data-t="g_h">Що є на графіку</h2>
       <ul class="list">
         <li><b data-t="g1h">Лінії або свічки</b><span data-t="g1">Лінії ціни Bybit, Binance і OKX або свічки однієї біржі з кроком від 1 секунди до 1 хвилини.</span></li>
@@ -277,15 +295,15 @@
         <li><b data-t="g4h">Зони підтримки й опору</b><span data-t="g4">Зони 5, 15 і 60 за 5-секундними, 15-секундними та 1-хвилинними барами вибраної вами біржі. Кожен крок має свою кнопку.</span></li>
         <li><b data-t="g5h">Розташування й теми</b><span data-t="g5">Кожен блок можна ввімкнути або вимкнути, перемістити й змінити його розмір. Системна, світла й темна теми. На телефоні одна колонка.</span></li>
       </ul>
-      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, темна тема: свічки, зони підтримки й опору, книга ордерів Polymarket і біржова книга ордерів" loading="lazy"><figcaption data-t="cap">Дашборд 2.0, темна тема: свічки, зона 60 і обидві книги ордерів.</figcaption></figure>
-      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard 2.0, світла тема: свічки Bybit, книги ордерів, сигнали" loading="lazy"><figcaption data-t="cap2">Дашборд 2.0, світла тема: свічки та обидві книги ордерів.</figcaption></figure>
-      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard 2.0 на телефоні, світла тема" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard 2.0 на телефоні, темна тема, зона 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Дашборд 2.0 на телефоні, світла й темна тема: одна колонка, уся сторінка.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard, темна тема: свічки, зони підтримки й опору, книга ордерів Polymarket і біржова книга ордерів" loading="lazy"><figcaption data-t="cap">Темна тема: свічки, зона 60 і обидві книги ордерів.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard, світла тема: свічки Bybit, книги ордерів, сигнали" loading="lazy"><figcaption data-t="cap2">Світла тема: свічки та обидві книги ордерів.</figcaption></figure>
+      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard на телефоні, світла тема" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard на телефоні, темна тема, зона 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">На телефоні, світла й темна тема: одна колонка, уся сторінка.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="c_n">Доступ</span></div>
+      <div class="num">04 / <span data-t="c_n">Доступ</span></div>
       <h2 data-t="c_h">Дослідницький проєкт, відкритий для співрозробників</h2>
       <p class="repo" data-t="c_p">Сторінка й заморожене демо відкриті. Серверна частина та логіка сигналів закриті. Нічого не продається. Ми шукаємо людей, які хочуть розвивати дашборд разом з нами: серверна частина на Go, якість даних, фронтенд, дизайн. Пишіть на <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
       <p class="repo" data-t="w_p">Вінрейт системи: 58.7% правильних напрямків сигналу за 13 956 записами та 7 391 п’ятихвилинним раундом (з 2026-09-14 по 2026-12-20). Це не прибуток: сплачена ціна й комісії не враховані. Рушій написаний на Go. Відкрита частина — пакет TWAP із тестами. Повний код лежить у закритому репозиторії, доступ за запрошенням.</p>

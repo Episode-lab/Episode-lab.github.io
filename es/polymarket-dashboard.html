@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard 2.0: BTC Up or Down, libros de órdenes</title>
+<title>Polymarket Dashboard 2.1: BTC Up or Down, libros de órdenes</title>
 <meta name="description" content="Panel de Polymarket para las rondas de 5 minutos «BTC Up or Down»: velas, zonas de soporte y resistencia, libros de órdenes de Polymarket y de los exchanges. Demo congelada gratuita.">
 <link rel="canonical" href="https://episode-lab.github.io/es/polymarket-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, libros de órdenes">
+<meta property="og:title" content="Polymarket Dashboard 2.1: BTC Up or Down, libros de órdenes">
 <meta property="og:description" content="Panel de Polymarket para las rondas de 5 minutos «BTC Up or Down»: velas, zonas de soporte y resistencia, libros de órdenes de Polymarket y de los exchanges. Demo congelada gratuita.">
 <meta property="og:url" content="https://episode-lab.github.io/es/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
@@ -97,6 +97,7 @@
   .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
   .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
   .repo + .repo{margin-top:10px}
+  .list + .repo{margin-top:12px}
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
@@ -241,7 +242,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0 es una pantalla de análisis para las rondas de 5 minutos «Bitcoin Up or Down» de Polymarket. Una sola página muestra la ronda (precio a superar, precios de Up y Down, tiempo restante), el precio de BTC en Bybit, Binance y OKX como líneas o velas, zonas de soporte y resistencia, el libro de órdenes de Polymarket, los libros de órdenes de futuros de tres exchanges, indicadores de flujo y un registro de señales con resultados. Es un proyecto de investigación. Solo muestra datos y no coloca órdenes. No se vende nada.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.1 es una pantalla de análisis para las rondas de 5 minutos «Bitcoin Up or Down» de Polymarket. Una sola página muestra la ronda (precio a superar, precios de Up y Down, tiempo restante), el precio de BTC en Bybit, Binance y OKX como líneas o velas, zonas de soporte y resistencia, el libro de órdenes de Polymarket, los libros de órdenes de futuros de tres exchanges, indicadores de flujo y un registro de señales con resultados. Es un proyecto de investigación. Solo muestra datos y no coloca órdenes. No se vende nada.</p>
     <div class="stats" aria-label="Datos">
       <div><b data-t="st1b">Cerrada</b><span data-t="st1">Lógica de señales</span></div>
       <div><b>2</b><span data-t="st2">Libros de órdenes</span></div>
@@ -253,7 +254,24 @@
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">Qué muestra</span></div>
+      <div class="num">01 / <span data-t="v21_n">Actualización</span></div>
+      <h2 data-t="v21_h">Novedades de la versión 2.1</h2>
+      <p class="sub" data-t="v21_p">La versión 2.1 corrige el gráfico y la vista en el teléfono.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Sin línea en las pausas de datos</b><span data-t="v1">Si una fuente no envía nada durante más de 6 s, el gráfico deja un hueco en lugar de una línea diagonal.</span></li>
+        <li><b data-t="v2h">Recuperación tras la suspensión</b><span data-t="v2">Si la pestaña estuvo oculta o la conexión se cortó durante más de 5 s, la página vuelve a cargar el historial. Sin saltos tras bloquear la pantalla del teléfono.</span></li>
+        <li><b data-t="v3h">Desplazamiento y escala de precios en el teléfono</b><span data-t="v3">Un deslizamiento vertical sobre el gráfico desplaza la página. La escala de precios se limita a ±$500 alrededor del TWAP; un doble toque devuelve la escala automática.</span></li>
+        <li><b data-t="v4h">Barra superior en el teléfono</b><span data-t="v4">El logotipo, los botones de periodo, Live y los ajustes caben en una sola línea.</span></li>
+        <li><b data-t="v5h">Botones 1H y 1D</b><span data-t="v5">Se muestran, pero por ahora están desactivados: estos periodos necesitan un historial de precios largo.</span></li>
+        <li><b data-t="v6h">Línea del precio a superar</b><span data-t="v6">Más gruesa y más fácil de ver sobre las zonas verdes y rojas. Color en Settings: Contrast, Amber o Soft.</span></li>
+      </ul>
+      <p class="repo" data-t="v21_l">Límite conocido: el flujo de OKX puede detenerse hasta unos minutos; el gráfico muestra esas pausas como huecos.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">Qué muestra</span></div>
       <h2 data-t="s1h">Los bloques del panel</h2>
       <ul class="list">
         <li><b data-t="f1h">Barra de la ronda</b><span data-t="f1">Precio a superar, el TWAP actual de 60 segundos con la diferencia, los precios de Up y Down en centavos, la señal para la siguiente ronda y el temporizador de la ronda. La barra permanece fija al desplazarse.</span></li>
@@ -268,7 +286,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Gráfico</span></div>
+      <div class="num">03 / <span data-t="g_n">Gráfico</span></div>
       <h2 data-t="g_h">Qué hay en el gráfico</h2>
       <ul class="list">
         <li><b data-t="g1h">Líneas o velas</b><span data-t="g1">Líneas de precio de Bybit, Binance y OKX, o velas de un exchange con un paso de 1 segundo a 1 minuto.</span></li>
@@ -277,15 +295,15 @@
         <li><b data-t="g4h">Zonas de soporte y resistencia</b><span data-t="g4">Zonas 5, 15 y 60 a partir de barras de 5 segundos, 15 segundos y 1 minuto del exchange que usted elija. Cada paso tiene su propio botón.</span></li>
         <li><b data-t="g5h">Disposición y temas</b><span data-t="g5">Cada bloque se puede activar o desactivar, mover y cambiar de tamaño. Temas del sistema, claro y oscuro. Una columna en el teléfono.</span></li>
       </ul>
-      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, tema oscuro: velas, zonas de soporte y resistencia, libro de órdenes de Polymarket y libro de órdenes del exchange" loading="lazy"><figcaption data-t="cap">Dashboard 2.0, tema oscuro: velas, zona 60 y ambos libros de órdenes.</figcaption></figure>
-      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard 2.0, tema claro: velas de Bybit, libros de órdenes, señales" loading="lazy"><figcaption data-t="cap2">Dashboard 2.0, tema claro: velas y ambos libros de órdenes.</figcaption></figure>
-      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard 2.0 en un teléfono, tema claro" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard 2.0 en un teléfono, tema oscuro, zona 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Dashboard 2.0 en un teléfono, tema claro y oscuro: una columna, página completa.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard, tema oscuro: velas, zonas de soporte y resistencia, libro de órdenes de Polymarket y libro de órdenes del exchange" loading="lazy"><figcaption data-t="cap">Tema oscuro: velas, zona 60 y ambos libros de órdenes.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard, tema claro: velas de Bybit, libros de órdenes, señales" loading="lazy"><figcaption data-t="cap2">Tema claro: velas y ambos libros de órdenes.</figcaption></figure>
+      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard en un teléfono, tema claro" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard en un teléfono, tema oscuro, zona 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">En un teléfono, tema claro y oscuro: una columna, página completa.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="c_n">Acceso</span></div>
+      <div class="num">04 / <span data-t="c_n">Acceso</span></div>
       <h2 data-t="c_h">Proyecto de investigación, abierto a codesarrolladores</h2>
       <p class="repo" data-t="c_p">La página y la demo congelada son abiertas. El backend y la lógica de señales son cerrados. No se vende nada. Buscamos personas que quieran desarrollar el panel con nosotros: backend en Go, calidad de los datos, front end, diseño. Escriba a <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
       <p class="repo" data-t="w_p">Tasa de acierto del sistema: 58,7 % de direcciones de señal correctas en 13 956 registros y 7391 rondas de cinco minutos (del 2026-09-14 al 2026-12-20). Esto no es beneficio: no se cuentan el precio pagado ni las comisiones. El motor está escrito en Go. La parte abierta es un paquete TWAP con pruebas. El código completo está en un repositorio privado, por invitación.</p>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard 2.0: BTC Up or Down, стаканы</title>
+<title>Polymarket Dashboard 2.1: BTC Up or Down, стаканы</title>
 <meta name="description" content="Дашборд Polymarket для пятиминутных раундов BTC Up or Down: свечи, зоны поддержки и сопротивления, стаканы Polymarket и бирж. Бесплатное замороженное демо.">
 <link rel="canonical" href="https://episode-lab.github.io/ru/polymarket-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, стаканы">
+<meta property="og:title" content="Polymarket Dashboard 2.1: BTC Up or Down, стаканы">
 <meta property="og:description" content="Дашборд Polymarket для пятиминутных раундов BTC Up or Down: свечи, зоны поддержки и сопротивления, стаканы Polymarket и бирж. Бесплатное замороженное демо.">
 <meta property="og:url" content="https://episode-lab.github.io/ru/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
@@ -97,6 +97,7 @@
   .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
   .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
   .repo + .repo{margin-top:10px}
+  .list + .repo{margin-top:12px}
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
@@ -241,7 +242,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0 — это экран аналитики для пятиминутных раундов Polymarket Bitcoin Up or Down. Одна страница показывает раунд (цена для сравнения, цены Up и Down, время до конца), цену BTC на Bybit, Binance и OKX линиями или свечами, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов трёх бирж, индикаторы потока и журнал сигналов с результатами. Это исследовательский проект. Он только показывает данные и не выставляет ордера. Ничего не продаётся.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.1 — это экран аналитики для пятиминутных раундов Polymarket Bitcoin Up or Down. Одна страница показывает раунд (цена для сравнения, цены Up и Down, время до конца), цену BTC на Bybit, Binance и OKX линиями или свечами, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов трёх бирж, индикаторы потока и журнал сигналов с результатами. Это исследовательский проект. Он только показывает данные и не выставляет ордера. Ничего не продаётся.</p>
     <div class="stats" aria-label="Факты">
       <div><b data-t="st1b">Закрыта</b><span data-t="st1">Логика сигналов</span></div>
       <div><b>2</b><span data-t="st2">Стакана</span></div>
@@ -253,7 +254,24 @@
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">Что показывает</span></div>
+      <div class="num">01 / <span data-t="v21_n">Новое</span></div>
+      <h2 data-t="v21_h">Что нового в 2.1</h2>
+      <p class="sub" data-t="v21_p">Версия 2.1 исправляет график и вид на телефоне.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Нет линии через паузы в данных</b><span data-t="v1">Если источник ничего не присылает дольше 6 s, на графике остаётся разрыв, а не диагональная линия.</span></li>
+        <li><b data-t="v2h">Догрузка после сна</b><span data-t="v2">Если вкладка была скрыта или связь пропадала дольше 5 s, страница заново загружает историю. После блокировки экрана телефона нет скачка.</span></li>
+        <li><b data-t="v3h">Прокрутка и шкала цены на телефоне</b><span data-t="v3">Вертикальный свайп по графику прокручивает страницу. Шкала цены ограничена ±$500 вокруг TWAP; двойное касание возвращает автоматическую шкалу.</span></li>
+        <li><b data-t="v4h">Верхняя панель на телефоне</b><span data-t="v4">Логотип, кнопки периодов, Live и настройки помещаются в одну строку.</span></li>
+        <li><b data-t="v5h">Кнопки 1H и 1D</b><span data-t="v5">Видны, но пока отключены: для этих периодов нужна длинная история цен.</span></li>
+        <li><b data-t="v6h">Линия цены для сравнения</b><span data-t="v6">Толще и лучше видна на зелёных и красных зонах. Цвет выбирается в «Настройках»: Contrast, Amber или Soft.</span></li>
+      </ul>
+      <p class="repo" data-t="v21_l">Известное ограничение: поток OKX может прерываться на время до нескольких минут; график показывает такие паузы как разрывы.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">Что показывает</span></div>
       <h2 data-t="s1h">Блоки дашборда</h2>
       <ul class="list">
         <li><b data-t="f1h">Полка раунда</b><span data-t="f1">Цена для сравнения, текущий TWAP за 60 секунд с разницей, цены Up и Down в центах, сигнал на следующий раунд и таймер раунда. Полка стоит на месте при прокрутке.</span></li>
@@ -268,7 +286,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">График</span></div>
+      <div class="num">03 / <span data-t="g_n">График</span></div>
       <h2 data-t="g_h">Что на графике</h2>
       <ul class="list">
         <li><b data-t="g1h">Линии или свечи</b><span data-t="g1">Линии цены Bybit, Binance и OKX или свечи одной биржи с шагом от 1 секунды до 1 минуты.</span></li>
@@ -277,15 +295,15 @@
         <li><b data-t="g4h">Зоны поддержки и сопротивления</b><span data-t="g4">Зоны 5, 15 и 60 по барам 5 секунд, 15 секунд и 1 минута выбранной биржи. У каждого шага своя кнопка.</span></li>
         <li><b data-t="g5h">Раскладка и темы</b><span data-t="g5">Каждый блок можно включить, выключить, перенести и изменить по размеру. Системная, светлая и тёмная темы. На телефоне одна колонка.</span></li>
       </ul>
-      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, тёмная тема: свечи, зоны поддержки и сопротивления, стакан Polymarket и стакан биржи" loading="lazy"><figcaption data-t="cap">Дашборд 2.0, тёмная тема: свечи, зона 60 и оба стакана.</figcaption></figure>
-      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard 2.0, светлая тема: свечи Bybit, стаканы, сигналы" loading="lazy"><figcaption data-t="cap2">Дашборд 2.0, светлая тема: свечи и оба стакана.</figcaption></figure>
-      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard 2.0 на телефоне, светлая тема" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard 2.0 на телефоне, тёмная тема, зона 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Дашборд 2.0 на телефоне, светлая и тёмная тема: одна колонка, вся страница.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard, тёмная тема: свечи, зоны поддержки и сопротивления, стакан Polymarket и стакан биржи" loading="lazy"><figcaption data-t="cap">Тёмная тема: свечи, зона 60 и оба стакана.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard, светлая тема: свечи Bybit, стаканы, сигналы" loading="lazy"><figcaption data-t="cap2">Светлая тема: свечи и оба стакана.</figcaption></figure>
+      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard на телефоне, светлая тема" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard на телефоне, тёмная тема, зона 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">На телефоне, светлая и тёмная тема: одна колонка, вся страница.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="c_n">Доступ</span></div>
+      <div class="num">04 / <span data-t="c_n">Доступ</span></div>
       <h2 data-t="c_h">Исследовательский проект, открыт для соразработчиков</h2>
       <p class="repo" data-t="c_p">Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты. Ничего не продаётся. Мы ищем людей, которые хотят развивать дашборд вместе с нами: бэкенд на Go, качество данных, фронтенд, дизайн. Напишите на <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
       <p class="repo" data-t="w_p">Винрейт системы: 58,7% верных направлений сигнала по 13 956 записям и 7 391 пятиминутному раунду (с 2026-09-14 по 2026-12-20). Это не прибыль: цена покупки и комиссии не учтены. Движок написан на Go. Открытая часть — пакет TWAP с тестами. Полный код лежит в закрытом репозитории, доступ по приглашению.</p>

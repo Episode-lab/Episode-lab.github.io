@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard 2.0: BTC Up or Down, Order Books</title>
+<title>Polymarket Dashboard 2.1: BTC Up or Down, Order Books</title>
 <meta name="description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <link rel="canonical" href="https://episode-lab.github.io/polymarket-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, Order Books">
+<meta property="og:title" content="Polymarket Dashboard 2.1: BTC Up or Down, Order Books">
 <meta property="og:description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <meta property="og:url" content="https://episode-lab.github.io/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
@@ -116,6 +116,7 @@
   .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
   .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
   .repo + .repo{margin-top:10px}
+  .list + .repo{margin-top:12px}
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
@@ -260,7 +261,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0 is an analytics screen for Polymarket Bitcoin Up or Down 5-minute rounds. One page shows the round (price to beat, Up and Down prices, time left), the BTC price on Bybit, Binance and OKX as lines or candles, support and resistance zones, the Polymarket order book, the futures order books of three exchanges, flow gauges and a log of signals with results. It is a research project. It only shows data and places no orders. Nothing is sold.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.1 is an analytics screen for Polymarket Bitcoin Up or Down 5-minute rounds. One page shows the round (price to beat, Up and Down prices, time left), the BTC price on Bybit, Binance and OKX as lines or candles, support and resistance zones, the Polymarket order book, the futures order books of three exchanges, flow gauges and a log of signals with results. It is a research project. It only shows data and places no orders. Nothing is sold.</p>
     <div class="stats" aria-label="Facts">
       <div><b data-t="st1b">Closed</b><span data-t="st1">Signal logic</span></div>
       <div><b>2</b><span data-t="st2">Order books</span></div>
@@ -272,7 +273,24 @@
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">What it shows</span></div>
+      <div class="num">01 / <span data-t="v21_n">New</span></div>
+      <h2 data-t="v21_h">What is new in 2.1</h2>
+      <p class="sub" data-t="v21_p">Version 2.1 fixes the chart and the phone layout.</p>
+      <ul class="list">
+        <li><b data-t="v1h">No line across data pauses</b><span data-t="v1">If a source sends nothing for more than 6 s, the chart leaves a gap instead of a diagonal line.</span></li>
+        <li><b data-t="v2h">Catch-up after sleep</b><span data-t="v2">After the tab was hidden or the connection was down for more than 5 s, the page loads the history again. No jump after a phone screen lock.</span></li>
+        <li><b data-t="v3h">Phone scroll and price scale</b><span data-t="v3">A vertical swipe on the chart scrolls the page. The price scale is limited to ±$500 around the TWAP; a double tap returns the automatic scale.</span></li>
+        <li><b data-t="v4h">Phone top bar</b><span data-t="v4">Logo, period buttons, Live and settings fit in one line.</span></li>
+        <li><b data-t="v5h">1H and 1D buttons</b><span data-t="v5">Shown but disabled for now: these periods need a long price history.</span></li>
+        <li><b data-t="v6h">Price-to-beat line</b><span data-t="v6">Thicker and easier to see on green and red zones. Colour in Settings: Contrast, Amber or Soft.</span></li>
+      </ul>
+      <p class="repo" data-t="v21_l">Known limit: the OKX feed can pause for up to a few minutes; the chart shows such pauses as gaps.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">What it shows</span></div>
       <h2 data-t="s1h">The blocks of the dashboard</h2>
       <ul class="list">
         <li><b data-t="f1h">Round shelf</b><span data-t="f1">Price to beat, the current 60-second TWAP with the difference, Up and Down prices in cents, the signal for the next round and the round timer. The shelf stays in place while you scroll.</span></li>
@@ -287,7 +305,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Chart</span></div>
+      <div class="num">03 / <span data-t="g_n">Chart</span></div>
       <h2 data-t="g_h">What is on the chart</h2>
       <ul class="list">
         <li><b data-t="g1h">Lines or candles</b><span data-t="g1">Price lines of Bybit, Binance and OKX, or candles of one exchange with a step from 1 second to 1 minute.</span></li>
@@ -296,15 +314,15 @@
         <li><b data-t="g4h">Support and resistance zones</b><span data-t="g4">Zones 5, 15 and 60 from 5-second, 15-second and 1-minute bars of the exchange you choose. Each step has its own button.</span></li>
         <li><b data-t="g5h">Layout and themes</b><span data-t="g5">Every block can be turned on or off, moved and resized. System, light and dark themes. One column on a phone.</span></li>
       </ul>
-      <figure class="shots1"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, dark theme: candles, support and resistance zones, Polymarket order book and exchange order book" loading="lazy"><figcaption data-t="cap">Dashboard 2.0, dark theme: candles, zone 60 and both order books.</figcaption></figure>
-      <figure class="shots1"><img src="img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard 2.0, light theme: Bybit candles, order books, signals" loading="lazy"><figcaption data-t="cap2">Dashboard 2.0, light theme: candles and both order books.</figcaption></figure>
-      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard 2.0 on a phone, light theme" loading="lazy" style="width:48%;max-width:320px"><img src="img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard 2.0 on a phone, dark theme, zone 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Dashboard 2.0 on a phone, light and dark theme: one column, full page.</figcaption></figure>
+      <figure class="shots1"><img src="img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard, dark theme: candles, support and resistance zones, Polymarket order book and exchange order book" loading="lazy"><figcaption data-t="cap">Dark theme: candles, zone 60 and both order books.</figcaption></figure>
+      <figure class="shots1"><img src="img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard, light theme: Bybit candles, order books, signals" loading="lazy"><figcaption data-t="cap2">Light theme: candles and both order books.</figcaption></figure>
+      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="img/polymarket-dashboard-phone-light.png" alt="Polymarket Setup Dashboard on a phone, light theme" loading="lazy" style="width:48%;max-width:320px"><img src="img/polymarket-dashboard-phone-dark.png" alt="Polymarket Setup Dashboard on a phone, dark theme, zone 60" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">On a phone, light and dark theme: one column, full page.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="c_n">Access</span></div>
+      <div class="num">04 / <span data-t="c_n">Access</span></div>
       <h2 data-t="c_h">Research project, open to co-developers</h2>
       <p class="repo" data-t="c_p">The page and the frozen demo are open. The backend and the signal logic are closed. Nothing is sold. We look for people who want to develop the dashboard with us: Go backend, data quality, front end, design. Write to <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
       <p class="repo" data-t="w_p">Win rate of the system: 58.7% correct signal directions over 13,956 records and 7,391 five-minute rounds (2026-09-14 to 2026-12-20). This is not profit: the price paid and fees are not counted. The engine is written in Go. The open part is a TWAP package with tests. The full code is in a private repository, by invitation.</p>

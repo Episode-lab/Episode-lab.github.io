@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polymarket Dashboard 2.0: BTC Up or Down, emir defterleri</title>
+<title>Polymarket Dashboard 2.1: BTC Up or Down, emir defterleri</title>
 <meta name="description" content="BTC Up or Down 5 dakikalık turları için Polymarket paneli: mumlar, destek/direnç bölgeleri, Polymarket ve borsa emir defterleri. Ücretsiz dondurulmuş demo.">
 <link rel="canonical" href="https://episode-lab.github.io/tr/polymarket-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, emir defterleri">
+<meta property="og:title" content="Polymarket Dashboard 2.1: BTC Up or Down, emir defterleri">
 <meta property="og:description" content="BTC Up or Down 5 dakikalık turları için Polymarket paneli: mumlar, destek/direnç bölgeleri, Polymarket ve borsa emir defterleri. Ücretsiz dondurulmuş demo.">
 <meta property="og:url" content="https://episode-lab.github.io/tr/polymarket-dashboard.html">
 <meta property="og:image" content="https://episode-lab.github.io/avatar.png">
@@ -97,6 +97,7 @@
   .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
   .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
   .repo + .repo{margin-top:10px}
+  .list + .repo{margin-top:12px}
   .repo b{color:var(--text);font-weight:600}
   /* hero */
   .hero{padding-top:96px;padding-bottom:72px}
@@ -241,7 +242,7 @@
   <div class="wrap hero">
     <div class="tag" data-t="tag">Episode Lab / Polymarket Setup Dashboard</div>
     <h1><span data-t="h1">Polymarket Setup Dashboard</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.0, Polymarket’in 5 dakikalık Bitcoin Up or Down turları için bir analiz ekranıdır. Tek bir sayfa şunları gösterir: tur (aşılması gereken fiyat, Up ve Down fiyatları, kalan süre), Bybit, Binance ve OKX’teki BTC fiyatı (çizgi veya mum olarak), destek ve direnç bölgeleri, Polymarket emir defteri, üç borsanın vadeli işlem emir defterleri, akış göstergeleri ve sonuçlarıyla birlikte bir sinyal günlüğü. Bir araştırma projesidir. Yalnızca veri gösterir ve emir vermez. Hiçbir şey satılmaz.</p>
+    <p class="lead" data-t="lead">Polymarket Setup Dashboard 2.1, Polymarket’in 5 dakikalık Bitcoin Up or Down turları için bir analiz ekranıdır. Tek bir sayfa şunları gösterir: tur (aşılması gereken fiyat, Up ve Down fiyatları, kalan süre), Bybit, Binance ve OKX’teki BTC fiyatı (çizgi veya mum olarak), destek ve direnç bölgeleri, Polymarket emir defteri, üç borsanın vadeli işlem emir defterleri, akış göstergeleri ve sonuçlarıyla birlikte bir sinyal günlüğü. Bir araştırma projesidir. Yalnızca veri gösterir ve emir vermez. Hiçbir şey satılmaz.</p>
     <div class="stats" aria-label="Bilgiler">
       <div><b data-t="st1b">Kapalı</b><span data-t="st1">Sinyal mantığı</span></div>
       <div><b>2</b><span data-t="st2">Emir defteri</span></div>
@@ -253,7 +254,24 @@
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">Neler gösterir</span></div>
+      <div class="num">01 / <span data-t="v21_n">Yeni</span></div>
+      <h2 data-t="v21_h">2.1 sürümündeki yenilikler</h2>
+      <p class="sub" data-t="v21_p">2.1 sürümü grafiği ve telefon görünümünü düzeltir.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Veri duraklamalarında çizgi yok</b><span data-t="v1">Bir kaynak 6 s’den uzun süre veri göndermezse grafik çapraz bir çizgi yerine boşluk bırakır.</span></li>
+        <li><b data-t="v2h">Uyku modundan sonra eşitleme</b><span data-t="v2">Sekme gizlendikten veya bağlantı 5 s’den uzun süre kesildikten sonra sayfa geçmişi yeniden yükler. Telefon ekranı kilitlendikten sonra sıçrama olmaz.</span></li>
+        <li><b data-t="v3h">Telefonda kaydırma ve fiyat ölçeği</b><span data-t="v3">Grafik üzerinde dikey bir kaydırma hareketi sayfayı kaydırır. Fiyat ölçeği TWAP’in çevresinde ±$500 ile sınırlıdır; çift dokunma otomatik ölçeği geri getirir.</span></li>
+        <li><b data-t="v4h">Telefonda üst çubuk</b><span data-t="v4">Logo, dönem düğmeleri, Live ve ayarlar tek satıra sığar.</span></li>
+        <li><b data-t="v5h">1H ve 1D düğmeleri</b><span data-t="v5">Görünür ama şimdilik devre dışı: bu dönemler için uzun bir fiyat geçmişi gerekir.</span></li>
+        <li><b data-t="v6h">Aşılması gereken fiyat çizgisi</b><span data-t="v6">Daha kalın ve yeşil ile kırmızı bölgelerde daha kolay görülür. Renk Settings bölümünde seçilir: Contrast, Amber veya Soft.</span></li>
+      </ul>
+      <p class="repo" data-t="v21_l">Bilinen sınır: OKX veri akışı birkaç dakikaya kadar durabilir; grafik bu duraklamaları boşluk olarak gösterir.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">Neler gösterir</span></div>
       <h2 data-t="s1h">Panelin blokları</h2>
       <ul class="list">
         <li><b data-t="f1h">Tur şeridi</b><span data-t="f1">Aşılması gereken fiyat, farkıyla birlikte güncel 60 saniyelik TWAP, sent cinsinden Up ve Down fiyatları, sonraki tur için sinyal ve tur zamanlayıcısı. Şerit, sayfayı kaydırırken yerinde kalır.</span></li>
@@ -268,7 +286,7 @@
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Grafik</span></div>
+      <div class="num">03 / <span data-t="g_n">Grafik</span></div>
       <h2 data-t="g_h">Grafikte neler var</h2>
       <ul class="list">
         <li><b data-t="g1h">Çizgiler veya mumlar</b><span data-t="g1">Bybit, Binance ve OKX’in fiyat çizgileri veya 1 saniyeden 1 dakikaya kadar adımla tek bir borsanın mumları.</span></li>
@@ -277,15 +295,15 @@
         <li><b data-t="g4h">Destek ve direnç bölgeleri</b><span data-t="g4">Seçtiğiniz borsanın 5 saniyelik, 15 saniyelik ve 1 dakikalık barlarından 5, 15 ve 60 bölgeleri. Her adımın kendi düğmesi vardır.</span></li>
         <li><b data-t="g5h">Yerleşim ve temalar</b><span data-t="g5">Her blok açılıp kapatılabilir, taşınabilir ve yeniden boyutlandırılabilir. Sistem, açık ve koyu temalar. Telefonda tek sütun.</span></li>
       </ul>
-      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard 2.0, koyu tema: mumlar, destek ve direnç bölgeleri, Polymarket emir defteri ve borsa emir defteri" loading="lazy"><figcaption data-t="cap">Panel 2.0, koyu tema: mumlar, 60 bölgesi ve her iki emir defteri.</figcaption></figure>
-      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard 2.0, açık tema: Bybit mumları, emir defterleri, sinyaller" loading="lazy"><figcaption data-t="cap2">Panel 2.0, açık tema: mumlar ve her iki emir defteri.</figcaption></figure>
-      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Telefonda Polymarket Setup Dashboard 2.0, açık tema" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Telefonda Polymarket Setup Dashboard 2.0, koyu tema, 60 bölgesi" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Telefonda Panel 2.0, açık ve koyu tema: tek sütun, tam sayfa.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard.png" alt="Polymarket Setup Dashboard, koyu tema: mumlar, destek ve direnç bölgeleri, Polymarket emir defteri ve borsa emir defteri" loading="lazy"><figcaption data-t="cap">Koyu tema: mumlar, 60 bölgesi ve her iki emir defteri.</figcaption></figure>
+      <figure class="shots1"><img src="../img/polymarket-dashboard-light.png" alt="Polymarket Setup Dashboard, açık tema: Bybit mumları, emir defterleri, sinyaller" loading="lazy"><figcaption data-t="cap2">Açık tema: mumlar ve her iki emir defteri.</figcaption></figure>
+      <figure class="shots1"><div style="display:flex;gap:10px;justify-content:center;align-items:flex-start"><img src="../img/polymarket-dashboard-phone-light.png" alt="Telefonda Polymarket Setup Dashboard, açık tema" loading="lazy" style="width:48%;max-width:320px"><img src="../img/polymarket-dashboard-phone-dark.png" alt="Telefonda Polymarket Setup Dashboard, koyu tema, 60 bölgesi" loading="lazy" style="width:48%;max-width:320px"></div><figcaption data-t="cap3">Telefonda, açık ve koyu tema: tek sütun, tam sayfa.</figcaption></figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="c_n">Erişim</span></div>
+      <div class="num">04 / <span data-t="c_n">Erişim</span></div>
       <h2 data-t="c_h">Araştırma projesi, ortak geliştiricilere açık</h2>
       <p class="repo" data-t="c_p">Sayfa ve dondurulmuş demo açıktır. Sunucu tarafı ve sinyal mantığı kapalıdır. Hiçbir şey satılmaz. Paneli bizimle birlikte geliştirmek isteyen kişiler arıyoruz: Go ile sunucu tarafı, veri kalitesi, ön yüz, tasarım. <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a> adresine yazın.</p>
       <p class="repo" data-t="w_p">Sistemin kazanma oranı: 13,956 kayıt ve 7,391 beş dakikalık turda 58.7% doğru sinyal yönü (2026-09-14 ile 2026-12-20 arası). Bu kâr değildir: ödenen fiyat ve ücretler hesaba katılmaz. Motor Go ile yazılmıştır. Açık kısım, testleri olan bir TWAP paketidir. Tam kod, davetle erişilen özel bir depodadır.</p>
