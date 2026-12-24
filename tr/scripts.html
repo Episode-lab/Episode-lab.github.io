@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingView Edge Pack: ücretsiz Pine Script v6 göstergeleri</title>
+<meta name="description" content="TradingView için ücretsiz Pine Script v6 gösterge paketi: hareketli ortalamalar, momentum, destek ve direnç, arz ve talep bölgeleri, emir akışı, likidite.">
+<link rel="canonical" href="https://episode-lab.github.io/tr/scripts.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/scripts.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/scripts.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/scripts.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/scripts.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/scripts.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/scripts.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="TradingView Edge Pack: ücretsiz Pine Script v6 göstergeleri">
+<meta property="og:description" content="TradingView için ücretsiz Pine Script v6 gösterge paketi: hareketli ortalamalar, momentum, destek ve direnç, arz ve talep bölgeleri, emir akışı, likidite.">
+<meta property="og:url" content="https://episode-lab.github.io/tr/scripts.html">
+<meta property="og:image" content="https://episode-lab.github.io/avatar.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
+    --accent:#ff7a1a; --ok:#ff7a1a;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  /* top bar */
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
+  .brand b{color:var(--accent)}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
+  .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
+  /* scripts page */
+  .notice{border:1px solid var(--accent);background:var(--panel);padding:18px 20px;margin-top:32px;max-width:78ch;font-size:15px;color:var(--text)}
+  .notice b{color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-top:40px;max-width:780px}
+  .stats div{padding:16px 18px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+  .stats span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  @media (min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+  .card:hover{border-color:var(--accent)}
+  .fig{position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:#0b0a09;aspect-ratio:1600/952;overflow:hidden;cursor:zoom-in;font:inherit;color:inherit}
+  .fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .35s ease}
+  .card:hover .fig img{transform:scale(1.025)}
+  .fig .id{position:absolute;left:0;top:0;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 10px}
+  .fig .zoom{position:absolute;right:10px;bottom:10px;background:rgba(15,14,12,.82);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;opacity:0;transition:opacity .15s}
+  .card:hover .zoom,.fig:focus-visible .zoom{opacity:1}
+  .fig:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .fig.empty{cursor:default;display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(to right,rgba(236,232,223,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.06) 1px,transparent 1px);background-size:32px 32px}
+  .fig.empty .soon{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+  .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-bottom:14px}
+  .chip{border:1px solid var(--line);padding:2px 8px;color:var(--text);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .chip.free{border-color:var(--accent);color:var(--accent)}
+  .card p{color:var(--dim);font-size:15px}
+  .card .flag{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px;font-family:var(--mono);color:var(--text)}
+  .card p+.flag{margin-top:16px}
+  .card .flag::before{content:"! ";color:var(--accent)}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border:1px solid var(--line)}
+  .lb button{position:absolute;right:20px;top:16px;background:none;border:1px solid var(--line);color:var(--text);font:12px var(--mono);letter-spacing:.1em;padding:6px 12px;cursor:pointer;text-transform:uppercase}
+  .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
+  .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+  .repo + .repo{margin-top:10px}
+  .repo b{color:var(--text);font-weight:600}
+  /* hero */
+  .hero{padding-top:96px;padding-bottom:72px}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 24px;font-weight:700;max-width:20ch}
+  .cursor{display:inline-block;width:.5em;height:.09em;background:var(--accent);margin-left:.12em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+  .lead{color:var(--dim);max-width:52ch;font-size:18px}
+  /* numbered sections */
+  section{border-top:1px solid var(--line);padding:56px 0}
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
+  .sub{color:var(--dim);max-width:56ch;margin-bottom:32px}
+  /* registry entry */
+  .entry{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+  .entry-body{min-width:0}
+  .term{max-width:100%}
+  .entry-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+  .entry-head h3{font-size:20px}
+  .status{font-family:var(--mono);font-size:12px;color:var(--ok);letter-spacing:.06em}
+  .status::before{content:"● ";}
+  .entry-body{padding:24px}
+  .entry-body p{max-width:60ch;margin-bottom:20px}
+  dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+  dt{font-family:var(--mono);color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+  /* terminal */
+  .term{font-family:var(--mono);font-size:13px;line-height:1.7;background:#0b0a09;border:1px solid var(--line);padding:18px 20px;margin-top:24px;overflow-x:auto;white-space:pre}
+  .term .p{color:var(--accent)} .term .d{color:var(--dim)} .term .g{color:var(--ok)}
+  /* list */
+  .rules{list-style:none;border-top:1px solid var(--line)}
+  @media (min-width:900px){.rules.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+  .rules li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rules li span{font-family:var(--mono);color:var(--accent);font-size:13px;padding-top:3px}
+  .rules strong{display:block}
+  .rules em{font-style:normal;color:var(--dim)}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;text-decoration:none}
+  .btn:hover{background:var(--accent);color:var(--bg)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-family:var(--mono);font-size:12px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer .links{display:flex;gap:20px;flex-basis:100%}
+  footer .links a{text-decoration:none;border-bottom:1px solid var(--line)}
+  footer .links a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:560px){.nav{margin-right:12px;gap:12px;font-size:12px}.wrap{padding:0 20px}dl{grid-template-columns:1fr}.hero{padding-top:64px;padding-bottom:48px}}
+  /* Grid plate: only the top of the page, fades out. Straight lines, no decoration. */
+  main{position:relative}
+  main::before{content:"";position:absolute;left:0;right:0;top:0;height:620px;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(236,232,223,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.07) 1px,transparent 1px);
+    background-size:48px 48px;background-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);mask-image:linear-gradient(to bottom,#000 35%,transparent)}
+  main>*{position:relative}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+  header{position:relative}
+  .nav{align-items:center}
+  .nav a.sup{color:var(--accent)}
+  .nav a.sup:hover,.nav a.sup[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
+  details.proj{display:inline-block;position:relative}
+  details.proj summary{list-style:none;cursor:pointer;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent}
+  details.proj summary::-webkit-details-marker{display:none}
+  details.proj summary::after{content:" \25BE"}
+  details.proj[open] summary,details.proj summary:hover,details.proj.cur summary{color:var(--text);border-color:var(--accent)}
+  details.proj .panel{position:absolute;top:100%;left:-120px;margin-top:8px;z-index:60;width:min(340px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:var(--bg,#0e0e0e);border:1px solid var(--line);padding:6px;display:grid;gap:2px}
+  details.proj .panel a{display:block;border:0;padding:10px 12px;color:var(--text)}
+  details.proj .panel a small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  details.proj .panel a:hover,details.proj .panel a[aria-current="page"]{background:rgba(255,122,26,.10)}
+  details.proj .panel hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+  @media (max-width:640px){
+    header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}
+    .nav{order:3;flex-basis:100%;margin:0;gap:22px;font-size:13px}
+    .lang{margin-left:auto}
+    details.proj{position:static}details.proj .panel{left:12px;right:12px;width:auto;margin-top:0}
+  }
+  footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "TradingView Edge Pack",
+ "programmingLanguage": "Pine Script v6",
+ "codeRepository": "https://github.com/Episode-lab/TradingView-Edge-Pack",
+ "url": "https://episode-lab.github.io/tr/scripts.html",
+ "description": "TradingView için ücretsiz Pine Script v6 gösterge paketi: hareketli ortalamalar, momentum, destek ve direnç, arz ve talep bölgeleri, emir akışı, likidite.",
+ "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+ "author": {
+  "@type": "Organization",
+  "name": "Episode Lab",
+  "url": "https://episode-lab.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>&gt;_</b> episode lab</a>
+    <nav class="nav" aria-label="Sayfalar">
+      <a href="index.html"><span data-t="n1">Ana sayfa</span></a>
+      <details class="proj cur">
+        <summary><span data-t="n_proj">Projeler</span></summary>
+        <div class="panel">
+          <a href="scripts.html" aria-current="page"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 gösterge paketi: hareketli ortalamalar, destek ve direnç, emir akışı</small></a>
+          <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome eklentisi: ChatGPT, Claude, Gemini ve diğerlerine aynı anda sorun</small></a>
+          <a href="etv.html"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">Android TV, Android ve Mac için M3U IPTV oynatıcılar</small></a>
+          <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Kripto yatırımcıları için kapalı SaaS terminali. Demo çevrimiçi</small></a>
+          <a href="polymarket-dashboard.html"><span data-t="n6">Polymarket Setup Dashboard</span><small data-t="d6">Polymarket turları için kurulum paneli. Demo çevrimiçi</small></a>
+          <a href="polymarket-bot.html"><span data-t="n7">Polymarket Autopilot Strategies Bot</span><small data-t="d7">Polymarket turları için Telegram botu, çok kullanıcılı, varsayılan olarak Paper modu. Geliştirme aşamasında</small></a>
+          <hr>
+          <a href="index.html#registry"><span data-t="n_all">Tüm projeler</span><small data-t="d_all">Laboratuvarın tam listesi</small></a>
+        </div>
+      </details>
+      <a class="sup" href="support.html"><span data-t="fsup">Kahve ısmarlayın</span></a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="Dil: Türkçe">TR</summary>
+      <ul>
+        <li><a href="../scripts.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="../ru/scripts.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="../uk/scripts.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="../de/scripts.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="../fr/scripts.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="scripts.html" hreflang="tr" lang="tr" aria-current="page">Türkçe</a></li>
+        <li><a href="../es/scripts.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="tag" data-t="tag">Episode Lab / TradingView Edge Pack</div>
+    <h1><span data-t="h1">TradingView Edge Pack: grafiğiniz için sekiz gösterge.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">TradingView Edge Pack, kripto grafikleri için bir Pine Script v6 gösterge paketidir. Her betik piyasa bağlamını gösterir. Hiçbiri eksiksiz bir alım satım sistemi değildir.</p>
+    <div class="stats" aria-label="Bilgiler">
+      <div><b>8</b><span data-t="st1">Betik</span></div>
+      <div><b>v6</b><span data-t="st2">Pine sürümü</span></div>
+      <div><b>MPL 2.0</b><span data-t="st3">Lisans</span></div>
+      <div><b>EN / RU</b><span data-t="st4">Diller</span></div>
+    </div>
+    <div class="notice"><b data-t="nt">Önemli</b><span data-t="nb">Bu betikler kişisel kullanım ve araştırma için sunulur. Yatırım tavsiyesi değildir ve kâr garantisi vermez. Grafikteki tüm istatistikler veya sonuçlar geçmiş verilerle hesaplanır ve gelecekteki sonuçları garanti etmez. Piyasalar değişir. TradingView, bazı betiklerin grafik motoruna bindirdiği yüke de itiraz edebilir.</span></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="num">00 / <span data-t="an_n">Analiz</span></div>
+      <h2 data-t="an_h">Göstergeler neyi analiz eder</h2>
+      <ul class="list">
+        <li><b data-t="an1h">Hareketli ortalamalar ve yumuşatma</b><span data-t="an1">SMA, EMA, RMA (Wilder), ALMA ve doğrusal regresyon; momentum, hacim ve baskı değerlerini yumuşatır. Betikler: Episode 1, 2, 3, 4, 5, 6 ve 8.</span></li>
+        <li><b data-t="an2h">Momentum ve osilatörler</b><span data-t="an2">Tetikleyici çizgisi olan (yukarı kesişme ve aşağı kesişme) gerilmiş bir momentum durumu, ayrıca baskı panelinde RSI ve MFI. Betikler: Episode 1 ve 3.</span></li>
+        <li><b data-t="an3h">Volatilite ve istatistik</b><span data-t="an3">Standart sapma, ATR, hacim ve aralığın olasılık tarzı değerleri, basıklık ve bir rejim hafızası değeri (kalıcı veya ortalamaya dönen). Betikler: Episode 2, 3, 4, 5 ve 6.</span></li>
+        <li><b data-t="an4h">Hacim analizi</b><span data-t="an4">Aralığa göre olağan dışı hacim. Genişleme olaylarını emilim olaylarından ayırır. Betikler: Episode 2 ve 4.</span></li>
+        <li><b data-t="an5h">Destek ve direnç, arz ve talep bölgeleri</b><span data-t="an5">Onaylanmış salınım noktalarından oluşturulan bölgeler. Her bölge fiyat tepkisine, hacim bağlamına, temaslara ve yaşına göre bir puan alır. Bölgelerin kırılımları ve yeniden testleri. Betikler: Episode 8 ve 6.</span></li>
+        <li><b data-t="an6h">Emir blokları ve piyasa yapısı</b><span data-t="an6">Tek bir bağlam panelinde yapısal bölgeler ve emir blokları. Betik: Episode 6.</span></li>
+        <li><b data-t="an7h">Emir akışı</b><span data-t="an7">Spot ve vadesiz (perpetual) işlem platformları arasındaki denge: baskınlık, doruk, emilim ve ateşleme. Yerel footprint isteğe bağlıdır ve ücretli bir TradingView planı gerektirir. Betikler: Episode 4 ve 6.</span></li>
+        <li><b data-t="an8h">Likidite</b><span data-t="an8">Onaylanmış pivotların çevresinde likidasyon yoğunluğu bölgeleri ve durumları: mıknatıs, test, emilim, yüklü. Betikler: Episode 5 ve 6.</span></li>
+        <li><b data-t="an9h">Çoklu zaman dilimi baskısı ve korelasyon</b><span data-t="an9">Her zaman dilimi için bir baskı puanı, BTC ve ETH korelasyonu ve duyarlılık tarzı bir puan. Betikler: Episode 3 ve 6.</span></li>
+        <li><b data-t="an10h">Makro rejim</b><span data-t="an10">Faiz oranı, enflasyon, reel getiri, borç, GSYH ve M2 tek bir 0-100 risk puanında birleştirilir. Betik: Episode 7.</span></li>
+        <li><b data-t="an11h">İşlem planı ve uyarılar</b><span data-t="an11">Giriş, zarar durdur (stop-loss) ve kâr al (take-profit) çizgileriyle BUY ve SELL kurulumları. Bir kurulumun tüm ömrü için uyarılar. İstatistikler yalnızca geçmiş simülasyondan gelir. Betik: Episode 8.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">01 / <span data-t="s0n">Liste</span></div>
+      <h2 data-t="s0h">İçinde neler var</h2>
+      <p class="sub" data-t="s0p">Platform: TradingView. Dil: Pine Script v6. Ekran görüntüleri ETHUSDT ve XAUUSD’nin gerçek grafikleridir.</p>
+      <div class="cards">
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-1.jpg" data-cap="Episode 1: Reversal" aria-label="Episode 1: Reversal: ekran görüntüsünü büyüt"><img src="../img/episode-1.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 1: Reversal"><span class="id">E1R</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 1: Reversal</h3>
+          <div class="meta"><span data-t="m_ov">Katman</span><span>Pine v6</span><span class="chip free" data-t="c_free">Ücretsiz plan</span></div>
+          <p data-t="e1r_p">Kapanmış bir barda olası dönüş anlarını işaretler. Gerilmiş bir momentum durumunu, bir tetikleyici çizgisi geçişini ve yönlü bir baskı filtresini birleştirir.</p>
+          
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-2.jpg" data-cap="Episode 2: Statistical Density" aria-label="Episode 2: Statistical Density: ekran görüntüsünü büyüt"><img src="../img/episode-2.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 2: Statistical Density"><span class="id">E2A</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 2: Statistical Density</h3>
+          <div class="meta"><span data-t="m_pane">Ayrı panel</span><span>Pine v6</span><span class="chip free" data-t="c_free">Ücretsiz plan</span></div>
+          <p data-t="e2a_p">Olağan dışı hacim ve aralık davranışını bulur. Genişleme olaylarını emilim olaylarından ayırır.</p>
+          
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-3.jpg" data-cap="Episode 3: Pressure" aria-label="Episode 3: Pressure: ekran görüntüsünü büyüt"><img src="../img/episode-3.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 3: Pressure"><span class="id">E3P</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 3: Pressure</h3>
+          <div class="meta"><span data-t="m_dash">Katman paneli</span><span>Pine v6</span><span class="chip free" data-t="c_free">Ücretsiz plan</span></div>
+          <p data-t="e3p_p">BTC ve ETH korelasyon bağlamıyla çoklu zaman dilimi baskı paneli.</p>
+          
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-4.jpg" data-cap="Episode 4: Balance" aria-label="Episode 4: Balance: ekran görüntüsünü büyüt"><img src="../img/episode-4.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 4: Balance"><span class="id">E4B</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 4: Balance</h3>
+          <div class="meta"><span data-t="m_dash">Katman paneli</span><span>Pine v6</span><span class="chip free" data-t="c_part">Ücretsiz plan, footprint ücretli</span></div>
+          <p data-t="e4b_p">Spot ve vadesiz işlem platformları arasında emir akışı dengesi: baskınlık, doruk, emilim ve ateşleme durumları.</p>
+          <div class="flag" data-t="e4b_f">Footprint varsayılan olarak kapalıdır. Tam footprint ücretli bir TradingView planı gerektirir.</div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-5.jpg" data-cap="Episode 5: Liquidity Density" aria-label="Episode 5: Liquidity Density: ekran görüntüsünü büyüt"><img src="../img/episode-5.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 5: Liquidity Density"><span class="id">E5L</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 5: Liquidity Density</h3>
+          <div class="meta"><span data-t="m_ov">Katman</span><span>Pine v6</span><span class="chip free" data-t="c_part">Ücretsiz plan, footprint ücretli</span></div>
+          <p data-t="e5l_p">Onaylanmış pivotların çevresindeki likidasyon yoğunluğu bölgelerini haritalar ve durumlarını izler: mıknatıs, test, emilim, yüklü.</p>
+          <div class="flag" data-t="e5l_f">Footprint varsayılan olarak kapalıdır. Tam footprint ücretli bir TradingView planı gerektirir.</div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-6.jpg" data-cap="Episode 6: Narrative" aria-label="Episode 6: Narrative: ekran görüntüsünü büyüt"><img src="../img/episode-6.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 6: Narrative"><span class="id">E6N</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 6: Narrative</h3>
+          <div class="meta"><span data-t="m_dash">Katman paneli</span><span>Pine v6</span><span class="chip" data-t="c_paid">Ücretli plan</span></div>
+          <p data-t="e6n_p">Borsalar arası akışı, yapısal bölgeleri, likidite davranışını ve çoklu zaman dilimi baskısını birleştiren tek bir bağlam paneli.</p>
+          <div class="flag" data-t="e6n_f">Yalnızca ücretli bir TradingView planıyla çalışır.</div>
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-7.jpg" data-cap="Episode 7: Macro" aria-label="Episode 7: Macro: ekran görüntüsünü büyüt"><img src="../img/episode-7.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 7: Macro"><span class="id">E7M</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 7: Macro</h3>
+          <div class="meta"><span data-t="m_dash">Katman paneli</span><span>Pine v6</span><span class="chip free" data-t="c_free">Ücretsiz plan</span></div>
+          <p data-t="e7m_p">Makro rejim paneli: faiz oranı, enflasyon, reel getiri, borç, GSYH ve M2, tek bir 0-100 risk puanıyla.</p>
+          
+        </div>
+      </article>
+      <article class="card">
+        <button class="fig" type="button" data-full="img/episode-8.jpg" data-cap="Episode 8: Setup" aria-label="Episode 8: Setup: ekran görüntüsünü büyüt"><img src="../img/episode-8.jpg" width="1600" height="952" loading="lazy" alt="TradingView grafiğinde Episode 8: Setup"><span class="id">E8S</span><span class="zoom" data-t="zoom">Büyüt</span></button>
+        <div class="body">
+          <h3>Episode 8: Setup</h3>
+          <div class="meta"><span data-t="m_ov">Katman</span><span>Pine v6</span><span class="chip free" data-t="c_free">Ücretsiz plan</span></div>
+          <p data-t="e8s_p">Onaylanmış arz ve talep bölgelerinden BUY ve SELL kurulumlarını işaretler. Bir işlem planı çizer ve uyarı gönderir. Panel istatistikleri yalnızca geçmiş verilerden gelir.</p>
+          
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="s1n">Depo</span></div>
+      <h2 data-t="s1h">Kaynak kodu</h2>
+      <p class="repo" data-t="rp">Depo GitHub’da herkese açıktır. Betik dosyalarını, her betik için bir sayfayı, iki dilde bir README’yi ve MPL 2.0 lisansını içerir.</p>
+      <p class="repo"><a href="https://github.com/Episode-lab/TradingView-Edge-Pack">github.com/Episode-lab/TradingView-Edge-Pack</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü"><button type="button" data-t="close">Kapat</button><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),im=lb.querySelector("img");
+  function close(){lb.classList.remove("on");im.removeAttribute("src")}
+  document.querySelectorAll(".fig[data-full]").forEach(function(b){
+    b.addEventListener("click",function(){im.src=b.dataset.full;im.alt=b.dataset.cap||"";lb.classList.add("on")});
+  });
+  lb.addEventListener("click",close);
+  addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <nav class="links" aria-label="Bağlantılar">
+      <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
+      <a href="support.html" data-t="fsup">Kahve ısmarlayın</a>
+    </nav>
+    <p class="disc" data-t="disc">Episode Lab projeleri birer deneydir. Bilgi amaçlı ve kişisel, ticari olmayan kullanım için, olduğu gibi ve garanti olmaksızın yayımlanır. Bunları kendi sorumluluğunuzda kullanırsınız ve nasıl kullandığınızdan siz sorumlusunuz.</p>
+    <p class="disc">Bu sayfa bir yapay zekâ modeli tarafından çevrildi ve hatalar içerebilir. Bir hata bulursanız <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a> adresine yazın ve hatanın nerede olduğunu belirtin.</p>
+    <span>&copy; 2026 Episode Lab</span>
+    <span data-t="foot">Yapay zekâ hizmetlerinin adları sahiplerine aittir.</span>
+  </div>
+</footer>
+
+<script>
+/* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.getElementById("fx"),x=c.getContext("2d"),P=[],run=false,dpr=Math.min(window.devicePixelRatio||1,2);
+  var G=["\u2726","*",">","_","{","}","/","\u00b7"];
+  function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  function col(){return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#ff7a1a"}
+  function burst(px,py){
+    var n=14;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2,v=1.6+Math.random()*3.4;
+      P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,g:G[Math.floor(Math.random()*G.length)],
+              s:10+Math.random()*10,r:(Math.random()-.5)*.3,a:0,life:1,d:.016+Math.random()*.014});
+    }
+    if(!run){run=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    var k=col();x.fillStyle=k;x.textAlign="center";x.textBaseline="middle";
+    for(var i=P.length-1;i>=0;i--){
+      var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.985;p.a+=p.r;p.life-=p.d;
+      if(p.life<=0){P.splice(i,1);continue}
+      x.globalAlpha=Math.max(p.life,0);x.save();x.translate(p.x,p.y);x.rotate(p.a);
+      x.font=p.s+"px ui-monospace,Menlo,monospace";x.fillText(p.g,0,0);x.restore();
+    }
+    x.globalAlpha=1;
+    if(P.length)requestAnimationFrame(tick);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}
+  }
+  addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
+})();
+</script>
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
+</body>
+</html>

@@ -6,9 +6,18 @@
 <title>Polymarket Telegram Bot: Go bot for BTC Up or Down</title>
 <meta name="description" content="Polymarket Telegram bot in Go for BTC Up or Down rounds (5 and 15 minutes). Multi-user, admin-approved access, paper mode by default. In development.">
 <link rel="canonical" href="https://episode-lab.github.io/polymarket-bot.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-bot.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/polymarket-bot.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/polymarket-bot.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/polymarket-bot.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/polymarket-bot.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/polymarket-bot.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/polymarket-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/polymarket-bot.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Polymarket Telegram Bot: Go bot for BTC Up or Down">
 <meta property="og:description" content="Polymarket Telegram bot in Go for BTC Up or Down rounds (5 and 15 minutes). Multi-user, admin-approved access, paper mode by default. In development.">
 <meta property="og:url" content="https://episode-lab.github.io/polymarket-bot.html">
@@ -19,6 +28,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* First visit: open the page in the visitor's language. A stored choice wins. A page opened from the language menu stays as it is. */
+(function(){
+  var langs=["ru","uk","de","fr","tr","es"],page="polymarket-bot.html";
+  function go(l){location.replace(l+"/"+page+location.search+location.hash)}
+  var home=location.origin+"/",from=document.referrer.indexOf(home)===0?document.referrer.slice(home.length).split("/"):[];
+  if(from.length>1&&langs.indexOf(from[0])>=0)return;
+  var saved=null;
+  try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="en")return;
+  if(langs.indexOf(saved)>=0)return go(saved);
+  var prefs=navigator.languages||[navigator.language||""];
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]).toLowerCase().split("-")[0];
+    if(code==="en")return;
+    if(langs.indexOf(code)>=0)return go(code);
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
@@ -36,10 +64,16 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
   .brand b{color:var(--accent)}
-  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
-  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
   .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
@@ -212,10 +246,18 @@
       </details>
       <a class="sup" href="support.html"><span data-t="fsup">Buy a coffee</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">EN</button>
-      <button type="button" data-l="ru" aria-pressed="false">RU</button>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="polymarket-bot.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/polymarket-bot.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="uk/polymarket-bot.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="de/polymarket-bot.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="fr/polymarket-bot.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="tr/polymarket-bot.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="es/polymarket-bot.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -243,7 +285,7 @@
         <li><b data-t="a3h">Keys</b><span data-t="a3">Each user loads their own Polymarket keys. Positions and settings are stored per user.</span></li>
         <li><b data-t="a4h">Strategies</b><span data-t="a4">A user can run several strategies at the same time. The number of slots depends on the role.</span></li>
         <li><b data-t="a5h">Risk</b><span data-t="a5">Position size, stop loss, take profit, drawdown stop, trading schedule and alerts.</span></li>
-        <li><b data-t="a7h">Orders</b><span data-t="a7">The bot opens positions with limit orders and with market orders.</span></li>
+        <li><b data-t="a9h">Orders</b><span data-t="a9">The bot opens positions with limit orders and with market orders.</span></li>
         <li><b data-t="a8h">Testing</b><span data-t="a8">A user can test a strategy and the bot in Telegram, in Paper mode, before live trading. To start a test, the project owner starts the engine.</span></li>
         <li><b data-t="a6h">Modes</b><span data-t="a6">Paper: virtual trades on real-time prices, the default. Live: the user's real account.</span></li>
         <li><b data-t="a7h">Languages and data</b><span data-t="a7">Russian and English: the interface and the system alerts follow the language the user picks. The bot stores the Telegram numeric ID, role, access period, language and settings. Names and phone numbers are not collected.</span></li>
@@ -348,7 +390,6 @@
     <nav class="links" aria-label="Links">
       <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
       <a href="support.html" data-t="fsup">Buy a coffee</a>
-      <!-- Add later when the address exists: YouTube, Telegram -->
     </nav>
     <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
     <span>&copy; 2026 Episode Lab</span>
@@ -357,164 +398,6 @@
 </footer>
 
 <script>
-(function(){
-  var T={
-    en:{},
-    ru:{
-      "n2": "TradingView Edge Pack",
-      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
-      "n3": "Multi-LLM Chat Hub",
-      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "Episode IPTV Player",
-      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
-      "n1": "Главная",
-      "n_proj": "Проекты",
-      "n_all": "Все проекты",
-      "d_all": "Полный список лаборатории",
-      "fsup": "На кофе",
-      "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
-      "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
-      "n5": "Crypto Terminal",
-      "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
-      "n6": "Polymarket Setup Dashboard",
-      "d6": "Дашборд сигналов по раундам Polymarket. Есть демо",
-      "n7": "Polymarket Autopilot Strategies Bot",
-      "d7": "Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке",
-      "tag": "Episode Lab / Polymarket Autopilot Strategies Bot",
-      "h1": "Polymarket Autopilot Strategies Bot",
-      "lead": "Polymarket Autopilot Strategies Bot — Telegram-бот с торговым движком для раундов Polymarket «Bitcoin Up or Down» (5 и 15 минут). Один сервер обслуживает много пользователей. Администратор решает, кому дать доступ и на какой срок. Каждый пользователь загружает свои ключи, выбирает готовые стратегии и задаёт свои правила риска.",
-      "st1b": "Telegram",
-      "st1": "Интерфейс",
-      "st2": "Режимы раундов",
-      "st3b": "Paper",
-      "st3": "Режим по умолчанию",
-      "st4b": "Закрыт",
-      "st4": "Код стратегий",
-      "nt": "Важно",
-      "nb": "Это демонстрационная страница. Для доступа к оригиналам (движок, код стратегий и полное описание) пишите на epiai.lab@gmail.com. Проект в разработке и не является финансовой рекомендацией. На этом этапе ничего не продаётся. Результаты прошлых тестов не обещают будущих. По умолчанию включён режим Paper. Режим Live — собственный выбор и риск пользователя. Часть стратегий не проверена и работает только в режиме Paper. Рынки прогнозов и торговля криптовалютой ограничены в некоторых странах: проверьте закон своей страны и условия Polymarket сами. Проект не связан с Polymarket.",
-      "s1n": "Как это работает",
-      "s1h": "Доступ, ключи, стратегии, режимы",
-      "a1h": "Доступ",
-      "a1": "Новый пользователь может открыть бота, но ничего не видит, пока администратор его не одобрит. Администратор задаёт срок доступа.",
-      "a2h": "Администратор",
-      "a2": "Управляет доступом, видит состояние сервисов (Watchdog) и получает экстренные сообщения. Условия доступа и оплата проходят через Telegram-аккаунт администратора.",
-      "a3h": "Ключи",
-      "a3": "Каждый пользователь загружает свои ключи Polymarket. Позиции и настройки хранятся отдельно для каждого.",
-      "a4h": "Стратегии",
-      "a4": "Пользователь может запускать несколько стратегий одновременно. Число слотов зависит от роли.",
-      "a5h": "Риск",
-      "a5": "Размер позиции, стоп-лосс, тейк-профит, остановка по просадке, расписание торговли и оповещения.",
-      "a7h": "Ордера",
-      "a7": "Бот открывает позиции лимитными и рыночными ордерами.",
-      "a8h": "Тестирование",
-      "a8": "Стратегию и бота можно протестировать в Telegram, в режиме Paper, до реальной торговли. Для теста владелец проекта запускает движок.",
-      "a6h": "Режимы",
-      "a6": "Paper: виртуальные сделки на реальных ценах, по умолчанию. Live: реальный счёт пользователя.",
-      "a7h": "Языки и данные",
-      "a7": "Русский и английский: интерфейс и системные оповещения следуют языку, который выбрал пользователь. Бот хранит числовой идентификатор Telegram, роль, срок доступа, язык и настройки. Имена и номера телефонов не собираются.",
-      "r_n": "Надёжность",
-      "r_h": "Автоподъём, оповещения, Watchdog",
-      "r1h": "Автоподъём",
-      "r1": "Движок сам перезапускает упавший сервис. После 10 неудачных попыток торговля ставится на паузу.",
-      "r2h": "Экстренные сообщения",
-      "r2": "Администратор получает сообщение в Telegram, когда поток данных сбоит или восстанавливается.",
-      "r3h": "Watchdog",
-      "r3": "Экран состояния показывает каждый сервис, нагрузку сервера и время отклика интерфейсов Polymarket и бирж.",
-      "r4h": "Много пользователей",
-      "r4": "Мультипользовательский режим проверен владельцем проекта.",
-      "v_n": "Сервер",
-      "v_h": "Что нужно и где запускать",
-      "v1h": "Минимум",
-      "v1": "4 ядра процессора и 4 ГБ памяти. Этого хватает примерно на 4 клиентов. Для большего числа пользователей нужен более мощный сервер.",
-      "v2h": "Размещение",
-      "v2": "Рекомендуются серверы в регионах EU1 и EU2: ожидается наименьшая задержка до интерфейсов Polymarket CLOB, Gamma и Data.",
-      "b_n": "Результаты",
-      "b_h": "Результаты бэктестов",
-      "b_p": "Эти стратегии проверялись на исторических данных. Код стратегий не публикуется, названия — короткие коды. Винрейт — доля верных сигналов. Это не прибыль. Прошлые результаты не гарантируют будущих.",
-      "th1": "Стратегия",
-      "th2": "Винрейт",
-      "th3": "Сигналов",
-      "th4": "В день",
-      "th5": "Как проверена",
-      "b_note": "Часть тестов использовала публичный набор котировок за 7 дней из стороннего репозитория. Некоторые стратегии пропускают часы открытия рынков США по будням, когда движения цены быстрые.",
-      "c_n": "Присоединяйтесь",
-      "c_h": "Стратегии скрыты и находятся в разработке",
-      "c_p": "Код стратегий и движок закрыты. Мы приглашаем специалистов к разработке. Пишите на epiai.lab@gmail.com. Подробности о безопасности и ограничениях — в закрытом описании, доступном по приглашению.",
-      "r_a": "Репозиторий на GitHub",
-      "cap": "Бот в Telegram.",
-      "tc1": "81.3% (база 59.8%)",
-      "tc2": "вне выборки, 7,4 дня",
-      "tc3": "50.0% (база 17.0%)",
-      "tc4": "вне выборки, 7,4 дня",
-      "tc5": "вне выборки, 7,4 дня",
-      "tc6": "вне выборки, 7,4 дня",
-      "tc7": "на периоде подбора, 23,8 дня",
-      "tc8": "на периоде подбора, 23,8 дня",
-      "tc9": "на периоде подбора, 23,8 дня",
-      "tc10": "на периоде подбора, 23,8 дня",
-      "tc11": "на периоде подбора, 23,8 дня",
-      "tc12": "CONS3+ (3 из 4 подтверждений)",
-      "tc13": "на периоде подбора",
-      "tc14": "на периоде подбора",
-      "tc15": "на периоде подбора",
-      "tc16": "на периоде подбора",
-      "tc17": "D0 (база, Bybit/Binance)",
-      "tc18": "53.5% / 52.6% (контроль 56.1% / 55.7%)",
-      "tc19": "17 дней и 7 дней контроля; результат отрицательный",
-      "tc20": "не указано",
-      "tc21": "15 дней; ячейки выбраны из сетки",
-      "tc22": "не указано",
-      "tc23": "15 дней; ячейки выбраны из сетки",
-      "tc24": "IS20 (повтор на Go)",
-      "tc25": "не указано",
-      "tc26": "повтор по тикам, 8 дней",
-      "tc27": "IS20 (скрининг на Python)",
-      "tc28": "не указано",
-      "tc29": "снимки, 22 дня; знак результата меняется между прогонами",
-      "tc30": "IS20 (скрининг по TWAP)",
-      "tc31": "не указано",
-      "tc32": "38 дней с пропусками",
-      "tc33": "Atlas C1 / C2 / C3 / C5 (контроль)",
-      "tc34": "не указано",
-      "tc35": "на контрольных данных; в отчётах признаны нерабочими",
-      "tc36": "Маркет-мейкинг, статичная сетка, трендовая сетка, двухэтапный вход",
-      "tc37": "не применимо",
-      "tc38": "не применимо",
-      "tc39": "не применимо",
-      "tc40": "проверены; денежный результат отрицательный",
-      "tc41": "не включён",
-      "tc42": "проверен, результат плохой, исключён из публикации",
-      "i_n": "Интерфейс",
-      "i_h": "Бот в Telegram",
-      "i_p": "Скриншоты — примеры интерфейса на новом счёте, сделок ещё нет. Нули — так и задумано.",
-      "cp1": "Главное меню. Сообщение под ним — защита после перезапуска: боты остановлены, торговля возобновляется, только когда пользователь нажмёт Start.",
-      "cp2": "Настройки бота: запуск и пауза, выбор и настройка стратегий, настройки сделок (стоп-лосс, тейк-профит, просадка) и оповещения.",
-      "cp3": "Профиль пользователя: роль доступа, срок доступа, смена языка, смена режима (Paper или Live), ключи и оповещения о подписке.",
-      "cp4": "Статистика кошелька. Пример на новом счёте, сделок ещё нет. Нули — так и задумано.",
-      "cp5": "Watchdog: состояние каждого модуля движка, на момент снимка все в порядке.",
-      "ac": "Реальный счёт. Скриншот реального счёта Polymarket, на котором разные стратегии проверялись вживую на реальные деньги. График прибыли и убытков за всё время показывает рост. Суммы скрыты. Ниже: результаты отдельных бэктестов на исторических данных.",
-      "v3h": "Технологии",
-      "v3": "Движок и Telegram-бот написаны на Go. Пользователи, настройки и сделки хранятся в базе данных SQLite. Движок и бот обмениваются сообщениями через Redis. Бэктесты и исследовательские инструменты написаны на Python и закрыты. Скрипты развёртывания — на Shell.",
-      "v5h": "Полный комплект",
-      "v5": "В закрытом репозитории также есть дашборд (график цен и сигналов), бэктестер (скрипты на Python, конфиги и инструмент повтора на Go), модули стратегий и скрипты развёртывания. API-ключей в комплекте нет. Для доступа напишите на epiai.lab@gmail.com.",
-      "v4h": "Управление",
-      "v4": "Всем управляют из Telegram: у администратора и пользователей один и тот же бот, права разные."
-    }
-  };
-  var nodes=document.querySelectorAll("[data-t]");
-  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
-  function set(l){
-    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
-    document.documentElement.lang=l;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-    try{localStorage.setItem("el-lang",l)}catch(e){}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
-  /* English first, always. Switch only if the visitor chose Russian before. */
-  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
-  if(saved==="ru")set("ru");
-})();
-
 /* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -547,6 +430,28 @@
   addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
-<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
 </body>
 </html>

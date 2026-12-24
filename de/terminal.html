@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Terminal: Trading-Terminal als Telegram Mini App</title>
+<meta name="description" content="Crypto Terminal ist ein geschlossenes SaaS-Trading-Terminal als Telegram Mini App. Es liefert fertige Trade-Setups. Eine kostenlose Browser-Demo ist offen.">
+<link rel="canonical" href="https://episode-lab.github.io/de/terminal.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/terminal.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/terminal.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/terminal.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/terminal.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/terminal.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/terminal.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/terminal.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/terminal.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Crypto Terminal: Trading-Terminal als Telegram Mini App">
+<meta property="og:description" content="Crypto Terminal ist ein geschlossenes SaaS-Trading-Terminal als Telegram Mini App. Es liefert fertige Trade-Setups. Eine kostenlose Browser-Demo ist offen.">
+<meta property="og:url" content="https://episode-lab.github.io/de/terminal.html">
+<meta property="og:image" content="https://episode-lab.github.io/avatar.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
+    --accent:#ff7a1a; --ok:#ff7a1a;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  /* top bar */
+  header{border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
+  .brand b{color:var(--accent)}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
+  .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
+  /* scripts page */
+  .notice{border:1px solid var(--accent);background:var(--panel);padding:18px 20px;margin-top:32px;max-width:78ch;font-size:15px;color:var(--text)}
+  .notice b{color:var(--accent);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-top:40px;max-width:780px}
+  .stats div{padding:16px 18px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.01em}
+  .stats span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  @media (min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .card{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+  .card:hover{border-color:var(--accent)}
+  .fig{position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:#0b0a09;aspect-ratio:1600/952;overflow:hidden;cursor:zoom-in;font:inherit;color:inherit}
+  .fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .35s ease}
+  .card:hover .fig img{transform:scale(1.025)}
+  .fig .id{position:absolute;left:0;top:0;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 10px}
+  .fig .zoom{position:absolute;right:10px;bottom:10px;background:rgba(15,14,12,.82);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;opacity:0;transition:opacity .15s}
+  .card:hover .zoom,.fig:focus-visible .zoom{opacity:1}
+  .fig:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .fig.empty{cursor:default;display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(to right,rgba(236,232,223,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.06) 1px,transparent 1px);background-size:32px 32px}
+  .fig.empty .soon{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+  .card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.04em;margin-bottom:14px}
+  .chip{border:1px solid var(--line);padding:2px 8px;color:var(--text);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .chip.free{border-color:var(--accent);color:var(--accent)}
+  .card p{color:var(--dim);font-size:15px}
+  .card .flag{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px;font-family:var(--mono);color:var(--text)}
+  .card p+.flag{margin-top:16px}
+  .card .flag::before{content:"! ";color:var(--accent)}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.94);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border:1px solid var(--line)}
+  .lb button{position:absolute;right:20px;top:16px;background:none;border:1px solid var(--line);color:var(--text);font:12px var(--mono);letter-spacing:.1em;padding:6px 12px;cursor:pointer;text-transform:uppercase}
+  .repo{font-family:var(--mono);font-size:13px;color:var(--dim);border:1px solid var(--line);padding:14px 18px;max-width:78ch}
+  .repo a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+  .repo + .repo{margin-top:10px}
+  .repo b{color:var(--text);font-weight:600}
+  /* hero */
+  .hero{padding-top:96px;padding-bottom:72px}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 24px;font-weight:700;max-width:20ch}
+  .cursor{display:inline-block;width:.5em;height:.09em;background:var(--accent);margin-left:.12em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+  .lead{color:var(--dim);max-width:52ch;font-size:18px}
+  /* numbered sections */
+  section{border-top:1px solid var(--line);padding:56px 0}
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
+  .sub{color:var(--dim);max-width:56ch;margin-bottom:32px}
+  /* registry entry */
+  .entry{border:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+  .entry-body{min-width:0}
+  .term{max-width:100%}
+  .entry-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+  .entry-head h3{font-size:20px}
+  .status{font-family:var(--mono);font-size:12px;color:var(--ok);letter-spacing:.06em}
+  .status::before{content:"● ";}
+  .entry-body{padding:24px}
+  .entry-body p{max-width:60ch;margin-bottom:20px}
+  dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+  dt{font-family:var(--mono);color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+  /* terminal */
+  .term{font-family:var(--mono);font-size:13px;line-height:1.7;background:#0b0a09;border:1px solid var(--line);padding:18px 20px;margin-top:24px;overflow-x:auto;white-space:pre}
+  .term .p{color:var(--accent)} .term .d{color:var(--dim)} .term .g{color:var(--ok)}
+  /* list */
+  .rules{list-style:none;border-top:1px solid var(--line)}
+  @media (min-width:900px){.rules.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}}
+  .rules li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rules li span{font-family:var(--mono);color:var(--accent);font-size:13px;padding-top:3px}
+  .rules strong{display:block}
+  .rules em{font-style:normal;color:var(--dim)}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;border:1px solid var(--accent);color:var(--accent);padding:10px 18px;text-decoration:none}
+  .btn:hover{background:var(--accent);color:var(--bg)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-family:var(--mono);font-size:12px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer .links{display:flex;gap:20px;flex-basis:100%}
+  footer .links a{text-decoration:none;border-bottom:1px solid var(--line)}
+  footer .links a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:560px){.nav{margin-right:12px;gap:12px;font-size:12px}.wrap{padding:0 20px}dl{grid-template-columns:1fr}.hero{padding-top:64px;padding-bottom:48px}}
+  /* Grid plate: only the top of the page, fades out. Straight lines, no decoration. */
+  main{position:relative}
+  main::before{content:"";position:absolute;left:0;right:0;top:0;height:620px;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(236,232,223,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(236,232,223,.07) 1px,transparent 1px);
+    background-size:48px 48px;background-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent);mask-image:linear-gradient(to bottom,#000 35%,transparent)}
+  main>*{position:relative}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+  .list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:78ch}
+  .list li{border:1px solid var(--line);padding:12px 16px;color:var(--dim)}
+  .list li b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+  .steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:78ch}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;color:var(--dim)}
+  .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent)}
+  table.perm{border-collapse:collapse;width:100%;max-width:78ch;margin-top:12px;font-size:14px}
+  table.perm th,table.perm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  table.perm th{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.04em}
+  table.perm td:first-child{font-family:var(--mono);color:var(--text);white-space:nowrap}
+  table.perm td:last-child{color:var(--dim)}
+  .shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:14px}
+  .shots figure{margin:0;border:1px solid var(--line);padding:10px}
+  .shots img{width:100%;height:auto;display:block}
+  .shots figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
+  .shots figure:first-child{grid-column:1/-1}
+  .shots figure:nth-child(3){grid-column:span 2}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .shots figure img{max-height:520px;object-fit:contain;object-position:left top}
+  details.faq{border:1px solid var(--line);padding:12px 16px;margin-top:8px;max-width:78ch}
+  details.faq summary{cursor:pointer;color:var(--text);font-weight:600}
+  details.faq p{color:var(--dim);margin-top:8px}
+  a.cta{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:9px 16px;text-decoration:none;font-family:var(--mono);font-size:13px;margin-top:14px}
+  a.cta:hover{background:var(--accent);color:#0f0e0c}
+  header{position:relative}
+  .nav{align-items:center}
+  .nav a.sup{color:var(--accent)}
+  .nav a.sup:hover,.nav a.sup[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
+  details.proj{display:inline-block;position:relative}
+  details.proj summary{list-style:none;cursor:pointer;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent}
+  details.proj summary::-webkit-details-marker{display:none}
+  details.proj summary::after{content:" \25BE"}
+  details.proj[open] summary,details.proj summary:hover,details.proj.cur summary{color:var(--text);border-color:var(--accent)}
+  details.proj .panel{position:absolute;top:100%;left:-120px;margin-top:8px;z-index:60;width:min(340px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:var(--bg,#0e0e0e);border:1px solid var(--line);padding:6px;display:grid;gap:2px}
+  details.proj .panel a{display:block;border:0;padding:10px 12px;color:var(--text)}
+  details.proj .panel a small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  details.proj .panel a:hover,details.proj .panel a[aria-current="page"]{background:rgba(255,122,26,.10)}
+  details.proj .panel hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+  @media (max-width:640px){
+    header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}
+    .nav{order:3;flex-basis:100%;margin:0;gap:22px;font-size:13px}
+    .lang{margin-left:auto}
+    details.proj{position:static}details.proj .panel{left:12px;right:12px;width:auto;margin-top:0}
+  }
+  footer .disc{flex-basis:100%;width:100%;margin:0;line-height:1.6;order:5}footer .disc+span{order:6}
+  .shots2{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:14px}
+  .shots2 figure{margin:0;border:1px solid var(--line);padding:10px}
+  .shots2 figure:first-child{grid-column:1/-1}
+  .shots2 img{width:100%;height:auto;display:block}
+  .shots2 figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>&gt;_</b> episode lab</a>
+    <nav class="nav" aria-label="Seiten">
+      <a href="index.html"><span data-t="n1">Start</span></a>
+      <details class="proj cur">
+        <summary><span data-t="n_proj">Projekte</span></summary>
+        <div class="panel">
+          <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Indikatorpaket für Pine Script v6: gleitende Durchschnitte, Unterstützung und Widerstand, Orderflow</small></a>
+          <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome-Erweiterung: ChatGPT, Claude, Gemini und weitere gleichzeitig fragen</small></a>
+          <a href="etv.html"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">M3U-IPTV-Player für Android TV, Android und Mac</small></a>
+          <a href="terminal.html" aria-current="page"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Geschlossenes SaaS-Terminal für Krypto-Trader. Demo online</small></a>
+          <a href="polymarket-dashboard.html"><span data-t="n6">Polymarket Setup Dashboard</span><small data-t="d6">Setup-Dashboard für Polymarket-Runden. Demo online</small></a>
+          <a href="polymarket-bot.html"><span data-t="n7">Polymarket Autopilot Strategies Bot</span><small data-t="d7">Telegram-Bot für Polymarket-Runden, viele Nutzer, standardmäßig im Paper-Modus. In Entwicklung</small></a>
+          <hr>
+          <a href="index.html#registry"><span data-t="n_all">Alle Projekte</span><small data-t="d_all">Die vollständige Liste des Labs</small></a>
+        </div>
+      </details>
+      <a class="sup" href="support.html"><span data-t="fsup">Kaffee spendieren</span></a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="Sprache: Deutsch">DE</summary>
+      <ul>
+        <li><a href="../terminal.html" hreflang="en" lang="en">English</a></li>
+        <li><a href="../ru/terminal.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="../uk/terminal.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="terminal.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+        <li><a href="../fr/terminal.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="../tr/terminal.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="../es/terminal.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="tag" data-t="tag">Episode Lab / Crypto Terminal</div>
+    <h1><span data-t="h1">Crypto Terminal</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">Crypto Terminal ist ein SaaS-Werkzeug für Krypto-Trader. Es läuft in Telegram als Mini App. Sie geben einen Ticker und einen Zeithorizont ein. Das Terminal liefert ein fertiges Trade-Setup, einen Chart und eine Analyse. Es lässt sich in jede Community als täglicher Bot oder als Bot nach Zeitplan einbinden.</p>
+    <div class="stats" aria-label="Fakten">
+      <div><b data-t="st1b">Geschlossen</b><span data-t="st1">Quellcode</span></div>
+      <div><b>TG</b><span data-t="st2">Mini App</span></div>
+      <div><b>2</b><span data-t="st3">Sprachen</span></div>
+      <div><b data-t="st4b">Offen</b><span data-t="st4">Browser-Demo</span></div>
+    </div>
+    <div class="notice"><b data-t="nt">Wichtig</b><span data-t="nb">Crypto Terminal ist ein Analysewerkzeug. Seine Ausgabe ist keine Finanzberatung und kein Gewinnversprechen. Der Handel mit Krypto birgt ein hohes Risiko, einschließlich des Verlusts von Kapital. Die Browser-Demo verwendet Zufallsdaten.</span></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="num">01 / <span data-t="s1n">Was die App kann</span></div>
+      <h2 data-t="s1h">Funktionen</h2>
+      <ul class="list">
+        <li><b data-t="f1h">Ein Scan</b><span data-t="f1">Sie wählen ein Paar, einen Markt (Perpetual Futures oder Spot) und einen Horizont: Scalp, Intraday oder Swing. Ein Druck auf „SCAN“ startet die Analyse.</span></li>
+        <li><b data-t="f2h">Trade-Setup</b><span data-t="f2">Das Ergebnis enthält eine Einstiegszone, Ziele und einen Stop sowie einen Chart, der sie zeigt.</span></li>
+        <li><b data-t="f3h">Analyse und Zusammenfassung</b><span data-t="f3">Der Modus „Quick“ liefert den Chart und das Setup. Der Modus „Full“ ergänzt eine erweiterte Analyse und eine algorithmische Zusammenfassung.</span></li>
+        <li><b data-t="f4h">Credits und Bezahlung</b><span data-t="f4">Jeder Scan kostet Credits: „Quick“ 0,5, „Full“ 1,0. Sie bezahlen mit Telegram Stars oder in Krypto.</span></li>
+        <li><b data-t="f5h">Support in Telegram</b><span data-t="f5">Ein Support-Chat ist integriert. Das Team kann antworten, ohne Ihr Telegram-Profil zu sehen.</span></li>
+        <li><b data-t="f6h">Für Communitys</b><span data-t="f6">Die Setup-Engine lässt sich in jede Community als täglicher Bot oder als Bot, der nach Zeitplan postet, einbinden. Die Einbindung erfolgt nach Vereinbarung.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">02 / <span data-t="p_n">Plattform</span></div>
+      <h2 data-t="p_h">Womit es gebaut ist</h2>
+      <ul class="list">
+        <li><b data-t="p1h">Telegram Mini App</b><span data-t="p1">Der Nutzer arbeitet in Telegram auf einem Smartphone oder Computer. Es muss nichts installiert werden.</span></li>
+        <li><b data-t="p2h">Server</b><span data-t="p2">Python, FastAPI, PostgreSQL und Docker.</span></li>
+        <li><b data-t="p3h">Client</b><span data-t="p3">JavaScript, HTML und CSS.</span></li>
+      </ul>
+      <div class="shots2">
+        <figure><img src="../img/crypto-terminal.png" alt="Crypto Terminal: Ergebniskarte mit Trade-Setup und Chart" loading="lazy"><figcaption data-t="sh0">Die Ergebniskarte und der Chart.</figcaption></figure>
+        <figure><img src="../img/crypto-terminal-1-form.png" alt="Crypto Terminal: Formular für Ticker und Horizont" loading="lazy"><figcaption data-t="sh1">Das Formular: Ticker und Horizont.</figcaption></figure>
+        <figure><img src="../img/crypto-terminal-2-chart.png" alt="Crypto Terminal: Chart mit Einstiegszone, Zielen und Stop" loading="lazy"><figcaption data-t="sh2">Der Chart mit Einstiegszone, Zielen und Stop.</figcaption></figure>
+        <figure><img src="../img/crypto-terminal-3-analysis.png" alt="Crypto Terminal: Analysetext" loading="lazy"><figcaption data-t="sh3">Die Analyse.</figcaption></figure>
+        <figure><img src="../img/crypto-terminal-4-summary.png" alt="Crypto Terminal: Zusammenfassung" loading="lazy"><figcaption data-t="sh4">Die Zusammenfassung.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">03 / <span data-t="c_n">Zugang</span></div>
+      <h2 data-t="c_h">Geschlossene Entwicklung, offen für Zusammenarbeit</h2>
+      <p class="repo" data-t="c_p">Die Vollversion ist geschlossen. Ihr Quellcode wird nicht veröffentlicht. Wir sind bereit, über eine Zusammenarbeit zu sprechen. Schreiben Sie an <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a>.</p>
+      <p class="repo" data-t="d_p">Die Browser-Demo ist offen. Sie zeigt, wie das Terminal arbeitet und wie seine Ausgabe aussieht. Das Backend mit der Strategielogik, der eigenen Strategieentwicklung und der Wahrscheinlichkeitsbewertung von Kursbewegungen ist nicht angebunden. Alle Daten sind zufällig.</p>
+      <a class="cta" href="https://episode-lab.github.io/Crypto-terminal-demo/" rel="noopener" data-t="d_a">Demo öffnen</a>
+    </div>
+  </section>
+</main>
+
+
+
+
+<footer>
+  <div class="wrap">
+    <nav class="links" aria-label="Links">
+      <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
+      <a href="support.html" data-t="fsup">Kaffee spendieren</a>
+    </nav>
+    <p class="disc" data-t="disc">Die Projekte von Episode Lab sind Experimente. Sie werden zur Information und für die private, nicht kommerzielle Nutzung veröffentlicht, wie sie sind und ohne Gewährleistung. Sie nutzen sie auf eigenes Risiko und sind selbst dafür verantwortlich, wie Sie sie nutzen.</p>
+    <p class="disc">Diese Seite wurde von einem KI-Modell übersetzt und kann Fehler enthalten. Wenn Sie einen Fehler finden, schreiben Sie an <a href="mailto:epiai.lab@gmail.com">epiai.lab@gmail.com</a> und nennen Sie die Stelle.</p>
+    <span>&copy; 2026 Episode Lab</span>
+    <span data-t="foot">Die Namen der KI-Dienste gehören ihren Inhabern.</span>
+  </div>
+</footer>
+
+<script>
+/* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
+(function(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.getElementById("fx"),x=c.getContext("2d"),P=[],run=false,dpr=Math.min(window.devicePixelRatio||1,2);
+  var G=["\u2726","*",">","_","{","}","/","\u00b7"];
+  function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  function col(){return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#ff7a1a"}
+  function burst(px,py){
+    var n=14;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2,v=1.6+Math.random()*3.4;
+      P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,g:G[Math.floor(Math.random()*G.length)],
+              s:10+Math.random()*10,r:(Math.random()-.5)*.3,a:0,life:1,d:.016+Math.random()*.014});
+    }
+    if(!run){run=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    x.clearRect(0,0,innerWidth,innerHeight);
+    var k=col();x.fillStyle=k;x.textAlign="center";x.textBaseline="middle";
+    for(var i=P.length-1;i>=0;i--){
+      var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.985;p.a+=p.r;p.life-=p.d;
+      if(p.life<=0){P.splice(i,1);continue}
+      x.globalAlpha=Math.max(p.life,0);x.save();x.translate(p.x,p.y);x.rotate(p.a);
+      x.font=p.s+"px ui-monospace,Menlo,monospace";x.fillText(p.g,0,0);x.restore();
+    }
+    x.globalAlpha=1;
+    if(P.length)requestAnimationFrame(tick);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}
+  }
+  addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
+})();
+</script>
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
+</body>
+</html>

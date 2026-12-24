@@ -6,9 +6,18 @@
 <title>Polymarket Dashboard 2.0: BTC Up or Down, Order Books</title>
 <meta name="description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <link rel="canonical" href="https://episode-lab.github.io/polymarket-dashboard.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/polymarket-dashboard.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/polymarket-dashboard.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/polymarket-dashboard.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/polymarket-dashboard.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/polymarket-dashboard.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/polymarket-dashboard.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/polymarket-dashboard.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/polymarket-dashboard.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Polymarket Dashboard 2.0: BTC Up or Down, Order Books">
 <meta property="og:description" content="Polymarket dashboard for BTC Up or Down 5-minute rounds: candles, support/resistance zones, Polymarket and exchange order books. Free frozen demo.">
 <meta property="og:url" content="https://episode-lab.github.io/polymarket-dashboard.html">
@@ -19,6 +28,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* First visit: open the page in the visitor's language. A stored choice wins. A page opened from the language menu stays as it is. */
+(function(){
+  var langs=["ru","uk","de","fr","tr","es"],page="polymarket-dashboard.html";
+  function go(l){location.replace(l+"/"+page+location.search+location.hash)}
+  var home=location.origin+"/",from=document.referrer.indexOf(home)===0?document.referrer.slice(home.length).split("/"):[];
+  if(from.length>1&&langs.indexOf(from[0])>=0)return;
+  var saved=null;
+  try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="en")return;
+  if(langs.indexOf(saved)>=0)return go(saved);
+  var prefs=navigator.languages||[navigator.language||""];
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]).toLowerCase().split("-")[0];
+    if(code==="en")return;
+    if(langs.indexOf(code)>=0)return go(code);
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
@@ -36,10 +64,16 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
   .brand b{color:var(--accent)}
-  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
-  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
   .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
@@ -207,10 +241,18 @@
       </details>
       <a class="sup" href="support.html"><span data-t="fsup">Buy a coffee</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">EN</button>
-      <button type="button" data-l="ru" aria-pressed="false">RU</button>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="polymarket-dashboard.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/polymarket-dashboard.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="uk/polymarket-dashboard.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="de/polymarket-dashboard.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="fr/polymarket-dashboard.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="tr/polymarket-dashboard.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="es/polymarket-dashboard.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -281,7 +323,6 @@
     <nav class="links" aria-label="Links">
       <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
       <a href="support.html" data-t="fsup">Buy a coffee</a>
-      <!-- Add later when the address exists: YouTube, Telegram -->
     </nav>
     <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
     <span>&copy; 2026 Episode Lab</span>
@@ -290,92 +331,6 @@
 </footer>
 
 <script>
-(function(){
-  var T={
-    en:{},
-    ru:{
-      "n2": "TradingView Edge Pack",
-      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
-      "n3": "Multi-LLM Chat Hub",
-      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "Episode IPTV Player",
-      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
-      "n1": "Главная",
-      "n_proj": "Проекты",
-      "n_all": "Все проекты",
-      "d_all": "Полный список лаборатории",
-      "fsup": "На кофе",
-      "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
-      "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
-      "n5": "Crypto Terminal",
-      "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
-      "n6": "Polymarket Setup Dashboard",
-      "d6": "Дашборд сигналов по раундам Polymarket. Есть демо",
-      "n7": "Polymarket Autopilot Strategies Bot",
-      "d7": "Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке",
-      "tag": "Episode Lab / Polymarket Setup Dashboard",
-      "h1": "Polymarket Setup Dashboard",
-      "lead": "Polymarket Setup Dashboard 2.0 — это экран аналитики для пятиминутных раундов Polymarket Bitcoin Up or Down. Одна страница показывает раунд (цена для сравнения, цены Up и Down, время до конца), цену BTC на Bybit, Binance и OKX линиями или свечами, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов трёх бирж, индикаторы потока и журнал сигналов с результатами. Это исследовательский проект. Он только показывает данные и не выставляет ордера. Ничего не продаётся.",
-      "st1b": "Закрыта",
-      "st1": "Логика сигналов",
-      "st2": "Стакана",
-      "st3": "Биржи",
-      "st4b": "Открыто",
-      "st4": "Замороженное демо",
-      "nt": "Важно",
-      "nb": "Демо — замороженный снимок, а не живые данные. Это инструмент исследования. Ничего не продаётся. Это не финансовый совет и не обещание прибыли. Проект не связан с Polymarket, Chainlink, Pyth, Bybit, Binance, OKX и TradingView.",
-      "s1n": "Что показывает",
-      "s1h": "Блоки дашборда",
-      "f1h": "Полка раунда",
-      "f1": "Цена для сравнения, текущий TWAP за 60 секунд с разницей, цены Up и Down в центах, сигнал на следующий раунд и таймер раунда. Полка стоит на месте при прокрутке.",
-      "f2h": "Стакан Polymarket",
-      "f2": "Стакан токена Up или Down текущего раунда: цена в центах, количество, сумма, спред.",
-      "f3h": "Биржевой стакан",
-      "f3": "Бессрочные фьючерсы BTC на Bybit, Binance, OKX или все три в одном стакане. Шаг цены от $0.1 до $10.",
-      "f4h": "Цены по биржам",
-      "f4": "TWAP и последняя цена каждой биржи, её текущий сигнал, удачные сигналы из всех и доля верных. Каждая биржа включается отдельно.",
-      "f5h": "Журнал сигналов",
-      "f5": "Одна строка на сигнал: источник, Up или Down, цена токена в этот момент, время и официальный результат раунда.",
-      "f6h": "Индикаторы потока",
-      "f6": "Поток объёма, перцентили кульминации и агрегированная сила; считаются по сделкам вечных фьючерсов.",
-      "g_n": "График",
-      "g_h": "Что на графике",
-      "g1h": "Линии или свечи",
-      "g1": "Линии цены Bybit, Binance и OKX или свечи одной биржи с шагом от 1 секунды до 1 минуты.",
-      "g2h": "Линия TWAP",
-      "g2": "Наш собственный TWAP за 60 секунд по цене Pyth BTC/USD. Polymarket рассчитывает раунды по Chainlink, поэтому значения могут отличаться.",
-      "g3h": "Цена для сравнения",
-      "g3": "Пунктирный отрезок в каждом раунде, от начала до конца раунда.",
-      "g4h": "Зоны поддержки и сопротивления",
-      "g4": "Зоны 5, 15 и 60 по барам 5 секунд, 15 секунд и 1 минута выбранной биржи. У каждого шага своя кнопка.",
-      "g5h": "Раскладка и темы",
-      "g5": "Каждый блок можно включить, выключить, перенести и изменить по размеру. Системная, светлая и тёмная темы. На телефоне одна колонка.",
-      "cap": "Дашборд 2.0, тёмная тема: свечи, зона 60 и оба стакана.",
-      "cap2": "Дашборд 2.0, светлая тема: свечи и оба стакана.",
-      "cap3": "Дашборд 2.0 на телефоне, светлая и тёмная тема: одна колонка, вся страница.",
-      "c_n": "Доступ",
-      "c_h": "Исследовательский проект, открыт для соразработчиков",
-      "w_p": "Винрейт системы: 58,7% верных направлений сигнала по 13 956 записям и 7 391 пятиминутному раунду (с 2026-09-14 по 2026-12-20). Это не прибыль: цена покупки и комиссии не учтены. Движок написан на Go. Открытая часть — пакет TWAP с тестами. Полный код лежит в закрытом репозитории, доступ по приглашению.",
-      "c_p": "Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты. Ничего не продаётся. Мы ищем людей, которые хотят развивать дашборд вместе с нами: бэкенд на Go, качество данных, фронтенд, дизайн. Напишите на <a href=\"mailto:epiai.lab@gmail.com\">epiai.lab@gmail.com</a>.",
-      "d_p": "Демо — замороженный снимок, записан 23.12.2026. Управление работает. Часы, цены и стаканы не двигаются.",
-      "d_a": "Открыть демо",
-      "r_a": "Репозиторий на GitHub"
-    }
-  };
-  var nodes=document.querySelectorAll("[data-t]");
-  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
-  function set(l){
-    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
-    document.documentElement.lang=l;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-    try{localStorage.setItem("el-lang",l)}catch(e){}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
-  /* English first, always. Switch only if the visitor chose Russian before. */
-  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
-  if(saved==="ru")set("ru");
-})();
-
 /* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -408,6 +363,28 @@
   addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
-<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
 </body>
 </html>

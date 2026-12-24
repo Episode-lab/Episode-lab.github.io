@@ -6,9 +6,18 @@
 <title>TradingView Edge Pack: free Pine Script v6 indicators</title>
 <meta name="description" content="Free Pine Script v6 indicator pack for TradingView: moving averages, momentum, support and resistance, supply and demand zones, order flow, liquidity.">
 <link rel="canonical" href="https://episode-lab.github.io/scripts.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/scripts.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/scripts.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/scripts.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/scripts.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/scripts.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/scripts.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/scripts.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/scripts.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="TradingView Edge Pack: free Pine Script v6 indicators">
 <meta property="og:description" content="Free Pine Script v6 indicator pack for TradingView: moving averages, momentum, support and resistance, supply and demand zones, order flow, liquidity.">
 <meta property="og:url" content="https://episode-lab.github.io/scripts.html">
@@ -19,6 +28,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* First visit: open the page in the visitor's language. A stored choice wins. A page opened from the language menu stays as it is. */
+(function(){
+  var langs=["ru","uk","de","fr","tr","es"],page="scripts.html";
+  function go(l){location.replace(l+"/"+page+location.search+location.hash)}
+  var home=location.origin+"/",from=document.referrer.indexOf(home)===0?document.referrer.slice(home.length).split("/"):[];
+  if(from.length>1&&langs.indexOf(from[0])>=0)return;
+  var saved=null;
+  try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="en")return;
+  if(langs.indexOf(saved)>=0)return go(saved);
+  var prefs=navigator.languages||[navigator.language||""];
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]).toLowerCase().split("-")[0];
+    if(code==="en")return;
+    if(langs.indexOf(code)>=0)return go(code);
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
@@ -36,10 +64,16 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
   .brand b{color:var(--accent)}
-  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
-  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
   .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
@@ -196,10 +230,18 @@
       </details>
       <a class="sup" href="support.html"><span data-t="fsup">Buy a coffee</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">EN</button>
-      <button type="button" data-l="ru" aria-pressed="false">RU</button>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="scripts.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/scripts.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="uk/scripts.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="de/scripts.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="fr/scripts.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="tr/scripts.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="es/scripts.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -247,7 +289,7 @@
         <button class="fig" type="button" data-full="img/episode-1.jpg" data-cap="Episode 1: Reversal" aria-label="Episode 1: Reversal: enlarge screenshot"><img src="img/episode-1.jpg" width="1600" height="952" loading="lazy" alt="Episode 1: Reversal on a TradingView chart"><span class="id">E1R</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 1: Reversal</h3>
-          <div class="meta"><span>Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
+          <div class="meta"><span data-t="m_ov">Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
           <p data-t="e1r_p">Marks possible reversal moments on a closed bar. It combines a stretched momentum state, a trigger-line transition and a directional pressure filter.</p>
           
         </div>
@@ -256,7 +298,7 @@
         <button class="fig" type="button" data-full="img/episode-2.jpg" data-cap="Episode 2: Statistical Density" aria-label="Episode 2: Statistical Density: enlarge screenshot"><img src="img/episode-2.jpg" width="1600" height="952" loading="lazy" alt="Episode 2: Statistical Density on a TradingView chart"><span class="id">E2A</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 2: Statistical Density</h3>
-          <div class="meta"><span>Separate pane</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
+          <div class="meta"><span data-t="m_pane">Separate pane</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
           <p data-t="e2a_p">Finds unusual volume and range behavior. It separates expansion events from absorption events.</p>
           
         </div>
@@ -265,7 +307,7 @@
         <button class="fig" type="button" data-full="img/episode-3.jpg" data-cap="Episode 3: Pressure" aria-label="Episode 3: Pressure: enlarge screenshot"><img src="img/episode-3.jpg" width="1600" height="952" loading="lazy" alt="Episode 3: Pressure on a TradingView chart"><span class="id">E3P</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 3: Pressure</h3>
-          <div class="meta"><span>Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
+          <div class="meta"><span data-t="m_dash">Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
           <p data-t="e3p_p">Multi-timeframe pressure dashboard with BTC and ETH correlation context.</p>
           
         </div>
@@ -274,7 +316,7 @@
         <button class="fig" type="button" data-full="img/episode-4.jpg" data-cap="Episode 4: Balance" aria-label="Episode 4: Balance: enlarge screenshot"><img src="img/episode-4.jpg" width="1600" height="952" loading="lazy" alt="Episode 4: Balance on a TradingView chart"><span class="id">E4B</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 4: Balance</h3>
-          <div class="meta"><span>Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_part">Free plan, footprint paid</span></div>
+          <div class="meta"><span data-t="m_dash">Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_part">Free plan, footprint paid</span></div>
           <p data-t="e4b_p">Order-flow balance across spot and perpetual venues: dominance, climax, absorption and ignition states.</p>
           <div class="flag" data-t="e4b_f">Footprint is off by default. Full footprint needs a paid TradingView plan.</div>
         </div>
@@ -283,7 +325,7 @@
         <button class="fig" type="button" data-full="img/episode-5.jpg" data-cap="Episode 5: Liquidity Density" aria-label="Episode 5: Liquidity Density: enlarge screenshot"><img src="img/episode-5.jpg" width="1600" height="952" loading="lazy" alt="Episode 5: Liquidity Density on a TradingView chart"><span class="id">E5L</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 5: Liquidity Density</h3>
-          <div class="meta"><span>Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_part">Free plan, footprint paid</span></div>
+          <div class="meta"><span data-t="m_ov">Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_part">Free plan, footprint paid</span></div>
           <p data-t="e5l_p">Maps liquidation-density zones around confirmed pivots and tracks their state: magnet, testing, absorption, loaded.</p>
           <div class="flag" data-t="e5l_f">Footprint is off by default. Full footprint needs a paid TradingView plan.</div>
         </div>
@@ -292,7 +334,7 @@
         <button class="fig" type="button" data-full="img/episode-6.jpg" data-cap="Episode 6: Narrative" aria-label="Episode 6: Narrative: enlarge screenshot"><img src="img/episode-6.jpg" width="1600" height="952" loading="lazy" alt="Episode 6: Narrative on a TradingView chart"><span class="id">E6N</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 6: Narrative</h3>
-          <div class="meta"><span>Overlay dashboard</span><span>Pine v6</span><span class="chip" data-t="c_paid">Paid plan</span></div>
+          <div class="meta"><span data-t="m_dash">Overlay dashboard</span><span>Pine v6</span><span class="chip" data-t="c_paid">Paid plan</span></div>
           <p data-t="e6n_p">One context panel that combines cross-exchange flow, structural zones, liquidity behavior and multi-timeframe pressure.</p>
           <div class="flag" data-t="e6n_f">Works only with a paid TradingView plan.</div>
         </div>
@@ -301,7 +343,7 @@
         <button class="fig" type="button" data-full="img/episode-7.jpg" data-cap="Episode 7: Macro" aria-label="Episode 7: Macro: enlarge screenshot"><img src="img/episode-7.jpg" width="1600" height="952" loading="lazy" alt="Episode 7: Macro on a TradingView chart"><span class="id">E7M</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 7: Macro</h3>
-          <div class="meta"><span>Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
+          <div class="meta"><span data-t="m_dash">Overlay dashboard</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
           <p data-t="e7m_p">Macro regime panel: interest rate, inflation, real yield, debt, GDP and M2, with one 0-100 risk score.</p>
           
         </div>
@@ -310,7 +352,7 @@
         <button class="fig" type="button" data-full="img/episode-8.jpg" data-cap="Episode 8: Setup" aria-label="Episode 8: Setup: enlarge screenshot"><img src="img/episode-8.jpg" width="1600" height="952" loading="lazy" alt="Episode 8: Setup on a TradingView chart"><span class="id">E8S</span><span class="zoom" data-t="zoom">Enlarge</span></button>
         <div class="body">
           <h3>Episode 8: Setup</h3>
-          <div class="meta"><span>Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
+          <div class="meta"><span data-t="m_ov">Overlay</span><span>Pine v6</span><span class="chip free" data-t="c_free">Free plan</span></div>
           <p data-t="e8s_p">Marks BUY and SELL setups from confirmed supply and demand zones. Draws a trade plan and sends alerts. Panel statistics come from history only.</p>
           
         </div>
@@ -347,7 +389,6 @@
     <nav class="links" aria-label="Links">
       <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
       <a href="support.html" data-t="fsup">Buy a coffee</a>
-      <!-- Add later when the address exists: YouTube, Telegram -->
     </nav>
     <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
     <span>&copy; 2026 Episode Lab</span>
@@ -356,110 +397,6 @@
 </footer>
 
 <script>
-(function(){
-  var T={
-    en:{},
-    ru:{
-      "tag": "Episode Lab / TradingView Edge Pack",
-      "h1": "TradingView Edge Pack: восемь индикаторов для графика.",
-      "lead": "TradingView Edge Pack — набор индикаторов Pine Script v6 для крипто-графиков. Каждый скрипт показывает контекст рынка. Ни один не является готовой торговой системой.",
-      "an_n": "Анализ",
-      "an_h": "Что анализируют индикаторы",
-      "an1h": "Скользящие средние и сглаживание",
-      "an1": "SMA, EMA, RMA (по Уайлдеру), ALMA и линейная регрессия сглаживают показания импульса, объёма и давления. Скрипты: Episode 1, 2, 3, 4, 5, 6 и 8.",
-      "an2h": "Импульс и осцилляторы",
-      "an2": "Растянутое состояние импульса и сигнальная линия (пересечения вверх и вниз), а также RSI и MFI в панели давления. Скрипты: Episode 1 и 3.",
-      "an3h": "Волатильность и статистика",
-      "an3": "Стандартное отклонение, ATR, вероятностные оценки объёма и диапазона, эксцесс и «память режима» (устойчивое или возвратное движение). Скрипты: Episode 2, 3, 4, 5 и 6.",
-      "an4h": "Анализ объёма",
-      "an4": "Необычный объём относительно диапазона. Скрипт отделяет события расширения от событий поглощения. Скрипты: Episode 2 и 4.",
-      "an5h": "Поддержка и сопротивление, зоны спроса и предложения",
-      "an5": "Зоны строятся по подтверждённым свингам. Каждая зона получает оценку по реакции цены, объёму, касаниям и возрасту. Пробои и ретесты зон. Скрипты: Episode 8 и 6.",
-      "an6h": "Ордер-блоки и рыночная структура",
-      "an6": "Структурные зоны и ордер-блоки в одной панели контекста. Скрипт: Episode 6.",
-      "an7h": "Поток ордеров",
-      "an7": "Баланс между спотом и бессрочными контрактами: доминирование, кульминация, поглощение и разгон. Нативный футпринт необязателен и требует платного плана TradingView. Скрипты: Episode 4 и 6.",
-      "an8h": "Ликвидность",
-      "an8": "Зоны плотности ликвидаций вокруг подтверждённых пивотов и их состояния: магнит, тест, поглощение, заряжена. Скрипты: Episode 5 и 6.",
-      "an9h": "Давление по таймфреймам и корреляция",
-      "an9": "Оценка давления по каждому таймфрейму, корреляция с BTC и ETH и оценка настроения. Скрипты: Episode 3 и 6.",
-      "an10h": "Макро-режим",
-      "an10": "Ставка, инфляция, реальная доходность, долг, ВВП и M2 сводятся в одну оценку риска 0–100. Скрипт: Episode 7.",
-      "an11h": "План сделки и оповещения",
-      "an11": "Сетапы BUY и SELL с линиями входа, стоп-лосса и тейк-профита. Оповещения на весь срок жизни сетапа. Статистика — только по историческому моделированию. Скрипт: Episode 8.",
-      "n2": "TradingView Edge Pack",
-      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
-      "n3": "Multi-LLM Chat Hub",
-      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "Episode IPTV Player",
-      "d4": "IPTV-плееры для M3U: Android TV, Android и Mac",
-      "e1r_p": "Показывает возможные развороты на закрытом баре. Объединяет растянутый импульс, переход триггерной линии и фильтр направленного давления.",
-      "e2a_p": "Находит необычное поведение объёма и диапазона. Отделяет расширение от поглощения.",
-      "e3p_p": "Панель давления по нескольким таймфреймам с контекстом корреляции BTC и ETH.",
-      "e4b_p": "Баланс потока между спотом и фьючерсами: доминирование, кульминация, поглощение и ускорение.",
-      "e4b_f": "Footprint по умолчанию выключен. Для полного использования нужна платная подписка TradingView.",
-      "e5l_p": "Строит зоны плотности ликвидаций вокруг подтверждённых пивотов и отслеживает их состояние.",
-      "e5l_f": "Footprint по умолчанию выключен. Для полного использования нужна платная подписка TradingView.",
-      "e6n_p": "Одна панель контекста: поток между биржами, структурные зоны, поведение ликвидности и давление по таймфреймам.",
-      "e6n_f": "Работает только с платной подпиской TradingView.",
-      "e7m_p": "Панель макро-режима: ставка, инфляция, реальная доходность, долг, ВВП и M2 с одной оценкой риска 0-100.",
-      "e8s_p": "Отмечает BUY и SELL сетапы от подтверждённых зон. Рисует план сделки и отправляет алерты. Статистика в панели считается только по истории.",
-      "n1": "Главная",
-      
-      
-      
-      
-      
-      "nt": "Важно",
-      "nb": "Скрипты предоставлены для личного использования и исследований. Это не финансовая рекомендация, и они не гарантируют прибыль. Статистика и результаты на графике считаются на истории и не гарантируют будущего результата. Рынок может измениться. У TradingView могут быть претензии к нагрузке некоторых скриптов на движок графика.",
-      "s0n": "Список",
-      "s0h": "Что внутри",
-      "s0p": "Платформа: TradingView. Язык: Pine Script v6. Скриншоты сделаны на реальных графиках ETHUSDT и XAUUSD.",
-      "s1n": "Репозиторий",
-      "s1h": "Исходный код",
-      "rp": "Репозиторий опубликован на GitHub. В нём лежат файлы скриптов, страницы с описанием, README на двух языках и лицензия MPL 2.0.",
-      "fsup": "На кофе",
-      
-      
-      "n5": "Crypto Terminal",
-      "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
-      "n6": "Polymarket Setup Dashboard",
-      "d6": "Дашборд сигналов по раундам Polymarket. Есть демо",
-      "n7": "Polymarket Autopilot Strategies Bot",
-      "d7": "Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке",
-      "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
-      "n_proj": "Проекты",
-      
-      
-      "n_all": "Все проекты",
-      "d_all": "Полный список лаборатории",
-      "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
-      "zoom": "Увеличить",
-      "soon": "Скриншот скоро",
-      "close": "Закрыть",
-      "c_free": "Бесплатный тариф",
-      "c_part": "Бесплатный тариф, footprint платный",
-      "c_paid": "Платный тариф",
-      "st1": "Скриптов",
-      "st2": "Версия Pine",
-      "st3": "Лицензия",
-      "st4": "Языки"
-}
-  };
-  var nodes=document.querySelectorAll("[data-t]");
-  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
-  function set(l){
-    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
-    document.documentElement.lang=l;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-    try{localStorage.setItem("el-lang",l)}catch(e){}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
-  /* English first, always. Switch only if the visitor chose Russian before. */
-  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
-  if(saved==="ru")set("ru");
-})();
-
 /* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -492,6 +429,28 @@
   addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
-<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
 </body>
 </html>
