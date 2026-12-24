@@ -6,9 +6,18 @@
 <title>Episode Lab: open software tools for AI chats, IPTV and market charts</title>
 <meta name="description" content="Episode Lab: software developers who share their ideas. Open tools: Multi-LLM Chat Hub for Chrome, Episode IPTV Player for Android TV and Mac, TradingView indicators and a Polymarket dashboard demo.">
 <link rel="canonical" href="https://episode-lab.github.io/">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Episode Lab: open software tools for AI chats, IPTV and market charts">
 <meta property="og:description" content="Episode Lab: software developers who share their ideas. Open tools: Multi-LLM Chat Hub for Chrome, Episode IPTV Player for Android TV and Mac, TradingView indicators and a Polymarket dashboard demo.">
 <meta property="og:url" content="https://episode-lab.github.io/">
@@ -19,6 +28,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* First visit: open the page in the visitor's language. A stored choice wins. A page opened from the language menu stays as it is. */
+(function(){
+  var langs=["ru","uk","de","fr","tr","es"],page="";
+  function go(l){location.replace(l+"/"+page+location.search+location.hash)}
+  var home=location.origin+"/",from=document.referrer.indexOf(home)===0?document.referrer.slice(home.length).split("/"):[];
+  if(from.length>1&&langs.indexOf(from[0])>=0)return;
+  var saved=null;
+  try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="en")return;
+  if(langs.indexOf(saved)>=0)return go(saved);
+  var prefs=navigator.languages||[navigator.language||""];
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]).toLowerCase().split("-")[0];
+    if(code==="en")return;
+    if(langs.indexOf(code)>=0)return go(code);
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
@@ -36,10 +64,16 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
   .brand b{color:var(--accent)}
-  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
-  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
   .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
@@ -157,10 +191,18 @@
       </details>
       <a class="sup" href="support.html"><span data-t="fsup">Buy a coffee</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">EN</button>
-      <button type="button" data-l="ru" aria-pressed="false">RU</button>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="./" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="uk/" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="es/" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -337,73 +379,6 @@
 </footer>
 
 <script>
-(function(){
-  var T={
-    en:{},
-    ru:{
-      "hubp": "Бесплатное расширение для Chrome, чтобы сравнивать ответы нескольких ИИ-чатов (LLM). Вы пишете один вопрос в ведущем чате. Multi-LLM Chat Hub отправляет его в другие выбранные чаты (ChatGPT, Claude, Gemini, Qwen, DeepSeek, Muse или ваш) и собирает ответы. Ведущий чат пишет один итог. Режим судьи, роли и длина ответа включаются по желанию. В Chrome расширение показано как Episode Hub. Это эксперимент: используйте на свой риск.",
-      "ip_status": "Выпущено · v1.2",
-      "ip_p": "Бесплатный IPTV-плеер для ваших списков M3U и M3U8, с телепрограммой и архивом передач: Episode IPTV для приставок Android TV, Episode IPTV cam с окном для IP-камер и регистраторов и Episode IPTV for Mac. Рассчитан на пульт ТВ, касанием тоже работает. В приложениях нет каналов и плейлистов. Android 7.0 или новее (32- и 64-битный ARM); macOS 13 или новее на Intel и Apple Silicon. Проверка обновлений — в приложении. Это эксперимент: используйте на свой риск.",
-      "ip_v1": "Приставки Android TV, телефоны и планшеты Android, Mac (Intel и Apple Silicon)",
-      "ip_v2": "Телепрограмма, архив передач, избранное, окно камеры (сборка cam), проверка обновлений",
-      "ip_v3": "Английский, русский, украинский (Android); английский, русский (Mac)",
-      "ip_v4": "Релизы GitHub: APK и DMG",
-      "tv_status": "Выпущено · v1.0",
-      "tv_p": "Бесплатный набор индикаторов Pine Script v6 для TradingView, сделанный для крипто-графиков. Восемь скриптов охватывают скользящие средние и сглаживание, импульс, статистику волатильности и объёма, поддержку и сопротивление, зоны спроса и предложения, поток ордеров, ликвидность, давление по таймфреймам, макро-режим и планы сделки. Не является финансовой рекомендацией.",
-      "tv_v1": "TradingView, Pine Script v6",
-      "tv_v2": "Наложения, панели и оповещения на вашем графике",
-      "tv_v3": "Английский, русский (документация)",
-      "tv_v4": "Репозиторий GitHub: скопируйте скрипт в Pine Editor",
-      "n2": "TradingView Edge Pack",
-      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
-      "n3": "Multi-LLM Chat Hub",
-      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "Episode IPTV Player",
-      "d4": "IPTV-плеер для приставки Android TV и Mac",
-      fsup:"На кофе", ct_status:"v1.1 · закрыт · есть демо", ct_p:"Закрытый SaaS-инструмент для крипто-трейдеров. Он работает в Telegram как мини-приложение. Вы вводите тикер и горизонт. Терминал выдаёт готовый торговый сценарий, график и анализ. Его можно внедрить в любое сообщество как ежедневный бот или бот по расписанию. Демо в браузере показывает терминал и его результат на случайных данных; серверная часть с логикой стратегий не подключена. Мы готовы обсуждать сотрудничество. Это не финансовая рекомендация.", ct_v1:"Мини-приложение Telegram, сервер на Python", ct_v2:"Зона входа, цели, стоп, график, анализ", ct_k4:"Доступ", ct_v4:"Закрытый код, демо и контакт", n5:"Crypto Terminal", d5:"Закрытый SaaS-терминал для крипто-трейдеров. Есть демо", n6:"Polymarket Setup Dashboard", d6:"Дашборд сигналов по раундам Polymarket. Есть демо", pb_status:"Пре-релиз v1.0.1-beta.3 · по умолчанию режим Paper", pb_p:"Telegram-бот с торговым движком для раундов Polymarket BTC Up or Down, много пользователей. Администратор одобряет доступ. Каждый пользователь загружает свои ключи, выбирает стратегии и задаёт риск. По умолчанию режим Paper. Режим Live — выбор и риск пользователя. Код стратегий закрыт. На этом этапе ничего не продаётся.", pb_v1:"Telegram-бот, движок на Go", pb_v2:"Сделки в режиме Paper или Live, оповещения, экран состояния, настройки риска", pb_v3:"Раунды по 5 и 15 минут", pb_v4:"Описание, результаты бэктестов и контакты", n7:"Polymarket Autopilot Strategies Bot", d7:"Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке", pd_status:"v2.0 · исследовательский проект · есть демо", pd_p:"Версия 2.0. Экран аналитики для пятиминутных раундов Polymarket BTC Up or Down: свечи, зоны поддержки и сопротивления, стакан Polymarket, стаканы фьючерсов Bybit, Binance и OKX и журнал сигналов. Исследовательский проект: только показывает данные, не выставляет ордера, ничего не продаётся. Страница и замороженное демо открыты. Серверная часть и логика сигналов закрыты.", pd_v1:"Веб-страница, серверная часть на Go", pd_v2:"Свечи, зоны поддержки и сопротивления, стаканы Polymarket и бирж, журнал сигналов", pd_k3:"Режимы", pd_v3:"Пятиминутные раунды", pd_k4:"Доступ", pd_v4:"Замороженное демо и контакты", disc:"Episode Lab публикует эти проекты как есть и без гарантий, для ознакомления и личного некоммерческого использования. Вы используете их на свой риск и сами отвечаете за то, как их используете.", n_proj:"Проекты",n_all:"Все проекты",d_all:"Полный список лаборатории",
-      n1:"Главная", 
-      tag:"Episode Lab / разработчики программ",
-      h1:"Мы пишем софт. Бесплатный и платный.",
-      lead:"Мы разработчики программ, и это наш сайт, где мы делимся идеями. Мы делаем удобные вещи и следим за новыми технологиями: хаб для ИИ-чатов, IPTV-плееры для приставок и Mac, графики рыночных данных. Код открытых проектов лежит на GitHub: читайте, собирайте, улучшайте.",
-      s0n:"О нас", s0h:"Что мы делаем",
-      s0p:"Episode Lab делает программные инструменты и публикует открытые из них с полным исходным кодом. Для части открытых проектов мы приглашаем разработчиков присоединиться.",
-      a1:"ИИ-инструменты.", a1p:"Расширение Chrome: задаёт один вопрос нескольким ИИ-чатам и сравнивает ответы.",
-      a2:"Медиаплееры.", a2p:"IPTV-плееры для приставок Android TV и Mac, для ваших списков каналов.",
-      a3:"Рыночные данные.", a3p:"Индикаторы TradingView и демо дашборда для раундов Polymarket.",
-      a4:"Открытый код.", a4p:"У открытых проектов есть полный исходный код и инструкция по установке.",
-      s1n:"Реестр", s1h:"Что в лаборатории",
-      s1p:"Запись появляется здесь, только когда приложение работает. Статус указан как есть.",
-      status:"Выпущено · v1.0.1",
-      
-      k1:"Платформа", v1:"Chrome на компьютере",
-      k2:"Результат", v2:"Итог в ведущем чате, каждый ответ — в панели",
-      k3:"Языки", v3:"Английский, русский",
-      k4:"Загрузка", v4:"Релиз на GitHub, установка вручную",
-      s2n:"Правила", s2h:"Как мы работаем",
-      r1:"Бесплатное и платное.", r1p:"Бесплатные проекты открыты. Лицензия указана в каждом репозитории: MIT или MPL-2.0. Платные проекты закрыты. Мы публикуем обзор и демо.",
-      r2:"Два языка.", r2p:"Описания и интерфейсы на английском и русском. Английский основной.",
-      r3:"Честные ограничения.", r3p:"У каждого проекта есть отказ от ответственности. Проекты работают как есть, на ваш риск. Аналитика не является финансовой рекомендацией. Демо со случайными данными подписано.",
-      r4:"Ваши данные остаются вашими.", r4p:"Бесплатные приложения не собирают ваши данные. Плееры не содержат каналов. Расширению не нужны сервер и ключи. Мы указываем, куда уходит текст.",
-      r5:"Совместная разработка.", r5p:"Для части проектов мы приглашаем специалистов. Пишите на epiai.lab@gmail.com.",
-      s3n:"Контакты", s3h:"Следите за работой",
-      s3p:"Исходный код и выпуски лежат на GitHub.", mail:"Почта:",
-      foot:"Названия ИИ-сервисов принадлежат их владельцам."
-    }
-  };
-  var nodes=document.querySelectorAll("[data-t]");
-  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
-  function set(l){
-    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
-    document.documentElement.lang=l;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-    try{localStorage.setItem("el-lang",l)}catch(e){}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
-  /* English first, always. Switch only if the visitor chose Russian before. */
-  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
-  if(saved==="ru")set("ru");
-})();
-
 /* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -436,7 +411,30 @@
   addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
-<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
+<script>
 /* Orb: a dotted solar system behind the hero. Drag to rotate it. Still image when the visitor asks for less motion. */
 (function(){
   var c=document.getElementById("orb");if(!c)return;

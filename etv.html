@@ -6,9 +6,18 @@
 <title>Episode IPTV Player: IPTV player for Android TV and Mac</title>
 <meta name="description" content="Free open-source IPTV player for Android TV box and Mac. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. No channels included.">
 <link rel="canonical" href="https://episode-lab.github.io/etv.html">
+<link rel="alternate" hreflang="en" href="https://episode-lab.github.io/etv.html">
+<link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/etv.html">
+<link rel="alternate" hreflang="uk" href="https://episode-lab.github.io/uk/etv.html">
+<link rel="alternate" hreflang="de" href="https://episode-lab.github.io/de/etv.html">
+<link rel="alternate" hreflang="fr" href="https://episode-lab.github.io/fr/etv.html">
+<link rel="alternate" hreflang="tr" href="https://episode-lab.github.io/tr/etv.html">
+<link rel="alternate" hreflang="es" href="https://episode-lab.github.io/es/etv.html">
+<link rel="alternate" hreflang="x-default" href="https://episode-lab.github.io/etv.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Episode IPTV Player: IPTV player for Android TV and Mac">
 <meta property="og:description" content="Free open-source IPTV player for Android TV box and Mac. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. No channels included.">
 <meta property="og:url" content="https://episode-lab.github.io/etv.html">
@@ -22,6 +31,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* First visit: open the page in the visitor's language. A stored choice wins. A page opened from the language menu stays as it is. */
+(function(){
+  var langs=["ru","uk","de","fr","tr","es"],page="etv.html";
+  function go(l){location.replace(l+"/"+page+location.search+location.hash)}
+  var home=location.origin+"/",from=document.referrer.indexOf(home)===0?document.referrer.slice(home.length).split("/"):[];
+  if(from.length>1&&langs.indexOf(from[0])>=0)return;
+  var saved=null;
+  try{saved=localStorage.getItem("el-lang")}catch(e){}
+  if(saved==="en")return;
+  if(langs.indexOf(saved)>=0)return go(saved);
+  var prefs=navigator.languages||[navigator.language||""];
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]).toLowerCase().split("-")[0];
+    if(code==="en")return;
+    if(langs.indexOf(code)>=0)return go(code);
+  }
+})();
+</script>
 <style>
   :root{
     --bg:#0f0e0c; --panel:#171613; --line:#2c2a25; --text:#ece8df; --dim:#9b968a;
@@ -39,10 +67,16 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-decoration:none}
   .brand b{color:var(--accent)}
-  .lang{font-family:var(--mono);font-size:12px;display:flex;gap:2px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:4px 10px;cursor:pointer;font:inherit}
-  .lang button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
-  .lang button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lang{position:relative;font-family:var(--mono);font-size:12px}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--text);padding:4px 10px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary::after{content:"\25BE";color:var(--dim)}
+  .lang[open] summary,.lang summary:hover{border-color:var(--accent)}
+  .lang ul{list-style:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:70;min-width:168px;background:var(--bg);border:1px solid var(--line);padding:4px}
+  .lang li a{display:block;padding:8px 12px;text-decoration:none;color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.3}
+  .lang li a:hover{background:rgba(255,122,26,.10)}
+  .lang li a[aria-current="page"]{color:var(--accent)}
+  .lang summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .nav{display:flex;gap:20px;font-family:var(--mono);font-size:13px;margin-left:auto;margin-right:24px}
   .nav a{text-decoration:none;color:var(--dim);border-bottom:1px solid transparent;padding:4px 0}
   .nav a:hover,.nav a[aria-current="page"]{color:var(--text);border-color:var(--accent)}
@@ -262,10 +296,18 @@
       </details>
       <a class="sup" href="support.html"><span data-t="fsup">Buy a coffee</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-l="en" aria-pressed="true">EN</button>
-      <button type="button" data-l="ru" aria-pressed="false">RU</button>
-    </div>
+    <details class="lang">
+      <summary aria-label="Language: English">EN</summary>
+      <ul>
+        <li><a href="etv.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ru/etv.html" hreflang="ru" lang="ru">Русский</a></li>
+        <li><a href="uk/etv.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="de/etv.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="fr/etv.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="tr/etv.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="es/etv.html" hreflang="es" lang="es">Español</a></li>
+      </ul>
+    </details>
   </div>
 </header>
 
@@ -400,15 +442,11 @@
   </section>
 </main>
 
-
-
-
 <footer>
   <div class="wrap">
     <nav class="links" aria-label="Links">
       <a href="https://github.com/Episode-lab" rel="noopener">GitHub</a>
       <a href="support.html" data-t="fsup">Buy a coffee</a>
-      <!-- Add later when the address exists: YouTube, Telegram -->
     </nav>
     <p class="disc" data-t="disc">Episode Lab projects are experiments. They are published for information and for personal, non-commercial use, as is and without warranty. You use them at your own risk and you are responsible for how you use them.</p>
     <span>&copy; 2026 Episode Lab</span>
@@ -417,143 +455,6 @@
 </footer>
 
 <script>
-(function(){
-  var T={
-    en:{},
-    ru:{
-      "tag": "Episode Lab / Episode IPTV Player",
-      "h1": "Episode IPTV Player: IPTV-плеер для приставки Android TV и Mac.",
-      "lead": "Бесплатный IPTV-плеер для списков M3U и M3U8, которые вы добавляете сами, с телепрограммой и архивом передач. Три приложения: Episode IPTV для приставок Android TV, Episode IPTV cam с окном для IP-камер и регистраторов и Episode IPTV for Mac. В приложениях нет каналов.",
-      "st4": "Приложения",
-      "b_h": "Три приложения",
-      "b3h": "Episode IPTV for Mac",
-      "b3": "Плеер для macOS 13 или новее на Intel и Apple Silicon. Он играет списки M3U, показывает телепрограмму XMLTV и управляется с клавиатуры. Это более простой плеер: в нём нет архива передач.",
-      "dv_n": "Устройства",
-      "dv_h": "Какие устройства подходят",
-      "dv1h": "Android TV и приставки",
-      "dv1": "Episode IPTV и Episode IPTV cam работают на Android 7.0 или новее. Они рассчитаны на пульт или аэромышь. Проверено на приставках с чипами Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9).",
-      "dv2h": "Телефоны и планшеты Android",
-      "dv2": "Оба Android-приложения ставятся на Android 7.0 или новее с 32- или 64-битным процессором ARM. Экраны сделаны под телевизор, касанием ими тоже можно пользоваться. Приложение работает в альбомной ориентации.",
-      "dv3h": "Mac, Intel и Apple Silicon",
-      "dv3": "Episode IPTV for Mac работает на macOS 13 Ventura или новее. Это универсальная сборка для старых Mac с Intel, на которых работает macOS 13, и для новых Mac с Apple Silicon. macOS 12 и старее не поддерживаются.",
-      "n2": "TradingView Edge Pack",
-      "d2": "Набор индикаторов Pine Script v6: скользящие средние, поддержка и сопротивление, поток ордеров",
-      "n3": "Multi-LLM Chat Hub",
-      "d3": "Расширение Chrome: спросить ChatGPT, Claude, Gemini и другие чаты сразу",
-      "n4": "Episode IPTV Player",
-      "d4": "IPTV-плеер для приставки Android TV и Mac",
-      "n1": "Главная",
-      
-      
-      
-      "n_proj": "Проекты",
-      
-      
-      
-      "n5": "Crypto Terminal",
-      "d5": "Закрытый SaaS-терминал для крипто-трейдеров. Есть демо",
-      "n6": "Polymarket Setup Dashboard",
-      "d6": "Дашборд сигналов по раундам Polymarket. Есть демо",
-      "n7": "Polymarket Autopilot Strategies Bot",
-      "d7": "Telegram-бот для раундов Polymarket, много пользователей, по умолчанию режим Paper. В разработке",
-      "n_all": "Все проекты",
-      "d_all": "Полный список лаборатории",
-      "fsup": "На кофе",
-      "disc": "Проекты Episode Lab — это эксперименты. Они опубликованы для ознакомления и личного некоммерческого использования, как есть и без гарантий. Вы используете их на свой риск и сами отвечаете за то, как их используете.",
-      "foot": "Названия ИИ-сервисов принадлежат их владельцам.",
-      "s6a": "Открыть страницу доната",
-      "s6h": "Угостить разработчика кофе",
-      "s6n": "Донат",
-      
-      
-      
-      "st1": "Плейлисты",
-      "st2": "Лицензия 2.0",
-      "st3": "Языка",
-      
-      "nt": "Важно",
-      "nb": "Это эксперимент, показанный для ознакомления и личного использования. В приложениях нет ни каналов, ни плейлистов. Вы добавляете свои и сами отвечаете за то, что смотрите. Используйте контент, который вам разрешено смотреть.",
-      "s1n": "Возможности",
-      "s1h": "Что умеет",
-      "f1h": "Три способа добавить плейлист",
-      "f1": "Из файла на флешке или в памяти (также через системный выбор файла), по ссылке (короткие ссылки тоже работают) или с телефона по QR-коду. Несколько плейлистов; плейлист по ссылке обновляется раз в сутки.",
-      "f2h": "Каналы, избранное, недавние",
-      "f2": "Группы каналов, поиск, избранное (удержание OK) и список недавних каналов.",
-      "f3h": "Телепрограмма и архив",
-      "f3": "Телепрограмма XMLTV из плейлиста или по своей ссылке, поиск по программе и просмотр прошедших передач, если их отдаёт провайдер (типы архива default, append, shift, flussonic, xc). Только Android: в плеере для Mac архива нет.",
-      "f4h": "Плеер",
-      "f4": "Выбор звуковой дорожки, субтитров, разрешения и формата картинки. Два движка: Media3 и VLC. Таймер остановки спрашивает «Вы ещё смотрите?».",
-      "f5h": "Под пульт",
-      "f5": "Работает с обычным пультом и с аэромышью. Вверх и вниз в плеере переключают каналы.",
-      "f6h": "Звук на слабых приставках",
-      "f6": "Обычный режим сводит звук 5.1 и 7.1 в стерео. Это убирает треск на некоторых приставках.",
-      "f8h": "Пауза и разрешение",
-      "f8": "Пауза и продолжение. Если поток даёт несколько разрешений, режим «Авто» выбирает подходящее скорости интернета и само снижает его при слабой связи.",
-      "f9h": "Выравнивание громкости",
-      "f9": "Необязательная настройка в приложении для Android. Громкость одинакова на всех каналах.",
-      "f10h": "Нет плейлиста?",
-      "f10": "Кнопка в приложении открывает партнёрскую ссылку Episode Lab. Плейлист выдаёт провайдер после регистрации, есть тестовый период.",
-      "f11h": "Обновления",
-      "f11": "Приложение проверяет новую версию на GitHub при запуске, не чаще раза в сутки (включено по умолчанию, можно выключить), и кнопкой в «Настройки → Обновления». Окно предлагает «Скачать обновление» или «Напомнить позже». Менеджер загрузок Android сохраняет файл в «Загрузки», приложение проверяет размер, SHA-256 и ключ подписи. Приложение скачивает файл, устанавливаете его вы: нажмите на файл. Само приложение ничего не устанавливает. Плейлисты, избранное и настройки сохраняются.",
-      "f7h": "Внешний вид",
-      "f7": "Четыре главных экрана (меню с превью, сетка, плитки, сразу видео) и пять цветов оформления. Русский, украинский и английский.",
-      "g_n": "Экраны",
-      "g_h": "Как это выглядит",
-      "g1": "Панель под картинкой при просмотре канала.",
-      "g2": "Главное меню.",
-      "g3": "Настройки плитками.",
-      "b_n": "Сборки",
-      
-      "b1h": "Episode IPTV",
-      "b1": "Плеер для Android с плейлистами, архивом, телепрограммой и всеми настройками. Файл: Episode-IPTV.apk.",
-      "b2h": "Episode IPTV cam",
-      "b2": "Тот же плеер и окно камеры. Регистраторы Hikvision и Dahua (основной и дополнительный поток) или свои ссылки rtsp:// показываются в маленьком окне поверх канала; камеру и канал можно поменять местами. RTSP по TCP, без звука. Один логин и пароль, которые вы вводите сами; они хранятся на приставке без шифрования. Файл: Episode-IPTV-cam.apk.",
-      "c_n": "Настройки",
-      "c_h": "Разделы настроек",
-      "c1h": "Внешний вид",
-      "c1": "Язык, главный экран, цвет оформления.",
-      "c2h": "Плеер",
-      "c2": "Движок, буфер, перемотка.",
-      "c3h": "Картинка и звук",
-      "c3": "Режим ТВ, декодер, формат. Язык звуковой дорожки и выход звука.",
-      "c4h": "Плейлисты и программа",
-      "c4": "Списки каналов, источники телепрограммы, фильтр 18+.",
-      "c5h": "Таймер и запуск",
-      "c5": "Остановка при бездействии, запуск при включении.",
-      "c7h": "Обновления",
-      "c7": "Установленная версия, проверка обновлений, проверка при запуске.",
-      "c6h": "Камеры (Episode IPTV cam)",
-      "c6": "Тип устройства, адрес регистратора и номера камер или свои ссылки, логин и пароль, размер и место окна, проверка и ввод с компьютера или телефона в вашей локальной сети.",
-      "i_n": "Старт",
-      "i_h": "Требования и установка",
-      "lk1": "Скачать Episode IPTV Player 1.2 (Releases)",
-      "lk2": "Исходный код на GitHub (MPL 2.0)",
-      "i1": "Скачайте Episode-IPTV.apk (или Episode-IPTV-cam.apk) на странице Releases проекта на GitHub.",
-      "i2": "Скопируйте файл на флешку или скачайте его на устройстве. Разрешите установку из неизвестных источников для файлового менеджера или браузера. Google Play Защита может показать предупреждение для приложений не из магазина: если оно появилось для вашего файла с этой страницы релиза, выберите «Подробнее», затем «Всё равно установить». Не выключайте Play Защиту.",
-      "i3": "Откройте APK файловым менеджером и нажмите «Установить». Откройте Episode IPTV и выберите «Добавить плейлист».",
-      "i4": "Добавьте плейлист из файла, по ссылке или с телефона (отсканируйте QR-код). Выберите канал и нажмите OK, ещё раз OK — на весь экран.",
-      "rq": "Android 7.0 или новее (целевая версия Android 15). В одном APK есть 32- и 64-битные ARM-библиотеки (armeabi-v7a и arm64-v8a); на устройства x86 он не ставится. Проверено на приставках с Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) и Allwinner H6 (Android 9).",
-      "dl": "APK подписан отладочным ключом, тем же, что v1.0 и v1.1: он сделан для вашего устройства, а не для магазина приложений. Для обновления откройте «Настройки → Обновления» в приложении или установите новый APK той же сборки поверх старого; данные сохраняются. Episode IPTV и Episode IPTV cam — отдельные приложения с отдельными данными.",
-      "s4n": "Приватность",
-      "s4h": "Ваши данные остаются у вас",
-      "pv": "У приложений нет собственного сервера, и они ничего не отправляют разработчику. Они соединяются с адресами плейлистов, программы и камер, которые вы ввели, и с api.github.com для проверки обновлений (при запуске включена по умолчанию, не чаще раза в сутки, выключается в настройках). Проверка не передаёт идентификаторов, только заголовок User-Agent с номером версии. Плейлисты и настройки остаются на вашем устройстве.",
-      "s6p": "Episode IPTV Player бесплатен и открыт. Если он экономит вам время, можно угостить разработчика кофе. Это необязательно."
-    }
-  };
-  var nodes=document.querySelectorAll("[data-t]");
-  nodes.forEach(function(n){T.en[n.dataset.t]=n.textContent});
-  function set(l){
-    nodes.forEach(function(n){var v=T[l][n.dataset.t];if(v!==undefined)n.textContent=v});
-    document.documentElement.lang=l;
-    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
-    try{localStorage.setItem("el-lang",l)}catch(e){}
-  }
-  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.l)})});
-  /* English first, always. Switch only if the visitor chose Russian before. */
-  var saved=null;try{saved=localStorage.getItem("el-lang")}catch(e){}
-  if(saved==="ru")set("ru");
-})();
-
 /* Click burst: small glyphs fly from the pointer and fade out. Off when the visitor asks for less motion. */
 (function(){
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -586,28 +487,77 @@
   addEventListener("pointerdown",function(e){burst(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
-<script>(function(){var d=document.querySelector("details.proj");if(!d)return;document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})})();</script>
-
+<script>
+/* Header menus: close on a click outside and on Escape. A language link stores the choice. */
+(function(){
+  var menus=document.querySelectorAll("details.proj,details.lang");
+  document.addEventListener("click",function(e){
+    menus.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    menus.forEach(function(d){
+      if(!d.open)return;
+      d.open=false;
+      if(d.contains(document.activeElement))d.querySelector("summary").focus();
+    });
+  });
+  function remember(e){
+    var a=e.target.closest(".lang a[hreflang]");
+    if(a)try{localStorage.setItem("el-lang",a.getAttribute("hreflang"))}catch(_){}
+  }
+  document.addEventListener("click",remember);
+  document.addEventListener("auxclick",remember);
+})();
+</script>
+<script type="application/json" id="pl-text">
+{
+ "ch": "Demo channel ",
+ "live": "LIVE",
+ "note": "Try the buttons. This is a demo picture, not a real channel and not a real recording.",
+ "lb": {
+  "list": "List",
+  "live": "Live",
+  "archive": "Archive",
+  "guide": "TV guide",
+  "prev": "Prev",
+  "back": "−30 s",
+  "fwd": "+30 s",
+  "next": "Next",
+  "fav": "Favourite",
+  "cam": "Camera",
+  "set": "Settings",
+  "stop": "Stop"
+ },
+ "m": {
+  "list": "Channel list: opens your playlist.",
+  "live": "Live: back to the live edge.",
+  "archive": "Archive: watch a past programme from the catch-up archive.",
+  "guide": "TV guide: the programme schedule of the channel.",
+  "set": "Settings: picture, sound, look and playlists.",
+  "pause": "Paused",
+  "play": "Playing",
+  "stopped": "Stopped. Press play to start again.",
+  "favon": "Added to favourites",
+  "favoff": "Removed from favourites",
+  "camon": "Camera window on (Episode IPTV cam): a recorder or an IP camera over the channel.",
+  "camoff": "Camera window off",
+  "prev": "Previous channel",
+  "next": "Next channel",
+  "back": "Back 30 seconds",
+  "fwd": "Forward 30 seconds"
+ }
+}
+</script>
 <script>
 (function(){
-  var D={
-    en:{ch:"Demo channel ",live:"LIVE",note:"Try the buttons. This is a demo picture, not a real channel and not a real recording.",
-      lb:{list:"List",live:"Live",archive:"Archive",guide:"TV guide",prev:"Prev",back:"\u221230 s",fwd:"+30 s",next:"Next",fav:"Favourite",cam:"Camera",set:"Settings",stop:"Stop"},
-      m:{list:"Channel list: opens your playlist.",live:"Live: back to the live edge.",archive:"Archive: watch a past programme from the catch-up archive.",guide:"TV guide: the programme schedule of the channel.",set:"Settings: picture, sound, look and playlists.",
-         pause:"Paused",play:"Playing",stopped:"Stopped. Press play to start again.",favon:"Added to favourites",favoff:"Removed from favourites",camon:"Camera window on (Episode IPTV cam): a recorder or an IP camera over the channel.",camoff:"Camera window off",prev:"Previous channel",next:"Next channel",back:"Back 30 seconds",fwd:"Forward 30 seconds"}},
-    ru:{ch:"Демо-канал ",live:"ЭФИР",note:"Нажимайте кнопки. Это демо-картинка, не настоящий канал и не настоящая запись.",
-      lb:{list:"Список",live:"Эфир",archive:"Архив",guide:"Телегид",prev:"Пред.",back:"\u221230 с",fwd:"+30 с",next:"След.",fav:"Избранное",cam:"Камера",set:"Настройки",stop:"Стоп"},
-      m:{list:"Список каналов: открывает ваш плейлист.",live:"Эфир: возврат к прямому эфиру.",archive:"Архив: просмотр прошедшей передачи из архива.",guide:"Телегид: расписание передач канала.",set:"Настройки: картинка, звук, вид и плейлисты.",
-         pause:"Пауза",play:"Воспроизведение",stopped:"Остановлено. Нажмите «пуск», чтобы начать снова.",favon:"Добавлено в избранное",favoff:"Убрано из избранного",camon:"Окно камеры включено (Episode IPTV cam): регистратор или IP-камера поверх канала.",camoff:"Окно камеры выключено",prev:"Предыдущий канал",next:"Следующий канал",back:"Назад на 30 секунд",fwd:"Вперёд на 30 секунд"}}
-  };
   var pl=document.getElementById("pl"); if(!pl) return;
+  var l=JSON.parse(document.getElementById("pl-text").textContent);
   var st={play:true,stopped:false,fav:{},cam:false,ch:1,shift:0}, tm;
   var PAUSE='<path class="f" d="M7 5h3.5v14H7zM13.5 5h3.5v14h-3.5z"/>', PLAY='<path class="f" d="M8 5v14l11-7z"/>';
-  function L(){return document.documentElement.lang==="ru"?D.ru:D.en}
   function toast(t){var e=document.getElementById("pltoast");e.textContent=t;e.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){e.classList.remove("on")},2600)}
   function mm(n){var a=Math.abs(n),m=Math.floor(a/60),s=a%60;return (n<0?"\u2212":"")+m+":"+(s<10?"0":"")+s}
   function draw(){
-    var l=L();
     document.getElementById("plch").textContent=l.ch+st.ch;
     var tag=document.getElementById("pltag");
     if(st.shift===0){tag.textContent=l.live;tag.className="tag"}else{tag.textContent=mm(st.shift);tag.className="tag shift"}
@@ -622,7 +572,7 @@
   }
   pl.addEventListener("click",function(ev){
     var b=ev.target.closest("button[data-act]");if(!b)return;
-    var a=b.getAttribute("data-act"),l=L();
+    var a=b.getAttribute("data-act");
     if(a==="play"){ if(st.stopped){st.stopped=false;st.play=true;draw();toast(l.m.play);return}
       st.play=!st.play;draw();toast(st.play?l.m.play:l.m.pause);return}
     if(st.stopped&&a!=="stop"){st.stopped=false;st.play=true}
@@ -635,7 +585,6 @@
     if(a==="cam"){st.cam=!st.cam;draw();toast(st.cam?l.m.camon:l.m.camoff);return}
     draw();toast(l.m[a]||"");
   });
-  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   draw();
 })();
 </script>
