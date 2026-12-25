@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode IPTV Player: IPTV player for Android TV and Mac</title>
-<meta name="description" content="Free open-source IPTV player for Android TV box and Mac. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. No channels included.">
+<title>Episode IPTV Player: IPTV player for Android TV, Mac, Windows and Linux</title>
+<meta name="description" content="Free open-source IPTV player for Android TV box, Mac, Windows and Linux. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. Seven interface languages. No channels included.">
 <link rel="canonical" href="https://episode-lab.github.io/etv.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/etv.html">
 <link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/etv.html">
@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Episode IPTV Player: IPTV player for Android TV and Mac">
-<meta property="og:description" content="Free open-source IPTV player for Android TV box and Mac. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. No channels included.">
+<meta property="og:title" content="Episode IPTV Player: IPTV player for Android TV, Mac, Windows and Linux">
+<meta property="og:description" content="Free open-source IPTV player for Android TV box, Mac, Windows and Linux. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. Seven interface languages. No channels included.">
 <meta property="og:url" content="https://episode-lab.github.io/etv.html">
 <meta property="og:image" content="https://episode-lab.github.io/img/episode-iptv-icon.png">
 <meta property="og:image:width" content="512">
@@ -178,6 +178,8 @@
   .list li b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
   .steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:78ch}
   .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;color:var(--dim)}
+  .list+.repo,.steps+.repo{margin-top:14px}
+  h3.ih{font-size:18px;line-height:1.3;margin:28px 0 4px}
   .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent)}
   table.perm{border-collapse:collapse;width:100%;max-width:78ch;margin-top:12px;font-size:14px}
   table.perm th,table.perm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
@@ -189,8 +191,7 @@
   .shots img{width:100%;height:auto;display:block}
   .shots figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
   .shots figure:first-child{grid-column:1/-1}
-  .shots figure:nth-child(3){grid-column:span 2}
-  .shots{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}
   .shots figure img{max-height:520px;object-fit:contain;object-position:left top}
   details.faq{border:1px solid var(--line);padding:12px 16px;margin-top:8px;max-width:78ch}
   details.faq summary{cursor:pointer;color:var(--text);font-weight:600}
@@ -250,16 +251,14 @@
  "@type": "SoftwareApplication",
  "name": "Episode IPTV Player",
  "alternateName": [
-  "Episode IPTV",
-  "Episode IPTV cam",
-  "Episode IPTV for Mac"
+  "Episode IPTV"
  ],
- "softwareVersion": "1.2",
+ "softwareVersion": "1.3",
  "image": "https://episode-lab.github.io/img/episode-iptv-icon.png",
  "applicationCategory": "MultimediaApplication",
- "operatingSystem": "Android 7.0 or newer, macOS 13 or newer",
+ "operatingSystem": "Android 7.0 or newer, macOS 13 or newer, Windows 10 or 11 (x64), Linux x86-64 (Ubuntu, Debian)",
  "url": "https://episode-lab.github.io/etv.html",
- "description": "Free open-source IPTV player for Android TV box and Mac. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. No channels included.",
+ "description": "Free open-source IPTV player for Android TV box, Mac, Windows and Linux. M3U/M3U8 playlists, TV guide (XMLTV), catch-up archive, CCTV camera window. Seven interface languages. No channels included.",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -286,7 +285,7 @@
         <div class="panel">
           <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Pine Script v6 indicator suite: moving averages, support and resistance, order flow</small></a>
           <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Chrome extension: ask ChatGPT, Claude, Gemini and more at once</small></a>
-          <a href="etv.html" aria-current="page"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">IPTV player for Android TV box and Mac</small></a>
+          <a href="etv.html" aria-current="page"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">IPTV player for Android TV, Mac, Windows and Linux</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Closed SaaS terminal for crypto traders. Demo online</small></a>
           <a href="polymarket-dashboard.html"><span data-t="n6">Polymarket Setup Dashboard</span><small data-t="d6">Setup dashboard for Polymarket rounds. Demo online</small></a>
           <a href="polymarket-bot.html"><span data-t="n7">Polymarket Autopilot Strategies Bot</span><small data-t="d7">Telegram bot for Polymarket rounds, many users, paper mode by default. In development</small></a>
@@ -315,52 +314,78 @@
   <div class="wrap hero">
     <img class="appicon" src="img/episode-iptv-icon.png" width="96" height="96" alt="Episode IPTV icon">
     <div class="tag" data-t="tag">Episode Lab / Episode IPTV Player</div>
-    <h1><span data-t="h1">Episode IPTV Player: IPTV player for Android TV box and Mac.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">A free IPTV player for the M3U and M3U8 playlists you add yourself, with a TV guide and a catch-up archive. Three apps: Episode IPTV for Android TV boxes, Episode IPTV cam with a window for IP cameras and recorders, and Episode IPTV for Mac. The apps contain no channels.</p>
+    <h1><span data-t="h1">Episode IPTV Player: IPTV player for Android, Mac, Windows and Linux.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">A free IPTV player for the M3U and M3U8 playlists you add yourself, with a TV guide, a catch-up archive and a camera window. One app, Episode IPTV, for Android TV boxes, phones and tablets, for Mac, for Windows and for Linux. The interface has seven languages. The app contains no channels.</p>
     <div class="stats" aria-label="Facts">
       <div><b>M3U</b><span data-t="st1">Playlists</span></div>
       <div><b>MPL</b><span data-t="st2">Licence 2.0</span></div>
-      <div><b>3</b><span data-t="st3">Languages</span></div>
-      <div><b>3</b><span data-t="st4">Apps</span></div>
+      <div><b>7</b><span data-t="st3">Languages</span></div>
+      <div><b>4</b><span data-t="st4">Platforms</span></div>
     </div>
-    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. The apps have no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
+    <div class="notice"><b data-t="nt">Important</b><span data-t="nb">This is an experiment, shown for information and for personal use. The app has no channels and no playlists. You add your own and you are responsible for what you watch. Use content you have the right to watch.</span></div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="num">00 / <span data-t="dv_n">Devices</span></div>
+      <div class="num">00 / <span data-t="v13_n">New</span></div>
+      <h2 data-t="v13_h">What is new in 1.3</h2>
+      <p class="sub" data-t="v13_p">Episode IPTV 1.3 is now on Android, Mac, Windows and Linux.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Windows and Linux</b><span data-t="v1">New versions for Windows and Linux (Ubuntu), with mouse and keyboard control.</span></li>
+        <li><b data-t="v2h">7 interface languages</b><span data-t="v2">English, Russian, Ukrainian, German, French, Turkish, Spanish. The first launch is always in English; change the language in Settings.</span></li>
+        <li><b data-t="v3h">Preferred audio language</b><span data-t="v3">Original or one of the 7 languages. The player picks the audio track in that language if the stream has one.</span></li>
+        <li><b data-t="v4h">Camera window on all platforms</b><span data-t="v4">Watch an IP camera (Hikvision, Dahua or your own rtsp:// link) in a small window over a channel, or swap them. The camera can be turned off in Settings.</span></li>
+        <li><b data-t="v5h">One Android app</b><span data-t="v5">One app for TV boxes and phones, with the camera built in.</span></li>
+        <li><b data-t="v6h">Panels</b><span data-t="v6">Side panel size and panel transparency.</span></li>
+        <li><b data-t="v7h">Previous channel</b><span data-t="v7">Return to the previous channel.</span></li>
+        <li><b data-t="v8h">Picture format for each channel</b><span data-t="v8">The picture format is kept separately for each channel.</span></li>
+        <li><b data-t="v9h">Update check frequency</b><span data-t="v9">At start, Daily, Weekly or Off. The default is Daily.</span></li>
+        <li><b data-t="v10h">Fix (Android): flicker after the camera window</b><span data-t="v10">Fixed screen flicker after closing the camera window when the camera and the channel were swapped. The picture no longer jumps between corners, and the menu no longer shakes.</span></li>
+        <li><b data-t="v11h">Fix (Android): faster camera switching</b><span data-t="v11">The next camera no longer waits for the previous stream to close.</span></li>
+      </ul>
+      <p class="repo" data-t="v13_l">The app without camera is no longer updated. Install Episode IPTV 1.3 (Episode-IPTV-cam.apk) and add your playlist again.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">01 / <span data-t="dv_n">Devices</span></div>
       <h2 data-t="dv_h">Which device is supported</h2>
       <ul class="list">
-        <li><b data-t="dv1h">Android TV and TV boxes</b><span data-t="dv1">Episode IPTV and Episode IPTV cam run on Android 7.0 or newer. They are made for a remote or an air mouse. Tested on boxes with Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9) chips.</span></li>
-        <li><b data-t="dv2h">Android phones and tablets</b><span data-t="dv2">Both Android apps install on Android 7.0 or newer with a 32-bit or 64-bit ARM processor. The screens are laid out for a TV and also work with touch. The app runs in landscape.</span></li>
-        <li><b data-t="dv3h">Mac, Intel and Apple Silicon</b><span data-t="dv3">Episode IPTV for Mac runs on macOS 13 Ventura or newer. It is a universal build for older Intel Macs that run macOS 13 and for new Apple Silicon Macs. macOS 12 and older are not supported.</span></li>
+        <li><b data-t="dv1h">Android TV and TV boxes</b><span data-t="dv1">Episode IPTV runs on Android 7.0 or newer. It is made for a remote or an air mouse. Earlier versions were checked on boxes with Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9) chips.</span></li>
+        <li><b data-t="dv2h">Android phones and tablets</b><span data-t="dv2">The Android app installs on Android 7.0 or newer with a 32-bit or 64-bit ARM processor. The screens are laid out for a TV and also work with touch. The app runs in landscape.</span></li>
+        <li><b data-t="dv3h">Mac, Intel and Apple Silicon</b><span data-t="dv3">On Mac, Episode IPTV runs on macOS 13 Ventura or newer. It is a universal build for Intel Macs that run macOS 13 and for Apple Silicon Macs. macOS 12 and older are not supported.</span></li>
+        <li><b data-t="dv4h">Windows 10 and 11, x64</b><span data-t="dv4">On Windows, Episode IPTV runs on 64-bit Windows 10 and Windows 11. There is no build for Windows on ARM.</span></li>
+        <li><b data-t="dv5h">Linux x86-64: Ubuntu and Debian</b><span data-t="dv5">On Linux, Episode IPTV comes as a .deb package for x86-64. It needs the libvlc5, vlc-plugin-base and ffmpeg packages; apt installs them with the player. It was checked only on Ubuntu 26.04. There is no ARM64 build.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">What it does</span></div>
+      <div class="num">02 / <span data-t="s1n">What it does</span></div>
       <h2 data-t="s1h">Features</h2>
       <ul class="list">
-        <li><b data-t="f1h">Three ways to add a playlist</b><span data-t="f1">From a file on a USB stick or in storage (also through the system file picker), from a link (short links work too), or from a phone by scanning a QR code. Several playlists; a playlist from a link refreshes once a day.</span></li>
-        <li><b data-t="f2h">Channels, favourites, recent</b><span data-t="f2">Channel groups, search, favourites (hold OK) and a list of recent channels.</span></li>
-        <li><b data-t="f3h">TV guide and archive</b><span data-t="f3">XMLTV guide from the playlist or your own link, search in the guide, and playback of past programmes when your provider supplies them (catch-up types default, append, shift, flussonic, xc). Android only: the Mac player has no archive.</span></li>
-        <li><b data-t="f4h">Player</b><span data-t="f4">Choose the audio track, subtitles, resolution and picture format. Two engines: Media3 and VLC. A stop timer asks “Are you still watching?”.</span></li>
-        <li><b data-t="f5h">Made for a remote</b><span data-t="f5">Works with a normal remote and with an air mouse. Up and down switch channels in the player.</span></li>
-        <li><b data-t="f6h">Sound on weak boxes</b><span data-t="f6">The normal mode mixes 5.1 and 7.1 sound down to stereo, which removes crackling on some boxes.</span></li>
-        <li><b data-t="f8h">Pause and resolution</b><span data-t="f8">Pause and resume. If a stream offers several resolutions, the Auto mode picks the one that fits your connection and goes down by itself when the connection is weak.</span></li>
-        <li><b data-t="f9h">Volume leveling</b><span data-t="f9">An optional setting in the Android app. The loudness stays the same on all channels.</span></li>
-        <li><b data-t="f10h">Need a playlist?</b><span data-t="f10">A button in the app opens a partner link of Episode Lab. The provider gives you a playlist after sign-up, and there is a trial period.</span></li>
-        <li><b data-t="f11h">Updates</b><span data-t="f11">The app checks GitHub for a new version at start, at most once a day (on by default, can be turned off), and by the button in Settings → Updates. A window offers Download update or Remind later. The Android download manager saves the file to Downloads, and the app checks its size, SHA-256 and signing key. The app downloads the file; you tap it to install. The app does not install anything itself. Playlists, favourites and settings are kept.</span></li>
-        <li><b data-t="f7h">Looks</b><span data-t="f7">Four home screens (menu with preview, grid, tiles, video first) and five accent colours. Russian, Ukrainian and English.</span></li>
+        <li><b data-t="f1h">Ways to add a playlist</b><span data-t="f1">From a file on a USB stick or in storage (also through the system file picker) or from a link (short links work too), on all platforms; from a phone by scanning a QR code on Android only. Several playlists; a playlist from a link refreshes at app start when it is older than 24 hours.</span></li>
+        <li><b data-t="f2h">Channels, favourites, recent</b><span data-t="f2">Channel groups, search, favourites (hold OK) and a list of recent channels. You can return to the previous channel.</span></li>
+        <li><b data-t="f3h">TV guide and archive</b><span data-t="f3">XMLTV guide from the playlist or your own link, search in the guide, and playback of past programmes when your provider supplies them (catch-up types default, append, shift, flussonic, xc).</span></li>
+        <li><b data-t="f4h">Player</b><span data-t="f4">Choose the audio track and subtitles; on Android and Mac also the resolution (the “Resolution” item in the player menu). The picture format is kept for each channel. Engines: Media3 and VLC on Android, VLC on Mac, Windows and Linux. A stop timer (on by default, 180 minutes without activity) asks “Are you still watching?” 60 seconds before playback stops.</span></li>
+        <li><b data-t="f12h">Seven languages</b><span data-t="f12">Interface languages: English, Russian, Ukrainian, German, French, Turkish and Spanish, on all four platforms. The first start is always in English; change the language in Settings. Preferred audio language: the player picks the audio track in that language if the stream has one.</span></li>
+        <li><b data-t="f13h">Camera window</b><span data-t="f13">Hikvision and Dahua recorders (main stream and sub-stream) or one rtsp:// link of your own appear in a small window over the channel; you can swap the camera and the channel. RTSP over TCP, no sound. The small window uses the sub-stream; the main stream is used only in full screen when you turn that option on (off by default). On all four platforms; the “Security camera” switch is on by default, and you can turn it off in Settings. One login and password that you enter yourself; they are stored on the device, not encrypted.</span></li>
+        <li><b data-t="f5h">Remote, mouse and keyboard</b><span data-t="f5">On Android it works with a normal remote and with an air mouse; up and down switch channels in the player. On Mac, Windows and Linux use the mouse and the keyboard.</span></li>
+        <li><b data-t="f6h">Sound on weak boxes</b><span data-t="f6">On Android, the normal mode mixes 5.1 and 7.1 sound down to stereo, which removes crackling on some boxes.</span></li>
+        <li><b data-t="f8h">Pause and resolution</b><span data-t="f8">Pause and resume. On Android, if a stream offers several resolutions, the Auto mode picks the one that fits your connection and goes down by itself when the connection is weak.</span></li>
+        <li><b data-t="f9h">Volume leveling</b><span data-t="f9">An optional setting. The loudness stays close to the same level on all channels.</span></li>
+        <li><b data-t="f10h">Need a playlist?</b><span data-t="f10">A button in the Android app opens a partner link of Episode Lab. The provider gives you a playlist after sign-up, and there is a trial period.</span></li>
+        <li><b data-t="f11h">Updates</b><span data-t="f11">The app checks GitHub for a new version: At start, Daily, Weekly or Off (the default is Daily). You choose this in Settings → “Updates”, where a button also checks now. On Android, a window offers “Download update” or “Remind later”; the download manager saves the file to Downloads, and the app checks its size, SHA-256 and signing key. You tap the file to install it; the app does not install anything itself. Playlists, favourites and settings are kept. On Windows and Linux the window offers “Open release page” or “Remind later”, on Mac “Open Release Page” or “Later”; you download the new file yourself.</span></li>
+        <li><b data-t="f7h">Looks</b><span data-t="f7">Four home screens (menu with preview, grid, tiles, video first), five accent colours, side panel size and panel transparency.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Screens</span></div>
+      <div class="num">03 / <span data-t="g_n">Screens</span></div>
       <h2 data-t="g_h">What it looks like</h2>
       <div class="shots">
         <figure class="plfig">
@@ -374,67 +399,95 @@
           <figcaption data-t="g1">The bar under the picture while a channel plays.</figcaption>
           <div class="pl-note" id="plnote"></div>
         </figure>
-        <figure><img src="img/etv-menu.png" alt="Main menu" loading="lazy"><figcaption data-t="g2">The main menu.</figcaption></figure>
-        <figure><img src="img/etv-settings.png" alt="Settings" loading="lazy"><figcaption data-t="g3">Settings, in tiles.</figcaption></figure>
+        <figure><img src="img/etv13-android-player.jpg" alt="Episode IPTV on Android: a channel plays" width="1920" height="1080" loading="lazy"><figcaption data-t="g7">Android: a channel plays.</figcaption></figure>
+        <figure><img src="img/etv13-mac-player.jpg" alt="Episode IPTV on Mac: a channel plays" width="1920" height="1080" loading="lazy"><figcaption data-t="g2">Mac: a channel plays, the control bar is open.</figcaption></figure>
+        <figure><img src="img/etv13-mac-camera.png" alt="Episode IPTV on Mac: the camera window over a channel" width="1920" height="1080" loading="lazy"><figcaption data-t="g3">Mac: the camera window over a channel (test picture).</figcaption></figure>
+        <figure><img src="img/etv13-mac-settings.jpg" alt="Episode IPTV on Mac: Settings, Look" width="1920" height="1080" loading="lazy"><figcaption data-t="g4">Mac: Settings, Look: language, home screen, panel size and transparency.</figcaption></figure>
+        <figure><img src="img/etv13-linux-player.jpg" alt="Episode IPTV on Linux (Ubuntu): a channel plays" width="1280" height="720" loading="lazy"><figcaption data-t="g5">Linux (Ubuntu): a channel plays.</figcaption></figure>
+        <figure><img src="img/etv13-windows-player.jpg" alt="Episode IPTV on Windows 10: a channel plays" width="1696" height="954" loading="lazy"><figcaption data-t="g6">Windows 10: a channel plays.</figcaption></figure>
       </div>
+      <p class="pl-note" data-t="g_cr">Demo video in the screenshots: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="b_n">Builds</span></div>
-      <h2 data-t="b_h">Three apps</h2>
+      <div class="num">04 / <span data-t="b_n">Builds</span></div>
+      <h2 data-t="b_h">One app, four platforms</h2>
+      <p class="sub" data-t="b_p">The app is called Episode IPTV on all four platforms. Download the file for your system from the Releases page.</p>
       <ul class="list">
-        <li><b data-t="b1h">Episode IPTV</b><span data-t="b1">The Android player with playlists, archive, TV guide and all settings. File: Episode-IPTV.apk.</span></li>
-        <li><b data-t="b2h">Episode IPTV cam</b><span data-t="b2">The same player plus a camera window. Hikvision and Dahua recorders (main stream and sub-stream) or your own rtsp:// links appear in a small window over the channel; you can swap the camera and the channel. RTSP over TCP, no sound. One login and password that you enter yourself; they are stored on the box, not encrypted. File: Episode-IPTV-cam.apk.</span></li>
-        <li><b data-t="b3h">Episode IPTV for Mac</b><span data-t="b3">A player for macOS 13 or newer on Intel and Apple Silicon. It plays M3U playlists, shows the XMLTV guide and has keyboard control. It is a simpler player: it has no catch-up archive.</span></li>
+        <li><b data-t="b1h">For Android: TV boxes, phones and tablets</b><span data-t="b1">File: Episode-IPTV-cam.apk. One app with the camera window built in. The file keeps its old name so that version 1.2 with camera updates itself.</span></li>
+        <li><b data-t="b2h">For Mac: Intel and Apple Silicon</b><span data-t="b2">File: Episode-IPTV-for-Mac-1.3.0.dmg. For macOS 13 or newer.</span></li>
+        <li><b data-t="b3h">For Windows: Windows 10 and 11, x64</b><span data-t="b3">File: episode-iptv-1.3.0-x64.msi. Includes VLC media player components by VideoLAN, licensed under LGPL/GPL; source: videolan.org.</span></li>
+        <li><b data-t="b4h">For Linux: Ubuntu and Debian, x86-64</b><span data-t="b4">File: episode-iptv_1.3.0-1_amd64.deb. Needs libvlc5, vlc-plugin-base and ffmpeg; apt installs them with the package.</span></li>
       </ul>
+      <p class="repo" data-t="b_diff">Differences: only the Android app has two engines (Media3 and VLC), the playlist from a phone by QR code and the update download inside the app. On Mac, Windows and Linux the player uses VLC, and the update check opens the release page. On Windows and Linux resolution choice is not available yet.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">04 / <span data-t="c_n">Settings</span></div>
+      <div class="num">05 / <span data-t="c_n">Settings</span></div>
       <h2 data-t="c_h">Settings sections</h2>
+      <p class="sub" data-t="c_p">The sections of the Android app. On Mac, Windows and Linux some sections are different.</p>
       <ul class="list">
-        <li><b data-t="c1h">Look</b><span data-t="c1">Language, home screen, accent colour.</span></li>
+        <li><b data-t="c1h">Look</b><span data-t="c1">Language, home screen, accent colour, side panel size and panel transparency.</span></li>
         <li><b data-t="c2h">Player</b><span data-t="c2">Engine, buffer, seeking.</span></li>
-        <li><b data-t="c3h">Picture and Sound</b><span data-t="c3">TV mode, decoder, aspect. Audio track language and audio output.</span></li>
+        <li><b data-t="c3h">Picture and Sound</b><span data-t="c3">TV mode, decoder, aspect. Preferred audio language and audio output.</span></li>
         <li><b data-t="c4h">Playlists and guide</b><span data-t="c4">Channel lists, TV guide sources, an 18+ filter.</span></li>
         <li><b data-t="c5h">Timer and start-up</b><span data-t="c5">Stop when idle, start on boot.</span></li>
-        <li><b data-t="c7h">Updates</b><span data-t="c7">Installed version, check for updates, check at start.</span></li>
-        <li><b data-t="c6h">Cameras (Episode IPTV cam)</b><span data-t="c6">Device type, recorder address and camera numbers or own links, login and password, window size and position, a test, and entry from a computer or phone in your local network.</span></li>
+        <li><b data-t="c7h">Updates</b><span data-t="c7">Installed version, check for updates, how often to check: At start, Daily, Weekly or Off (the default is Daily).</span></li>
+        <li><b data-t="c6h">Cameras</b><span data-t="c6">The “Security camera” switch (camera window on or off), device type, recorder address and camera numbers or own links, login and password, window size and position, a test, and entry from a computer or phone in your local network.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">05 / <span data-t="i_n">Start</span></div>
+      <div class="num">06 / <span data-t="i_n">Start</span></div>
       <h2 data-t="i_h">Requirements and installation</h2>
-      <p class="repo" data-t="rq">Android 7.0 or newer (target Android 15). One APK has 32-bit and 64-bit ARM libraries (armeabi-v7a and arm64-v8a); it does not install on x86 devices. Tested on TV boxes with Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) and Allwinner H6 (Android 9).</p>
+      <p class="repo" data-t="i_sign">The installers are not code-signed. Windows SmartScreen and macOS show a warning about an unidentified developer. Download the files only from the Releases page of the project.</p>
+      <h3 class="ih" data-t="ia_h">Install on Android</h3>
+      <p class="repo" data-t="rq">Android 7.0 or newer (target Android 15). One APK has 32-bit and 64-bit ARM libraries (armeabi-v7a and arm64-v8a); it does not install on x86 devices.</p>
       <ol class="steps">
-        <li><span data-t="i1">Download Episode-IPTV.apk (or Episode-IPTV-cam.apk) from the Releases page of the project on GitHub.</span></li>
+        <li><span data-t="i1">Download Episode-IPTV-cam.apk from the Releases page of the project on GitHub.</span></li>
         <li><span data-t="i2">Copy the file to a USB stick or download it on the device. Allow installing apps from unknown sources for your file manager or browser. Google Play Protect can show a warning for apps from outside the store: if it appears for your own file from this release page, choose More details, then Install anyway. Do not turn off Play Protect.</span></li>
-        <li><span data-t="i3">Open the APK with a file manager and press Install. Open Episode IPTV and choose Add playlist.</span></li>
+        <li><span data-t="i3">Open the APK with a file manager and press Install. Open Episode IPTV and choose “Add playlist”.</span></li>
         <li><span data-t="i4">Add your playlist from a file, a link or a phone (scan the QR code). Choose a channel and press OK, press OK again for full screen.</span></li>
       </ol>
-      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Download Episode IPTV Player 1.2 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
-      <p class="repo" data-t="dl">The APK is signed with a debug key, the same key as v1.0 and v1.1: it is made for your own device, not for an app store. To update, use Settings → Updates in the app or install the new APK over the old one of the same build; your data is kept. Episode IPTV and Episode IPTV cam are separate apps with separate data.</p>
+      <h3 class="ih" data-t="iw_h">Install on Windows</h3>
+      <ol class="steps">
+        <li><span data-t="iw2">Download episode-iptv-1.3.0-x64.msi from the Releases page and open it. If SmartScreen shows “Windows protected your PC”, choose More info, then Run anyway.</span></li>
+        <li><span data-t="iw3">Open Episode IPTV from Start → Episode Lab → Episode IPTV or from the desktop shortcut, and add your playlist.</span></li>
+      </ol>
+      <h3 class="ih" data-t="il_h">Install on Linux</h3>
+      <ol class="steps">
+        <li><span data-t="il1">Download episode-iptv_1.3.0-1_amd64.deb from the Releases page.</span></li>
+        <li><span data-t="il2">Install it with apt: sudo apt install ./episode-iptv_1.3.0-1_amd64.deb. apt also installs libvlc5, vlc-plugin-base and ffmpeg.</span></li>
+        <li><span data-t="il3">Open Episode IPTV from the app menu and add your playlist.</span></li>
+      </ol>
+      <h3 class="ih" data-t="im_h">Install on Mac</h3>
+      <ol class="steps">
+        <li><span data-t="im1">Download Episode-IPTV-for-Mac-1.3.0.dmg from the Releases page, open it and drag “Episode IPTV” to Applications.</span></li>
+        <li><span data-t="im2">At the first start macOS warns about an unidentified developer. Right-click the app and choose Open, or open System Settings → Privacy &amp; Security and choose Open Anyway.</span></li>
+        <li><span data-t="im3">Add your playlist from a file or a link.</span></li>
+      </ol>
+      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Download Episode IPTV Player 1.3 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Source code on GitHub (MPL 2.0)</a></p>
+      <p class="repo" data-t="dl">The APK is signed with a debug key, the same key as the earlier versions: it is made for your own device, not for an app store. To update, use Settings → Updates in the app or install the new APK over the old one; your data is kept. The app without camera (version 1.2, Episode-IPTV.apk) is no longer updated: install Episode-IPTV-cam.apk and add your playlist again.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">06 / <span data-t="s4n">Privacy</span></div>
+      <div class="num">07 / <span data-t="s4n">Privacy</span></div>
       <h2 data-t="s4h">Your data stays yours</h2>
-      <p class="repo" data-t="pv">The apps have no server of their own and send nothing to the developer. They connect to the playlist, guide and camera addresses that you enter, and to api.github.com for the update check (on by default at start, at most once a day, can be turned off). The check sends no identifiers, only the User-Agent header with the app version. Your playlists and settings stay on your device.</p>
+      <p class="repo" data-t="pv">The app has no server of its own and sends nothing to the developer. It connects to the playlist, guide and camera addresses that you enter, and to api.github.com for the update check (At start, Daily, Weekly or Off; the default is Daily). The check sends no identifiers, only the User-Agent header with the app version and an Accept header. Your playlists and settings stay on your device.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">07 / <span data-t="s6n">Donate</span></div>
+      <div class="num">08 / <span data-t="s6n">Donate</span></div>
       <h2 data-t="s6h">Buy the developer a coffee</h2>
       <p class="repo" data-t="s6p">Episode IPTV Player is free and open source. If it saves you time, you can buy the developer a coffee. It is optional.</p>
       <a class="cta" href="support.html" data-t="s6a">Open the donation page</a>
@@ -540,7 +593,7 @@
   "stopped": "Stopped. Press play to start again.",
   "favon": "Added to favourites",
   "favoff": "Removed from favourites",
-  "camon": "Camera window on (Episode IPTV cam): a recorder or an IP camera over the channel.",
+  "camon": "Camera window on: a recorder or an IP camera over the channel.",
   "camoff": "Camera window off",
   "prev": "Previous channel",
   "next": "Next channel",

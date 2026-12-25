@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Episode IPTV Player: reproductor IPTV para Android TV y Mac</title>
-<meta name="description" content="Reproductor IPTV gratuito y de código abierto para TV box Android y Mac. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. No incluye canales.">
+<title>Episode IPTV Player: reproductor IPTV para Android TV, Mac, Windows y Linux</title>
+<meta name="description" content="Reproductor IPTV gratuito y de código abierto para TV box Android, Mac, Windows y Linux. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. Siete idiomas de interfaz. No incluye canales.">
 <link rel="canonical" href="https://episode-lab.github.io/es/etv.html">
 <link rel="alternate" hreflang="en" href="https://episode-lab.github.io/etv.html">
 <link rel="alternate" hreflang="ru" href="https://episode-lab.github.io/ru/etv.html">
@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Episode Lab">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Episode IPTV Player: reproductor IPTV para Android TV y Mac">
-<meta property="og:description" content="Reproductor IPTV gratuito y de código abierto para TV box Android y Mac. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. No incluye canales.">
+<meta property="og:title" content="Episode IPTV Player: reproductor IPTV para Android TV, Mac, Windows y Linux">
+<meta property="og:description" content="Reproductor IPTV gratuito y de código abierto para TV box Android, Mac, Windows y Linux. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. Siete idiomas de interfaz. No incluye canales.">
 <meta property="og:url" content="https://episode-lab.github.io/es/etv.html">
 <meta property="og:image" content="https://episode-lab.github.io/img/episode-iptv-icon.png">
 <meta property="og:image:width" content="512">
@@ -159,6 +159,8 @@
   .list li b{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
   .steps{counter-reset:s;margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:78ch}
   .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;color:var(--dim)}
+  .list+.repo,.steps+.repo{margin-top:14px}
+  h3.ih{font-size:18px;line-height:1.3;margin:28px 0 4px}
   .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent)}
   table.perm{border-collapse:collapse;width:100%;max-width:78ch;margin-top:12px;font-size:14px}
   table.perm th,table.perm td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
@@ -170,8 +172,7 @@
   .shots img{width:100%;height:auto;display:block}
   .shots figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
   .shots figure:first-child{grid-column:1/-1}
-  .shots figure:nth-child(3){grid-column:span 2}
-  .shots{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .shots{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}
   .shots figure img{max-height:520px;object-fit:contain;object-position:left top}
   details.faq{border:1px solid var(--line);padding:12px 16px;margin-top:8px;max-width:78ch}
   details.faq summary{cursor:pointer;color:var(--text);font-weight:600}
@@ -231,16 +232,14 @@
  "@type": "SoftwareApplication",
  "name": "Episode IPTV Player",
  "alternateName": [
-  "Episode IPTV",
-  "Episode IPTV cam",
-  "Episode IPTV for Mac"
+  "Episode IPTV"
  ],
- "softwareVersion": "1.2",
+ "softwareVersion": "1.3",
  "image": "https://episode-lab.github.io/img/episode-iptv-icon.png",
  "applicationCategory": "MultimediaApplication",
- "operatingSystem": "Android 7.0 o posterior, macOS 13 o posterior",
+ "operatingSystem": "Android 7.0 o posterior, macOS 13 o posterior, Windows 10 o 11 (x64), Linux x86-64 (Ubuntu, Debian)",
  "url": "https://episode-lab.github.io/es/etv.html",
- "description": "Reproductor IPTV gratuito y de código abierto para TV box Android y Mac. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. No incluye canales.",
+ "description": "Reproductor IPTV gratuito y de código abierto para TV box Android, Mac, Windows y Linux. Listas M3U/M3U8, guía de TV (XMLTV), archivo de programas emitidos, ventana para cámaras de vigilancia. Siete idiomas de interfaz. No incluye canales.",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -267,7 +266,7 @@
         <div class="panel">
           <a href="scripts.html"><span data-t="n2">TradingView Edge Pack</span><small data-t="d2">Conjunto de indicadores de Pine Script v6: medias móviles, soportes y resistencias, flujo de órdenes</small></a>
           <a href="hub.html"><span data-t="n3">Multi-LLM Chat Hub</span><small data-t="d3">Extensión de Chrome: pregunte a ChatGPT, Claude, Gemini y otros a la vez</small></a>
-          <a href="etv.html" aria-current="page"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">Reproductor IPTV para TV box Android y Mac</small></a>
+          <a href="etv.html" aria-current="page"><span data-t="n4">Episode IPTV Player</span><small data-t="d4">Reproductor IPTV para Android TV, Mac, Windows y Linux</small></a>
           <a href="terminal.html"><span data-t="n5">Crypto Terminal</span><small data-t="d5">Terminal SaaS cerrado para traders de criptomonedas. Demo en línea</small></a>
           <a href="polymarket-dashboard.html"><span data-t="n6">Polymarket Setup Dashboard</span><small data-t="d6">Panel de setups para las rondas de Polymarket. Demo en línea</small></a>
           <a href="polymarket-bot.html"><span data-t="n7">Polymarket Autopilot Strategies Bot</span><small data-t="d7">Bot de Telegram para las rondas de Polymarket, varios usuarios, modo Paper por defecto. En desarrollo</small></a>
@@ -296,52 +295,78 @@
   <div class="wrap hero">
     <img class="appicon" src="../img/episode-iptv-icon.png" width="96" height="96" alt="Icono de Episode IPTV">
     <div class="tag" data-t="tag">Episode Lab / Episode IPTV Player</div>
-    <h1><span data-t="h1">Episode IPTV Player: reproductor IPTV para TV box Android y Mac.</span><span class="cursor" aria-hidden="true"></span></h1>
-    <p class="lead" data-t="lead">Un reproductor IPTV gratuito para las listas M3U y M3U8 que usted mismo añade, con guía de TV y archivo de programas emitidos. Tres aplicaciones: Episode IPTV para TV box Android, Episode IPTV cam con una ventana para cámaras IP y grabadores, y Episode IPTV for Mac. Las aplicaciones no contienen canales.</p>
+    <h1><span data-t="h1">Episode IPTV Player: reproductor IPTV para Android, Mac, Windows y Linux.</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead" data-t="lead">Un reproductor IPTV gratuito para las listas M3U y M3U8 que usted mismo añade, con guía de TV, archivo de programas emitidos y ventana de cámara. Una sola aplicación, Episode IPTV, para TV box Android, teléfonos y tabletas, para Mac, para Windows y para Linux. La interfaz está en siete idiomas. La aplicación no contiene canales.</p>
     <div class="stats" aria-label="Datos">
       <div><b>M3U</b><span data-t="st1">Listas</span></div>
       <div><b>MPL</b><span data-t="st2">Licencia 2.0</span></div>
-      <div><b>3</b><span data-t="st3">Idiomas</span></div>
-      <div><b>3</b><span data-t="st4">Aplicaciones</span></div>
+      <div><b>7</b><span data-t="st3">Idiomas</span></div>
+      <div><b>4</b><span data-t="st4">Plataformas</span></div>
     </div>
-    <div class="notice"><b data-t="nt">Importante</b><span data-t="nb">Esto es un experimento, mostrado con fines informativos y para uso personal. Las aplicaciones no tienen canales ni listas. Usted añade las suyas y es responsable de lo que ve. Utilice contenido que tenga derecho a ver.</span></div>
+    <div class="notice"><b data-t="nt">Importante</b><span data-t="nb">Esto es un experimento, mostrado con fines informativos y para uso personal. La aplicación no tiene canales ni listas. Usted añade las suyas y es responsable de lo que ve. Utilice contenido que tenga derecho a ver.</span></div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="num">00 / <span data-t="dv_n">Dispositivos</span></div>
+      <div class="num">00 / <span data-t="v13_n">Novedades</span></div>
+      <h2 data-t="v13_h">Novedades de la versión 1.3</h2>
+      <p class="sub" data-t="v13_p">Episode IPTV 1.3 ya está en Android, Mac, Windows y Linux.</p>
+      <ul class="list">
+        <li><b data-t="v1h">Windows y Linux</b><span data-t="v1">Nuevas versiones para Windows y Linux (Ubuntu), con ratón y teclado.</span></li>
+        <li><b data-t="v2h">7 idiomas de interfaz</b><span data-t="v2">Inglés, ruso, ucraniano, alemán, francés, turco y español. El primer inicio es siempre en inglés; cambie el idioma en Ajustes.</span></li>
+        <li><b data-t="v3h">Idioma de audio preferido</b><span data-t="v3">Original o uno de los 7 idiomas. El reproductor elige la pista de audio en ese idioma si la emisión la tiene.</span></li>
+        <li><b data-t="v4h">Ventana de cámara en todas las plataformas</b><span data-t="v4">Una cámara IP (Hikvision, Dahua o su propio enlace rtsp://) en una ventana pequeña sobre el canal, o al revés. La cámara se puede desactivar en Ajustes.</span></li>
+        <li><b data-t="v5h">Una sola aplicación Android</b><span data-t="v5">Una sola aplicación para TV box y teléfonos, con la cámara integrada.</span></li>
+        <li><b data-t="v6h">Paneles</b><span data-t="v6">Tamaño de los paneles laterales y transparencia de los paneles.</span></li>
+        <li><b data-t="v7h">Canal anterior</b><span data-t="v7">Volver al canal anterior.</span></li>
+        <li><b data-t="v8h">Formato de imagen para cada canal</b><span data-t="v8">El formato de imagen se guarda por separado para cada canal.</span></li>
+        <li><b data-t="v9h">Frecuencia de comprobación de actualizaciones</b><span data-t="v9">Al iniciar, A diario, Cada semana o Apagado. Por defecto: A diario.</span></li>
+        <li><b data-t="v10h">Corrección (Android): parpadeo tras la ventana de cámara</b><span data-t="v10">Se corrigió el parpadeo de la pantalla al cerrar la ventana de la cámara cuando la cámara y el canal estaban intercambiados. La imagen ya no salta entre las esquinas y el menú ya no tiembla.</span></li>
+        <li><b data-t="v11h">Corrección (Android): cambio de cámara más rápido</b><span data-t="v11">La siguiente cámara ya no espera a que se cierre la transmisión anterior.</span></li>
+      </ul>
+      <p class="repo" data-t="v13_l">La aplicación sin cámara ya no se actualiza. Instale Episode IPTV 1.3 (Episode-IPTV-cam.apk) y añada de nuevo su lista.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="num">01 / <span data-t="dv_n">Dispositivos</span></div>
       <h2 data-t="dv_h">Qué dispositivos son compatibles</h2>
       <ul class="list">
-        <li><b data-t="dv1h">Android TV y TV box</b><span data-t="dv1">Episode IPTV y Episode IPTV cam funcionan en Android 7.0 o posterior. Están pensados para un mando a distancia o un air mouse. Probados en TV box con los chips Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) y Allwinner H6 (Android 9).</span></li>
-        <li><b data-t="dv2h">Teléfonos y tabletas Android</b><span data-t="dv2">Las dos aplicaciones para Android se instalan en Android 7.0 o posterior con un procesador ARM de 32 o 64 bits. Las pantallas están diseñadas para un televisor y también funcionan con pantalla táctil. La aplicación funciona en horizontal.</span></li>
-        <li><b data-t="dv3h">Mac, Intel y Apple Silicon</b><span data-t="dv3">Episode IPTV for Mac funciona en macOS 13 Ventura o posterior. Es una compilación universal para los Mac con Intel más antiguos que ejecutan macOS 13 y para los nuevos Mac con Apple Silicon. macOS 12 y versiones anteriores no son compatibles.</span></li>
+        <li><b data-t="dv1h">Android TV y TV box</b><span data-t="dv1">Episode IPTV funciona en Android 7.0 o posterior. La aplicación está pensada para un mando a distancia o un air mouse. Las versiones anteriores se comprobaron en TV box con los chips Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) y Allwinner H6 (Android 9).</span></li>
+        <li><b data-t="dv2h">Teléfonos y tabletas Android</b><span data-t="dv2">La aplicación para Android se instala en Android 7.0 o posterior con un procesador ARM de 32 o 64 bits. Las pantallas están diseñadas para un televisor y también funcionan con pantalla táctil. La aplicación funciona en horizontal.</span></li>
+        <li><b data-t="dv3h">Mac, Intel y Apple Silicon</b><span data-t="dv3">En Mac, Episode IPTV funciona en macOS 13 Ventura o posterior. Es una compilación universal para los Mac con Intel que ejecutan macOS 13 y para los Mac con Apple Silicon. macOS 12 y versiones anteriores no son compatibles.</span></li>
+        <li><b data-t="dv4h">Windows 10 y 11, x64</b><span data-t="dv4">En Windows, Episode IPTV funciona en Windows 10 y Windows 11 de 64 bits. No hay versión para Windows en ARM.</span></li>
+        <li><b data-t="dv5h">Linux x86-64: Ubuntu y Debian</b><span data-t="dv5">Para Linux, Episode IPTV se ofrece como paquete .deb para x86-64. Necesita los paquetes libvlc5, vlc-plugin-base y ffmpeg; apt los instala junto con el reproductor. Solo se comprobó en Ubuntu 26.04. No hay versión ARM64.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">01 / <span data-t="s1n">Qué hace</span></div>
+      <div class="num">02 / <span data-t="s1n">Qué hace</span></div>
       <h2 data-t="s1h">Funciones</h2>
       <ul class="list">
-        <li><b data-t="f1h">Tres formas de añadir una lista</b><span data-t="f1">Desde un archivo en una memoria USB o en el almacenamiento (también mediante el selector de archivos del sistema), desde un enlace (también funcionan los enlaces cortos) o desde un teléfono escaneando un código QR. Varias listas; una lista añadida desde un enlace se actualiza una vez al día.</span></li>
-        <li><b data-t="f2h">Canales, favoritos, recientes</b><span data-t="f2">Grupos de canales, búsqueda, favoritos (mantenga pulsado OK) y una lista de canales recientes.</span></li>
-        <li><b data-t="f3h">Guía de TV y archivo</b><span data-t="f3">Guía XMLTV de la lista o de su propio enlace, búsqueda en la guía y reproducción de programas ya emitidos cuando su proveedor los ofrece (tipos de catch-up default, append, shift, flussonic, xc). Solo Android: el reproductor para Mac no tiene archivo.</span></li>
-        <li><b data-t="f4h">Reproductor</b><span data-t="f4">Elija la pista de audio, los subtítulos, la resolución y el formato de imagen. Dos motores: Media3 y VLC. Un temporizador de parada pregunta «¿Sigue viendo?».</span></li>
-        <li><b data-t="f5h">Pensado para el mando</b><span data-t="f5">Funciona con un mando normal y con un air mouse. En el reproductor, arriba y abajo cambian de canal.</span></li>
-        <li><b data-t="f6h">Sonido en TV box poco potentes</b><span data-t="f6">El modo normal mezcla el sonido 5.1 y 7.1 a estéreo, lo que elimina los chasquidos en algunos TV box.</span></li>
-        <li><b data-t="f8h">Pausa y resolución</b><span data-t="f8">Pausa y reanudación. Si una emisión ofrece varias resoluciones, el modo Auto elige la que se ajusta a su conexión y la baja por sí solo cuando la conexión es débil.</span></li>
-        <li><b data-t="f9h">Nivelación del volumen</b><span data-t="f9">Un ajuste opcional en la aplicación para Android. El volumen se mantiene igual en todos los canales.</span></li>
-        <li><b data-t="f10h">¿Necesita una lista?</b><span data-t="f10">Un botón en la aplicación abre un enlace de afiliado de Episode Lab. El proveedor le da una lista tras registrarse, y hay un periodo de prueba.</span></li>
-        <li><b data-t="f11h">Actualizaciones</b><span data-t="f11">La aplicación busca una nueva versión en GitHub al iniciarse, como máximo una vez al día (activado por defecto, se puede desactivar), y con el botón de Settings → Updates. Una ventana ofrece Download update o Remind later. El gestor de descargas de Android guarda el archivo en Descargas, y la aplicación comprueba su tamaño, su SHA-256 y su clave de firma. La aplicación descarga el archivo; usted lo toca para instalarlo. La aplicación no instala nada por sí misma. Las listas, los favoritos y los ajustes se conservan.</span></li>
-        <li><b data-t="f7h">Apariencia</b><span data-t="f7">Cuatro pantallas de inicio (menú con vista previa, cuadrícula, mosaicos, vídeo primero) y cinco colores de acento. Ruso, ucraniano e inglés.</span></li>
+        <li><b data-t="f1h">Formas de añadir una lista</b><span data-t="f1">Desde un archivo en una memoria USB o en el almacenamiento (también mediante el selector de archivos del sistema) o desde un enlace (también funcionan los enlaces cortos), en todas las plataformas; desde un teléfono escaneando un código QR, solo en Android. Varias listas; una lista añadida desde un enlace se actualiza al iniciar la aplicación si tiene más de 24 horas.</span></li>
+        <li><b data-t="f2h">Canales, favoritos, recientes</b><span data-t="f2">Grupos de canales, búsqueda, favoritos (mantenga pulsado OK) y una lista de canales recientes. Puede volver al canal anterior.</span></li>
+        <li><b data-t="f3h">Guía de TV y archivo</b><span data-t="f3">Guía XMLTV de la lista o de su propio enlace, búsqueda en la guía y reproducción de programas ya emitidos cuando su proveedor los ofrece (tipos de catch-up default, append, shift, flussonic, xc).</span></li>
+        <li><b data-t="f4h">Reproductor</b><span data-t="f4">Elija la pista de audio y los subtítulos; en Android y Mac, también la resolución (elemento «Resolución» del menú del reproductor). El formato de imagen se guarda para cada canal. Motores: Media3 y VLC en Android, VLC en Mac, Windows y Linux. Un temporizador de parada (activado por defecto, 180 minutos sin actividad) pregunta «¿Sigues viendo?» 60 segundos antes de detener la reproducción.</span></li>
+        <li><b data-t="f12h">Siete idiomas</b><span data-t="f12">Idiomas de interfaz: inglés, ruso, ucraniano, alemán, francés, turco y español, en las cuatro plataformas. El primer inicio es siempre en inglés; cambie el idioma en Ajustes. Idioma de audio preferido: el reproductor elige la pista de audio en ese idioma si la emisión la tiene.</span></li>
+        <li><b data-t="f13h">Ventana de cámara</b><span data-t="f13">Los grabadores Hikvision y Dahua (flujo principal y flujo secundario) o un enlace rtsp:// propio aparecen en una pequeña ventana sobre el canal; puede intercambiar la cámara y el canal. RTSP sobre TCP, sin sonido. La ventana pequeña usa el flujo secundario; el flujo principal solo se usa en pantalla completa si activa esa opción (desactivada por defecto). En las cuatro plataformas; el interruptor «Cámara de seguridad» está activado por defecto y puede desactivarlo en Ajustes. Un usuario y una contraseña que usted mismo introduce; se guardan en el dispositivo sin cifrar.</span></li>
+        <li><b data-t="f5h">Mando, ratón y teclado</b><span data-t="f5">En Android funciona con un mando normal y con un air mouse; en el reproductor, arriba y abajo cambian de canal. En Mac, Windows y Linux use el ratón y el teclado.</span></li>
+        <li><b data-t="f6h">Sonido en TV box poco potentes</b><span data-t="f6">En Android, el modo normal mezcla el sonido 5.1 y 7.1 a estéreo, lo que elimina los chasquidos en algunos TV box.</span></li>
+        <li><b data-t="f8h">Pausa y resolución</b><span data-t="f8">Pausa y reanudación. En Android, si una emisión ofrece varias resoluciones, el modo Auto elige la que se ajusta a su conexión y la baja por sí solo cuando la conexión es débil.</span></li>
+        <li><b data-t="f9h">Nivelación del volumen</b><span data-t="f9">Un ajuste opcional. El volumen se mantiene en un nivel parecido en todos los canales.</span></li>
+        <li><b data-t="f10h">¿Necesita una lista?</b><span data-t="f10">Un botón en la aplicación para Android abre un enlace de afiliado de Episode Lab. El proveedor le da una lista tras registrarse, y hay un periodo de prueba.</span></li>
+        <li><b data-t="f11h">Actualizaciones</b><span data-t="f11">La aplicación busca una nueva versión en GitHub: Al iniciar, A diario, Cada semana o Apagado (por defecto: A diario). Usted elige en Ajustes → «Actualizaciones», donde un botón también comprueba al momento. En Android, una ventana ofrece «Descargar actualización» o «Recordar más tarde»; el gestor de descargas guarda el archivo en Descargas, y la aplicación comprueba su tamaño, su SHA-256 y su clave de firma. Usted toca el archivo para instalarlo; la aplicación no instala nada por sí misma. Las listas, los favoritos y los ajustes se conservan. En Windows y Linux la ventana ofrece «Abrir página de la versión» o «Recordar más tarde», y en Mac «Abrir página de la versión» o «Más tarde»; usted descarga el nuevo archivo.</span></li>
+        <li><b data-t="f7h">Apariencia</b><span data-t="f7">Cuatro pantallas de inicio (menú con vista previa, cuadrícula, mosaicos, vídeo primero), cinco colores de acento, tamaño de los paneles laterales y transparencia de los paneles.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">02 / <span data-t="g_n">Pantallas</span></div>
+      <div class="num">03 / <span data-t="g_n">Pantallas</span></div>
       <h2 data-t="g_h">Cómo se ve</h2>
       <div class="shots">
         <figure class="plfig">
@@ -355,67 +380,95 @@
           <figcaption data-t="g1">La barra bajo la imagen mientras se reproduce un canal.</figcaption>
           <div class="pl-note" id="plnote"></div>
         </figure>
-        <figure><img src="../img/etv-menu.png" alt="Menú principal" loading="lazy"><figcaption data-t="g2">El menú principal.</figcaption></figure>
-        <figure><img src="../img/etv-settings.png" alt="Ajustes" loading="lazy"><figcaption data-t="g3">Los ajustes, en mosaicos.</figcaption></figure>
+        <figure><img src="../img/etv13-android-player.jpg" alt="Episode IPTV en Android: se reproduce un canal" width="1920" height="1080" loading="lazy"><figcaption data-t="g7">Android: se reproduce un canal.</figcaption></figure>
+        <figure><img src="../img/etv13-mac-player.jpg" alt="Episode IPTV en Mac: se reproduce un canal" width="1920" height="1080" loading="lazy"><figcaption data-t="g2">Mac: se reproduce un canal, la barra de control está abierta.</figcaption></figure>
+        <figure><img src="../img/etv13-mac-camera.png" alt="Episode IPTV en Mac: la ventana de cámara sobre un canal" width="1920" height="1080" loading="lazy"><figcaption data-t="g3">Mac: la ventana de cámara sobre un canal (imagen de prueba).</figcaption></figure>
+        <figure><img src="../img/etv13-mac-settings.jpg" alt="Episode IPTV en Mac: Ajustes, Apariencia" width="1920" height="1080" loading="lazy"><figcaption data-t="g4">Mac: Ajustes, Apariencia: idioma, pantalla de inicio, tamaño y transparencia de los paneles.</figcaption></figure>
+        <figure><img src="../img/etv13-linux-player.jpg" alt="Episode IPTV en Linux (Ubuntu): se reproduce un canal" width="1280" height="720" loading="lazy"><figcaption data-t="g5">Linux (Ubuntu): se reproduce un canal.</figcaption></figure>
+        <figure><img src="../img/etv13-windows-player.jpg" alt="Episode IPTV en Windows 10: se reproduce un canal" width="1696" height="954" loading="lazy"><figcaption data-t="g6">Windows 10: se reproduce un canal.</figcaption></figure>
       </div>
+      <p class="pl-note" data-t="g_cr">Vídeo de demostración en las capturas: Big Buck Bunny, © Blender Foundation (peach.blender.org), CC BY 3.0.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">03 / <span data-t="b_n">Versiones</span></div>
-      <h2 data-t="b_h">Tres aplicaciones</h2>
+      <div class="num">04 / <span data-t="b_n">Versiones</span></div>
+      <h2 data-t="b_h">Una aplicación, cuatro plataformas</h2>
+      <p class="sub" data-t="b_p">La aplicación se llama Episode IPTV en todas las plataformas. Descargue el archivo para su sistema desde la página Releases.</p>
       <ul class="list">
-        <li><b data-t="b1h">Episode IPTV</b><span data-t="b1">El reproductor para Android con listas, archivo, guía de TV y todos los ajustes. Archivo: Episode-IPTV.apk.</span></li>
-        <li><b data-t="b2h">Episode IPTV cam</b><span data-t="b2">El mismo reproductor más una ventana de cámara. Los grabadores Hikvision y Dahua (flujo principal y flujo secundario) o sus propios enlaces rtsp:// aparecen en una pequeña ventana sobre el canal; puede intercambiar la cámara y el canal. RTSP sobre TCP, sin sonido. Un usuario y una contraseña que usted mismo introduce; se guardan en el TV box sin cifrar. Archivo: Episode-IPTV-cam.apk.</span></li>
-        <li><b data-t="b3h">Episode IPTV for Mac</b><span data-t="b3">Un reproductor para macOS 13 o posterior en Intel y Apple Silicon. Reproduce listas M3U, muestra la guía XMLTV y se controla con el teclado. Es un reproductor más sencillo: no tiene archivo de programas emitidos.</span></li>
+        <li><b data-t="b1h">Para Android: TV box, teléfonos y tabletas</b><span data-t="b1">Archivo: Episode-IPTV-cam.apk. Una sola aplicación con la ventana de cámara integrada. El archivo conserva su nombre anterior para que la versión 1.2 con cámara se actualice sola.</span></li>
+        <li><b data-t="b2h">Para Mac: Intel y Apple Silicon</b><span data-t="b2">Archivo: Episode-IPTV-for-Mac-1.3.0.dmg. Para macOS 13 o posterior.</span></li>
+        <li><b data-t="b3h">Para Windows: Windows 10 y 11, x64</b><span data-t="b3">Archivo: episode-iptv-1.3.0-x64.msi. Incluye componentes de VLC media player de VideoLAN, con licencia LGPL/GPL; código fuente: videolan.org.</span></li>
+        <li><b data-t="b4h">Para Linux: Ubuntu y Debian, x86-64</b><span data-t="b4">Archivo: episode-iptv_1.3.0-1_amd64.deb. Necesita libvlc5, vlc-plugin-base y ffmpeg; apt los instala junto con el paquete.</span></li>
       </ul>
+      <p class="repo" data-t="b_diff">Diferencias: solo la aplicación para Android tiene dos motores (Media3 y VLC), la lista desde un teléfono con código QR y la descarga de la actualización dentro de la aplicación. En Mac, Windows y Linux el reproductor usa VLC, y la comprobación de actualizaciones abre la página de la versión. En Windows y Linux la elección de resolución aún no está disponible.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">04 / <span data-t="c_n">Ajustes</span></div>
+      <div class="num">05 / <span data-t="c_n">Ajustes</span></div>
       <h2 data-t="c_h">Secciones de ajustes</h2>
+      <p class="sub" data-t="c_p">Las secciones de la aplicación para Android. En Mac, Windows y Linux algunas secciones son distintas.</p>
       <ul class="list">
-        <li><b data-t="c1h">Apariencia</b><span data-t="c1">Idioma, pantalla de inicio, color de acento.</span></li>
+        <li><b data-t="c1h">Apariencia</b><span data-t="c1">Idioma, pantalla de inicio, color de acento, tamaño de los paneles laterales y transparencia de los paneles.</span></li>
         <li><b data-t="c2h">Reproductor</b><span data-t="c2">Motor, búfer, avance y retroceso.</span></li>
-        <li><b data-t="c3h">Imagen y sonido</b><span data-t="c3">Modo TV, decodificador, relación de aspecto. Idioma de la pista de audio y salida de audio.</span></li>
+        <li><b data-t="c3h">Imagen y sonido</b><span data-t="c3">Modo TV, decodificador, relación de aspecto. Idioma de audio preferido y salida de audio.</span></li>
         <li><b data-t="c4h">Listas y guía</b><span data-t="c4">Listas de canales, fuentes de la guía de TV, un filtro 18+.</span></li>
         <li><b data-t="c5h">Temporizador e inicio</b><span data-t="c5">Parada por inactividad, inicio al encender.</span></li>
-        <li><b data-t="c7h">Actualizaciones</b><span data-t="c7">Versión instalada, buscar actualizaciones, comprobación al iniciar.</span></li>
-        <li><b data-t="c6h">Cámaras (Episode IPTV cam)</b><span data-t="c6">Tipo de dispositivo, dirección del grabador y números de cámara o enlaces propios, usuario y contraseña, tamaño y posición de la ventana, una prueba y la introducción de datos desde un ordenador o un teléfono de su red local.</span></li>
+        <li><b data-t="c7h">Actualizaciones</b><span data-t="c7">Versión instalada, buscar actualizaciones, frecuencia de comprobación: Al iniciar, A diario, Cada semana o Apagado (por defecto: A diario).</span></li>
+        <li><b data-t="c6h">Cámaras</b><span data-t="c6">El interruptor «Cámara de seguridad» (ventana de cámara activada o desactivada), tipo de dispositivo, dirección del grabador y números de cámara o enlaces propios, usuario y contraseña, tamaño y posición de la ventana, una prueba y la introducción de datos desde un ordenador o un teléfono de su red local.</span></li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">05 / <span data-t="i_n">Inicio</span></div>
+      <div class="num">06 / <span data-t="i_n">Inicio</span></div>
       <h2 data-t="i_h">Requisitos e instalación</h2>
-      <p class="repo" data-t="rq">Android 7.0 o posterior (destino Android 15). Un único APK contiene bibliotecas ARM de 32 y 64 bits (armeabi-v7a y arm64-v8a); no se instala en dispositivos x86. Probado en TV box con Amlogic S905W2 (Android 11), Allwinner H618 (Android 12) y Allwinner H6 (Android 9).</p>
+      <p class="repo" data-t="i_sign">Los instaladores no tienen firma de código. Windows SmartScreen y macOS muestran una advertencia sobre un desarrollador no identificado. Descargue los archivos solo desde la página Releases del proyecto.</p>
+      <h3 class="ih" data-t="ia_h">Instalación en Android</h3>
+      <p class="repo" data-t="rq">Android 7.0 o posterior (destino Android 15). Un único APK contiene bibliotecas ARM de 32 y 64 bits (armeabi-v7a y arm64-v8a); no se instala en dispositivos x86.</p>
       <ol class="steps">
-        <li><span data-t="i1">Descargue Episode-IPTV.apk (o Episode-IPTV-cam.apk) desde la página Releases del proyecto en GitHub.</span></li>
+        <li><span data-t="i1">Descargue Episode-IPTV-cam.apk desde la página Releases del proyecto en GitHub.</span></li>
         <li><span data-t="i2">Copie el archivo a una memoria USB o descárguelo en el dispositivo. Permita la instalación de aplicaciones de origen desconocido para su gestor de archivos o su navegador. Google Play Protect puede mostrar una advertencia para aplicaciones de fuera de la tienda: si aparece para su propio archivo de esta página de versión, elija «Más detalles» y luego «Instalar de todos modos». No desactive Play Protect.</span></li>
-        <li><span data-t="i3">Abra el APK con un gestor de archivos y pulse «Instalar». Abra Episode IPTV y elija Add playlist.</span></li>
+        <li><span data-t="i3">Abra el APK con un gestor de archivos y pulse «Instalar». Abra Episode IPTV y elija «Agregar playlist».</span></li>
         <li><span data-t="i4">Añada su lista desde un archivo, un enlace o un teléfono (escanee el código QR). Elija un canal y pulse OK; pulse OK otra vez para la pantalla completa.</span></li>
       </ol>
-      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Descargar Episode IPTV Player 1.2 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Código fuente en GitHub (MPL 2.0)</a></p>
-      <p class="repo" data-t="dl">El APK está firmado con una clave de depuración, la misma que en v1.0 y v1.1: está pensado para su propio dispositivo, no para una tienda de aplicaciones. Para actualizar, use Settings → Updates en la aplicación o instale el nuevo APK de la misma versión sobre el anterior; sus datos se conservan. Episode IPTV y Episode IPTV cam son aplicaciones independientes, con datos independientes.</p>
+      <h3 class="ih" data-t="iw_h">Instalación en Windows</h3>
+      <ol class="steps">
+        <li><span data-t="iw2">Descargue episode-iptv-1.3.0-x64.msi desde la página Releases y ábralo. Si SmartScreen muestra una advertencia, abra la información adicional y elija la opción de ejecutar la aplicación de todos modos.</span></li>
+        <li><span data-t="iw3">Abra Episode IPTV desde Inicio → Episode Lab → Episode IPTV o desde el acceso directo del escritorio, y añada su lista.</span></li>
+      </ol>
+      <h3 class="ih" data-t="il_h">Instalación en Linux</h3>
+      <ol class="steps">
+        <li><span data-t="il1">Descargue episode-iptv_1.3.0-1_amd64.deb desde la página Releases.</span></li>
+        <li><span data-t="il2">Instálelo con apt: sudo apt install ./episode-iptv_1.3.0-1_amd64.deb. apt también instala libvlc5, vlc-plugin-base y ffmpeg.</span></li>
+        <li><span data-t="il3">Abra Episode IPTV desde el menú de aplicaciones y añada su lista.</span></li>
+      </ol>
+      <h3 class="ih" data-t="im_h">Instalación en Mac</h3>
+      <ol class="steps">
+        <li><span data-t="im1">Descargue Episode-IPTV-for-Mac-1.3.0.dmg desde la página Releases, ábralo y arrastre «Episode IPTV» a Aplicaciones.</span></li>
+        <li><span data-t="im2">En el primer inicio, macOS avisa de un desarrollador no identificado. Haga clic derecho en la aplicación y elija «Abrir», o permita abrirla en los ajustes del sistema, en la sección de privacidad y seguridad.</span></li>
+        <li><span data-t="im3">Añada su lista desde un archivo o un enlace.</span></li>
+      </ol>
+      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Descargar Episode IPTV Player 1.3 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Código fuente en GitHub (MPL 2.0)</a></p>
+      <p class="repo" data-t="dl">El APK está firmado con una clave de depuración, la misma que en las versiones anteriores: está pensado para su propio dispositivo, no para una tienda de aplicaciones. Para actualizar, use Ajustes → Actualizaciones en la aplicación o instale el nuevo APK sobre el anterior; sus datos se conservan. La aplicación sin cámara (versión 1.2, Episode-IPTV.apk) ya no se actualiza: instale Episode-IPTV-cam.apk y añada de nuevo su lista.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">06 / <span data-t="s4n">Privacidad</span></div>
+      <div class="num">07 / <span data-t="s4n">Privacidad</span></div>
       <h2 data-t="s4h">Sus datos siguen siendo suyos</h2>
-      <p class="repo" data-t="pv">Las aplicaciones no tienen servidor propio y no envían nada al desarrollador. Se conectan a las direcciones de listas, guías y cámaras que usted introduce, y a api.github.com para comprobar actualizaciones (activado por defecto al iniciar, como máximo una vez al día, se puede desactivar). La comprobación no envía identificadores, solo la cabecera User-Agent con la versión de la aplicación. Sus listas y ajustes permanecen en su dispositivo.</p>
+      <p class="repo" data-t="pv">La aplicación no tiene servidor propio y no envía nada al desarrollador. Se conecta a las direcciones de listas, guías y cámaras que usted introduce, y a api.github.com para comprobar actualizaciones (Al iniciar, A diario, Cada semana o Apagado; por defecto: A diario). La comprobación no envía identificadores, solo la cabecera User-Agent con la versión de la aplicación y una cabecera Accept. Sus listas y ajustes permanecen en su dispositivo.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">07 / <span data-t="s6n">Donar</span></div>
+      <div class="num">08 / <span data-t="s6n">Donar</span></div>
       <h2 data-t="s6h">Invite a un café al desarrollador</h2>
       <p class="repo" data-t="s6p">Episode IPTV Player es gratuito y de código abierto. Si le ahorra tiempo, puede invitar a un café al desarrollador. Es opcional.</p>
       <a class="cta" href="support.html" data-t="s6a">Abrir la página de donaciones</a>
@@ -522,7 +575,7 @@
   "stopped": "Detenido. Pulse reproducir para empezar de nuevo.",
   "favon": "Añadido a favoritos",
   "favoff": "Quitado de favoritos",
-  "camon": "Ventana de cámara activada (Episode IPTV cam): un grabador o una cámara IP sobre el canal.",
+  "camon": "Ventana de cámara activada: un grabador o una cámara IP sobre el canal.",
   "camoff": "Ventana de cámara desactivada",
   "prev": "Canal anterior",
   "next": "Canal siguiente",
