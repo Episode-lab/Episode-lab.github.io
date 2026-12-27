@@ -177,7 +177,7 @@
   .shots figure{margin:0;border:1px solid var(--line);padding:10px}
   .shots img{width:100%;height:auto;display:block}
   .shots figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
-  .rmfig{margin:20px 0 16px;border:1px solid var(--line);padding:10px;max-width:320px}
+  .rmfig{margin:20px 0 16px;border:1px solid var(--line);padding:10px;max-width:760px}
   .rmfig img{width:100%;height:auto;display:block}
   .rmfig figcaption{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px}
   .shots figure:first-child{grid-column:1/-1}
@@ -243,7 +243,7 @@
  "alternateName": [
   "Episode IPTV"
  ],
- "softwareVersion": "1.3",
+ "softwareVersion": "1.4",
  "image": "https://episode-lab.github.io/img/episode-iptv-icon.png",
  "applicationCategory": "MultimediaApplication",
  "operatingSystem": "Android 7.0 o posterior, macOS 13 o posterior, Windows 10 o 11 (x64), Linux x86-64 (Ubuntu, Debian)",
@@ -318,36 +318,31 @@
   <section>
     <div class="wrap">
       <div class="num">00 / <span data-t="v13_n">Novedades</span></div>
-      <h2 data-t="v13_h">Novedades de la versión 1.3</h2>
-      <p class="sub" data-t="v13_p">Episode IPTV 1.3 ya está en Android, Mac, Windows y Linux.</p>
+      <h2 data-t="v13_h">Novedades de la versión 1.4</h2>
+      <p class="sub" data-t="v13_p">Episode IPTV 1.4 añade un mando en el móvil para Android, Mac, Windows y Linux.</p>
       <ul class="list">
-        <li><b data-t="v1h">Windows y Linux</b><span data-t="v1">Nuevas versiones para Windows y Linux (Ubuntu), con ratón y teclado.</span></li>
-        <li><b data-t="v2h">7 idiomas de interfaz</b><span data-t="v2">Inglés, ruso, ucraniano, alemán, francés, turco y español. El primer inicio es siempre en inglés; cambie el idioma en Ajustes.</span></li>
-        <li><b data-t="v3h">Idioma de audio preferido</b><span data-t="v3">Original o uno de los 7 idiomas. El reproductor elige la pista de audio en ese idioma si la emisión la tiene.</span></li>
-        <li><b data-t="v4h">Ventana de cámara en todas las plataformas</b><span data-t="v4">Una cámara IP (Hikvision, Dahua o su propio enlace rtsp://) en una ventana pequeña sobre el canal, o al revés. La cámara se puede desactivar en Ajustes.</span></li>
-        <li><b data-t="v5h">Una sola aplicación Android</b><span data-t="v5">Una sola aplicación para TV box y teléfonos, con la cámara integrada.</span></li>
-        <li><b data-t="v6h">Paneles</b><span data-t="v6">Tamaño de los paneles laterales y transparencia de los paneles.</span></li>
-        <li><b data-t="v7h">Canal anterior</b><span data-t="v7">Volver al canal anterior.</span></li>
-        <li><b data-t="v8h">Formato de imagen para cada canal</b><span data-t="v8">El formato de imagen se guarda por separado para cada canal.</span></li>
-        <li><b data-t="v9h">Frecuencia de comprobación de actualizaciones</b><span data-t="v9">Al iniciar, A diario, Cada semana o Apagado. Por defecto: A diario.</span></li>
-        <li><b data-t="v10h">Corrección (Android): parpadeo tras la ventana de cámara</b><span data-t="v10">Se corrigió el parpadeo de la pantalla al cerrar la ventana de la cámara cuando la cámara y el canal estaban intercambiados. La imagen ya no salta entre las esquinas y el menú ya no tiembla.</span></li>
-        <li><b data-t="v11h">Corrección (Android): cambio de cámara más rápido</b><span data-t="v11">La siguiente cámara ya no espera a que se cierre la transmisión anterior.</span></li>
+        <li><b data-t="v1h">Mando en el móvil</b><span data-t="v1">Controla el reproductor desde el navegador del móvil en la misma red doméstica. No hay que instalar ninguna aplicación.</span></li>
+        <li><b data-t="v2h">La ventana de la cámara siempre es opaca</b><span data-t="v2">El canal ya no se ve a través de la imagen de la cámara, sea cual sea la transparencia de los paneles.</span></li>
+        <li><b data-t="v3h">Ajustes de la cámara: puerto RTSP</b><span data-t="v3">Nuevo campo para el puerto RTSP (normalmente 554). El campo de dirección solo admite la dirección IP o el nombre de host del grabador.</span></li>
+        <li><b data-t="v4h">Android: Atrás en la pantalla de inicio</b><span data-t="v4">Antes de cerrarse, la aplicación pide pulsar Atrás otra vez.</span></li>
+        <li><b data-t="v5h">Corrección (Android): imagen de prueba de la cámara</b><span data-t="v5">La imagen de prueba de la cámara en Ajustes se inicia bien justo después de cerrar la ventana de la cámara.</span></li>
       </ul>
-      <p class="repo" data-t="v13_l">La aplicación sin cámara ya no se actualiza. Instale Episode IPTV 1.3 (Episode-IPTV-cam.apk) y añada de nuevo su lista.</p>
+      <p class="repo" data-t="v13_l">La aplicación sin cámara ya no se actualiza. Instale Episode IPTV 1.4 (Episode-IPTV-cam.apk) y añada de nuevo su lista.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="num">00 / <span data-t="rm_n">En desarrollo</span></div>
+      <div class="num">00 / <span data-t="rm_n">Mando en el móvil</span></div>
       <h2 data-t="rm_h">Control desde el teléfono</h2>
-      <p class="sub" data-t="rm_p">Estamos desarrollando un mando para Episode IPTV en el teléfono. Está previsto para la versión 1.4.</p>
+      <p class="sub" data-t="rm_p">Desde la versión 1.4, el móvil funciona como mando de Episode IPTV. El mando se abre en el navegador del móvil. No hay que instalar ninguna aplicación.</p>
       <ul class="list">
-        <li><b data-t="rm1h">Mando estándar</b><span data-t="rm1">El reproductor muestra un código QR. El teléfono lo escanea y se convierte en el mando dentro de su red doméstica: navegación, canales, volumen y reproducción.</span></li>
-        <li><b data-t="rm2h">Mando con IA, más adelante</b><span data-t="rm2">Después del mando estándar planeamos un mando con IA: usted dice qué hacer y el mando controla el reproductor.</span></li>
+        <li><b data-t="rm1h">Cómo abrir el panel del mando</b><span data-t="rm1">Android, Windows y Linux: pulsa el botón del móvil en la parte inferior del menú lateral o abre Ajustes › Mando en el móvil. Mac: elige «Conectar mando» en el menú de inicio o en el menú del reproductor, o abre Ajustes › Mando en el móvil.</span></li>
+        <li><b data-t="rm2h">Cómo conectar el móvil</b><span data-t="rm2">Conecta el móvil a la misma red doméstica que el reproductor. Abre el panel del mando en el reproductor. Escanea el código QR con la cámara del móvil. El mando se abre en el navegador (Chrome o Safari). El código vale 5 minutos.</span></li>
+        <li><b data-t="rm3h">Qué controla el mando</b><span data-t="rm3">Navegación, lista de canales, guía de TV, archivo, volumen, cambio de canal, pausa y avance o retroceso.</span></li>
       </ul>
-      <figure class="rmfig"><img src="../img/etv-remote-mockup.png" alt="Maqueta de diseño del mando de Episode IPTV en el teléfono: cruceta, volumen, canales y botones de reproducción" width="500" height="900" loading="lazy"><figcaption data-t="rm_c">Maqueta de diseño. El aspecto final puede cambiar.</figcaption></figure>
-      <p class="repo" data-t="rm_l">En desarrollo. Todavía no hay descarga.</p>
+      <figure class="rmfig"><img src="../img/etv14-remote.jpg" alt="Episode IPTV 1.4: la lista de canales del reproductor y el mando abierto en el navegador del móvil" width="1600" height="900" loading="lazy"><figcaption data-t="rm_c">El mando en el navegador del móvil, junto a la lista de canales del reproductor.</figcaption></figure>
+      <p class="repo" data-t="rm_l">El mando funciona solo dentro de tu red doméstica.</p>
     </div>
   </section>
 
@@ -421,9 +416,9 @@
       <p class="sub" data-t="b_p">La aplicación se llama Episode IPTV en todas las plataformas. Descargue el archivo para su sistema desde la página Releases.</p>
       <ul class="list">
         <li><b data-t="b1h">Para Android: TV box, teléfonos y tabletas</b><span data-t="b1">Archivo: Episode-IPTV-cam.apk. Una sola aplicación con la ventana de cámara integrada. El archivo conserva su nombre anterior para que la versión 1.2 con cámara se actualice sola.</span></li>
-        <li><b data-t="b2h">Para Mac: Intel y Apple Silicon</b><span data-t="b2">Archivo: Episode-IPTV-for-Mac-1.3.0.dmg. Para macOS 13 o posterior.</span></li>
-        <li><b data-t="b3h">Para Windows: Windows 10 y 11, x64</b><span data-t="b3">Archivo: episode-iptv-1.3.0-x64.msi. Incluye componentes de VLC media player de VideoLAN, con licencia LGPL/GPL; código fuente: videolan.org.</span></li>
-        <li><b data-t="b4h">Para Linux: Ubuntu y Debian, x86-64</b><span data-t="b4">Archivo: episode-iptv_1.3.0-1_amd64.deb. Necesita libvlc5, vlc-plugin-base y ffmpeg; apt los instala junto con el paquete.</span></li>
+        <li><b data-t="b2h">Para Mac: Intel y Apple Silicon</b><span data-t="b2">Archivo: Episode-IPTV-for-Mac-1.4.0.dmg. Para macOS 13 o posterior.</span></li>
+        <li><b data-t="b3h">Para Windows: Windows 10 y 11, x64</b><span data-t="b3">Archivo: episode-iptv-1.4.0-x64.msi. Incluye componentes de VLC media player de VideoLAN, con licencia LGPL/GPL; código fuente: videolan.org.</span></li>
+        <li><b data-t="b4h">Para Linux: Ubuntu y Debian, x86-64</b><span data-t="b4">Archivo: episode-iptv_1.4.0-1_amd64.deb. Necesita libvlc5, vlc-plugin-base y ffmpeg; apt los instala junto con el paquete.</span></li>
       </ul>
       <p class="repo" data-t="b_diff">Diferencias: solo la aplicación para Android tiene dos motores (Media3 y VLC), la lista desde un teléfono con código QR y la descarga de la actualización dentro de la aplicación. En Mac, Windows y Linux el reproductor usa VLC, y la comprobación de actualizaciones abre la página de la versión. En Windows y Linux la elección de resolución aún no está disponible.</p>
     </div>
@@ -461,22 +456,22 @@
       </ol>
       <h3 class="ih" data-t="iw_h">Instalación en Windows</h3>
       <ol class="steps">
-        <li><span data-t="iw2">Descargue episode-iptv-1.3.0-x64.msi desde la página Releases y ábralo. Si SmartScreen muestra una advertencia, abra la información adicional y elija la opción de ejecutar la aplicación de todos modos.</span></li>
+        <li><span data-t="iw2">Descargue episode-iptv-1.4.0-x64.msi desde la página Releases y ábralo. Si SmartScreen muestra una advertencia, abra la información adicional y elija la opción de ejecutar la aplicación de todos modos.</span></li>
         <li><span data-t="iw3">Abra Episode IPTV desde Inicio → Episode Lab → Episode IPTV o desde el acceso directo del escritorio, y añada su lista.</span></li>
       </ol>
       <h3 class="ih" data-t="il_h">Instalación en Linux</h3>
       <ol class="steps">
-        <li><span data-t="il1">Descargue episode-iptv_1.3.0-1_amd64.deb desde la página Releases.</span></li>
-        <li><span data-t="il2">Instálelo con apt: sudo apt install ./episode-iptv_1.3.0-1_amd64.deb. apt también instala libvlc5, vlc-plugin-base y ffmpeg.</span></li>
+        <li><span data-t="il1">Descargue episode-iptv_1.4.0-1_amd64.deb desde la página Releases.</span></li>
+        <li><span data-t="il2">Instálelo con apt: sudo apt install ./episode-iptv_1.4.0-1_amd64.deb. apt también instala libvlc5, vlc-plugin-base y ffmpeg.</span></li>
         <li><span data-t="il3">Abra Episode IPTV desde el menú de aplicaciones y añada su lista.</span></li>
       </ol>
       <h3 class="ih" data-t="im_h">Instalación en Mac</h3>
       <ol class="steps">
-        <li><span data-t="im1">Descargue Episode-IPTV-for-Mac-1.3.0.dmg desde la página Releases, ábralo y arrastre «Episode IPTV» a Aplicaciones.</span></li>
+        <li><span data-t="im1">Descargue Episode-IPTV-for-Mac-1.4.0.dmg desde la página Releases, ábralo y arrastre «Episode IPTV» a Aplicaciones.</span></li>
         <li><span data-t="im2">En el primer inicio, macOS avisa de un desarrollador no identificado. Haga clic derecho en la aplicación y elija «Abrir», o permita abrirla en los ajustes del sistema, en la sección de privacidad y seguridad.</span></li>
         <li><span data-t="im3">Añada su lista desde un archivo o un enlace.</span></li>
       </ol>
-      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Descargar Episode IPTV Player 1.3 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Código fuente en GitHub (MPL 2.0)</a> · <a href="https://4pda.to/forum/index.php?showtopic=1132408" rel="noopener" data-t="lk3">Debate en 4PDA (foro en ruso)</a></p>
+      <p class="repo"><a href="https://github.com/Episode-lab/Episode-IPTV-Player/releases/latest" rel="noopener" data-t="lk1">Descargar Episode IPTV Player 1.4 (Releases)</a> · <a href="https://github.com/Episode-lab/Episode-IPTV-Player" rel="noopener" data-t="lk2">Código fuente en GitHub (MPL 2.0)</a> · <a href="https://4pda.to/forum/index.php?showtopic=1132408" rel="noopener" data-t="lk3">Debate en 4PDA (foro en ruso)</a></p>
       <p class="repo" data-t="dl">El APK está firmado con una clave de depuración, la misma que en las versiones anteriores: está pensado para su propio dispositivo, no para una tienda de aplicaciones. Para actualizar, use Ajustes → Actualizaciones en la aplicación o instale el nuevo APK sobre el anterior; sus datos se conservan. La aplicación sin cámara (versión 1.2, Episode-IPTV.apk) ya no se actualiza: instale Episode-IPTV-cam.apk y añada de nuevo su lista.</p>
     </div>
   </section>
