@@ -3,3 +3,4 @@ Allow: /
 Disallow: /go/
 
 Sitemap: https://episode-lab.github.io/sitemap.xml
+Sitemap: https://episode-lab.github.io/sitemap-pages.xml
